@@ -5,13 +5,15 @@
  * and expo-router shows this screen. The code is swapped for a real login
  * (useProfileStore.completeSocialLogin) and the person is taken into the app.
  * The login token itself never travels in that link. A link with no `provider`
- * is Facebook's (that is how it always looked).
+ * is Facebook's (that is how it always looked). If the person was planning a trip when AI sent them to sign in,
+ * they are taken back to the planner, which carries on with the saved trip (src/store/useTripDraftStore.ts).
  */
 import { useEffect, useRef, useState } from "react";
 import { View, Text, Pressable, ActivityIndicator } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useProfileStore, SOCIAL_NAME, type SocialProvider } from "@/store/useProfileStore";
+import { useTripDraftStore, tripDraftReady } from "@/store/useTripDraftStore";
 import { useThemeColors } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 
@@ -48,9 +50,15 @@ export default function AuthReturnRoute() {
     if (started.current) return;
     if (typeof code === "string" && code) {
       started.current = true;
-      useProfileStore.getState().completeSocialLogin(provider, code).then((result) => {
-        if (result.ok) router.replace("/(tabs)");
-        else setProblem(result.error ?? messageFor(undefined, provider));
+      useProfileStore.getState().completeSocialLogin(provider, code).then(async (result) => {
+        if (!result.ok) {
+          setProblem(result.error ?? messageFor(undefined, provider));
+          return;
+        }
+        // Back to the planner when a trip is waiting there (the app may have been restarted while the browser was
+        // open, so wait for the saved trip to be read back first); otherwise the usual place.
+        await tripDraftReady;
+        router.replace((useTripDraftStore.getState().resumeRoute() ?? "/(tabs)") as never);
       });
     } else if (error !== undefined || code !== undefined) {
       started.current = true;

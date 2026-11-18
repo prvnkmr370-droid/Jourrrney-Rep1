@@ -54,6 +54,8 @@ import AiPromptsNote from "./AiPromptsNote";
 import ReportAiSheet from "@/components/ReportAiSheet";
 import type { ReportTarget } from "@/utils/aiReport";
 import { useAiAccessStore } from "@/store/useAiAccessStore";
+import { useTripDraftStore, type TripDraft } from "@/store/useTripDraftStore";
+import { draftLegs, describeTripDraft } from "../tripDraft";
 import { TripChips, PopularCards, CountStepper, PeopleCards, StayCards, SummaryCard, peopleLabel, peopleLong, STAY_GENERIC, DAY_OPTIONS, type TripFacet, type PeopleOption, type StayOption } from "./ChatWidgets";
 
 interface Chip {
@@ -97,6 +99,10 @@ interface Props {
   preselectedDestination?: Destination | null;
   onReady: (legs: { destination: Destination; days: number }[], people: number, style: TravelStyle, interests: string[]) => void;
   tabBarHeight?: number;
+  /** The person signed in after being turned away from AI and their saved trip is not complete yet (see
+   * useTripDraftStore.ts): put the answers back, say so, and ask the next question. A new `nonce` means a new
+   * saved trip to pick up. */
+  resume?: { nonce: number; draft: TripDraft } | null;
 }
 
 // Seeded from the clock, NOT 0. A plain `let idCounter = 0` collides in
@@ -145,7 +151,7 @@ const STYLE_KEYWORDS: Record<TravelStyle, RegExp> = {
 const styleKeywordMatch = (lower: string) =>
   STYLE_CONFIGS.find((sc) => lower.includes(sc.label.toLowerCase()) || STYLE_KEYWORDS[sc.id].test(lower));
 
-export default function ChatStep({ onBack, originCity, preselectedDestination, onReady, tabBarHeight = 0 }: Props) {
+export default function ChatStep({ onBack, originCity, preselectedDestination, onReady, tabBarHeight = 0, resume = null }: Props) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
 
@@ -296,6 +302,20 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     scrollToEnd();
   };
 
+  // The answers so far are kept on this phone (useTripDraftStore.ts), so a detour to sign in doesn't lose them.
+  // Called after every change to `collected`. A typed idea that was waiting for AI is dropped here: the person
+  // has moved on with answers, so replaying it after sign-in would undo them.
+  const saveDraft = () => {
+    const { legs, people, style, stayType, interests } = collected.current;
+    if (legs.length === 0) return;
+    useTripDraftStore.getState().save({
+      fromDestId: preselectedDestination?.id ?? null,
+      legs: legs.map((l) => ({ destinationId: l.destination.id, days: l.days })),
+      people, style, stayType, interests: [...interests],
+      pendingText: null,
+    });
+  };
+
   // Single source of truth for "what do we still need to ask" — every
   // path that updates collected.current (a fresh answer OR a mid-chat
   // correction) calls this afterward rather than deciding the next step
@@ -307,6 +327,7 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   const proceedFromCollected = (quiet = false) => {
     bump((n) => n + 1);
     setReady(false);
+    saveDraft();
     const { legs, people, style } = collected.current;
     if (legs.length === 0) {
       setPhase("destination");
@@ -471,6 +492,7 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   };
 
   const restart = () => {
+    useTripDraftStore.getState().clear();
     collected.current = {
       legs: preselectedDestination ? [{ destination: preselectedDestination, days: null }] : [],
       activeLegIndex: 0,
@@ -662,7 +684,9 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
         // and "not in India" must never be treated as the same thing (see
         // buildIntentPrompt in journey-backend's planTrip.js).
         if (!intent && useAiAccessStore.getState().isBlocked()) {
-          // Not a bad question: this kind of request needs AI, and a guest cannot use AI.
+          // Not a bad question: this kind of request needs AI, and a guest cannot use AI. Keep what was typed,
+          // so it can be tried again by itself once they are signed in.
+          useTripDraftStore.getState().save({ fromDestId: preselectedDestination?.id ?? null, pendingText: text, refusedAt: Date.now() });
           pushAi(
             useAiAccessStore.getState().limit === 0
               ? "That kind of idea needs AI, and AI is for signed-in people. Sign in (it's free), or just type a city or state, like \"Goa\" or \"Kerala\", and I'll plan it without AI. Here are some popular picks:"
@@ -927,6 +951,44 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
           return sum + per * (l.days ?? 0) * people;
         }, 0)
       : 0;
+
+  // Back from signing in with a saved trip that still needs answers (PlanTrip passes it down; a complete one is
+  // built without coming here): put the answers back, say so, then ask the next question, or try the typed idea
+  // that AI had turned away. The replay is a second step so handleSend sees the "destination" question as current.
+  const [replay, setReplay] = useState<string | null>(null);
+  const resumedNonce = useRef<number | null>(null);
+  useEffect(() => {
+    if (!resume || resumedNonce.current === resume.nonce) return;
+    resumedNonce.current = resume.nonce;
+    const { draft } = resume;
+    collected.current = {
+      legs: draftLegs(draft),
+      activeLegIndex: 0,
+      people: draft.people,
+      style: draft.style,
+      stayType: draft.stayType,
+      interests: [...draft.interests],
+    };
+    building.current = false;
+    setCountFor(null);
+    setEditing(null);
+    setReady(false);
+    const kept = describeTripDraft(draft);
+    pushAi(kept ? `Welcome back. I kept your trip so far: ${kept}.` : "Welcome back. I kept your message.");
+    if (draft.pendingText) {
+      setPhase("destination");
+      setReplay(draft.pendingText);
+    } else {
+      proceedFromCollected();
+    }
+    scrollToEnd();
+  }, [resume]);
+  useEffect(() => {
+    if (replay === null) return;
+    const text = replay;
+    setReplay(null);
+    void handleSend(text);
+  }, [replay]);
 
   return (
     // KeyboardAvoidingView is what actually fixes "the input field is

@@ -3,14 +3,21 @@
  * not AI keeps working without an account, so the sheet says exactly that and offers the sign-in screen (email,
  * Google or Facebook). (If the server gives guests a few free prompts, it says they are used up instead.) It is
  * mounted once at the root (app/_layout.tsx) and opened by useAiAccessStore.
+ *
+ * When the Plan Trip screen is what was turned away from AI, its answers are kept on the phone and the sheet
+ * says so; the sign-in screen then tells the planner to carry on by itself once the person is back and signed in
+ * (see src/store/useTripDraftStore.ts).
  */
 import { Modal, Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
-import { Sparkles } from "lucide-react-native";
+import { CircleCheck, Sparkles } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useThemeColors } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 import { useAiAccessStore } from "@/store/useAiAccessStore";
+import { useProfileStore } from "@/store/useProfileStore";
+import { useTripDraftStore, draftHasContent, isRecent } from "@/store/useTripDraftStore";
+import { savedTripLine } from "@/screens/PlanTrip/tripDraft";
 
 const MAX_FONT = 1.3;
 
@@ -21,6 +28,10 @@ export default function AiLimitSheet() {
   const limit = useAiAccessStore((s) => s.limit);
   const close = useAiAccessStore((s) => s.closeSheet);
   const signInRequired = limit === 0;
+  const signedIn = useProfileStore((st) => !!st.token);
+  const draft = useTripDraftStore((st) => st.draft);
+  // Only when the planner itself was just turned away: this sheet can also open from other AI features.
+  const saved = !signedIn && draftHasContent(draft) && isRecent(draft.refusedAt) ? savedTripLine(draft) : null;
 
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={close} statusBarTranslucent>
@@ -44,6 +55,15 @@ export default function AiLimitSheet() {
               ? "Tia's AI answers, photo ideas and AI trip plans are for signed-in people. It's free and takes a minute. Searching for places, and everything else in the app, works without an account."
               : "Sign in to keep using AI search and trip planning. It's free, and you can also save your trips and recent searches. Everything else in the app stays open without an account."}
           </Text>
+          {saved && (
+            <View
+              accessibilityLiveRegion="polite"
+              style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: withOpacity(c.success, 0.45), backgroundColor: withOpacity(c.success, 0.1) }}
+            >
+              <CircleCheck color={c.success} size={18} style={{ marginTop: 1 }} />
+              <Text maxFontSizeMultiplier={MAX_FONT} style={{ flex: 1, fontFamily: "Poppins_500Medium", fontSize: 13.5, lineHeight: 20, color: c.textPrimary }}>{saved}</Text>
+            </View>
+          )}
           <Pressable
             onPress={() => { close(); router.push("/profile/sign-in"); }}
             accessibilityRole="button"

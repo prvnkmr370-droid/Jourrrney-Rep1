@@ -8,7 +8,8 @@ import { useThemeColors } from "@/theme/useThemeColors";
 import { styleAccent } from "../styleAccent";
 import type { StyleConfig } from "../data";
 
-export default function GeneratingStep({ styleConfig }: { styleConfig: StyleConfig }) {
+/** `note` is one extra line for a trip that is being built again after the person signed in ("Welcome back. I kept your trip: …"). */
+export default function GeneratingStep({ styleConfig, note }: { styleConfig: StyleConfig; note?: string | null }) {
   const c = useThemeColors();
   const accent = styleAccent(c, styleConfig.id);
   return (
@@ -25,6 +26,11 @@ export default function GeneratingStep({ styleConfig }: { styleConfig: StyleConf
       <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 19, color: c.textPrimary, textAlign: "center", marginBottom: 12 }}>
         Building your {styleConfig.label} plan…
       </Text>
+      {!!note && (
+        <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.3} style={{ fontFamily: "Poppins_600SemiBold", fontSize: 13.5, lineHeight: 20, color: c.textPrimary, textAlign: "center", marginBottom: 10 }}>
+          {note}
+        </Text>
+      )}
       <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 19, color: c.textSecondary, textAlign: "center", marginBottom: 30 }}>
         Matching {styleConfig.transport.toLowerCase()}, {styleConfig.stay.toLowerCase()}, and {styleConfig.local.toLowerCase()} options for your trip.
       </Text>

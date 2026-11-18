@@ -3,6 +3,7 @@ import { Linking } from "react-native";
 import * as SecureStore from "expo-secure-store";
 import { API_BASE_URL } from "@/config/api";
 import { useThemeStore, type ThemeMode } from "./useThemeStore";
+import { useTripDraftStore } from "./useTripDraftStore";
 
 export type AuthProvider = "google" | "apple" | "facebook" | "email" | "phone" | null;
 
@@ -227,7 +228,9 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       const data = await res.json();
       if (!res.ok) return { ok: false, error: data.error ?? "That sign-in has expired. Please try again." };
 
-      await SecureStore.setItemAsync(TOKEN_KEY, data.token);
+      // The server has accepted the code (and used it up), so a client that cannot keep the login (the web preview
+      // has no secure storage) still signs in for this visit, the same as the email sign-in above.
+      await SecureStore.setItemAsync(TOKEN_KEY, data.token).catch(() => {});
       await SecureStore.setItemAsync(PROVIDER_KEY, provider).catch(() => {});
       set({
         isSignedIn: true,
@@ -258,6 +261,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       }
       // Not signing out here: the caller shows "your account has been deleted" first, and signing
       // out swaps the screen underneath it. It calls signOut() when the person taps Done.
+      useTripDraftStore.getState().clear(); // the unfinished trip saved on this phone goes too
       return { ok: true };
     } catch {
       return { ok: false, error: "Can't reach the server — check your connection and try again." };
@@ -323,6 +327,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   signOut: async () => {
     await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
     await SecureStore.deleteItemAsync(PROVIDER_KEY).catch(() => {});
+    useTripDraftStore.getState().clear();
     set({ isSignedIn: false, authProvider: null, name: null, email: null, token: null, profile: EMPTY_PROFILE });
   },
 }));

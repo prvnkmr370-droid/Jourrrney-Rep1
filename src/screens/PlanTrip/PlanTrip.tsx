@@ -8,15 +8,20 @@
  * Timeline". Behavior (the itinerary-generation algorithm) is ported from
  * the Make prototype.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useIsFocused } from "@react-navigation/native";
 import type { Destination } from "@/data/destinations";
 import { DESTINATIONS } from "@/data/destinations";
 import { useOriginStore } from "@/store/useOriginStore";
+import { useProfileStore } from "@/store/useProfileStore";
+import { useAiAccessStore } from "@/store/useAiAccessStore";
+import { useTripDraftStore, type TripDraft } from "@/store/useTripDraftStore";
 import { STYLE_CONFIGS, generateItinerary, generateMultiLegItinerary, type GeneratedDay, type TravelStyle, type TripPlan } from "./data";
 import { MAX_TRIP_DAYS } from "./parseTripMessage";
 import { tryGenerateAiItinerary } from "./aiPlan";
 import { newId } from "@/utils/deviceId";
 import { resolveStops } from "./stops";
+import { draftLegs, draftIsComplete, describeTripDraft } from "./tripDraft";
 import ChatStep from "./steps/ChatStep";
 import GeneratingStep from "./steps/GeneratingStep";
 import ResultStep from "./steps/ResultStep";
@@ -65,12 +70,22 @@ const STYLE_ORDER: TravelStyle[] = ["backpacker", "comfortable", "premium"];
 // top of a slow one.
 const MIN_GENERATE_DELAY_MS = 1400;
 
+/** The plan is built, so the saved trip has done its job once the AI wrote it, or when the person is signed in (nothing is
+ * waiting on a sign-in any more). A guest's plan without AI keeps the saved trip, so signing in can build the AI one. */
+function settleDraft(plan: TripPlan): void {
+  if (plan.planSource === "ai" || useProfileStore.getState().token) useTripDraftStore.getState().clear();
+}
+
 export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Props) {
   const [step, setStep] = useState<Step>("chat");
   const [travelStyle, setTravelStyle] = useState<TravelStyle>("comfortable");
   const [plan, setPlan] = useState<TripPlan | null>(null);
   const lastRequest = useRef<TripRequest | null>(null);
   const [tweakNote, setTweakNote] = useState<TweakNote | null>(null);
+  // A saved trip being picked up again after the person signed in (see useTripDraftStore.ts): either a line shown
+  // while the trip is built, or a not-yet-complete trip handed back to the chat to carry on asking.
+  const [resumeNote, setResumeNote] = useState<string | null>(null);
+  const [chatResume, setChatResume] = useState<{ nonce: number; draft: TripDraft } | null>(null);
   // Origin lives in the same shared store the "How to Reach" route planner
   // already uses — one origin city for the whole app rather than a
   // separate copy just for this screen.
@@ -85,6 +100,17 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     tweak?: { label: string; previous: TripPlan; previousRequest: TripRequest },
   ) => {
     lastRequest.current = { legs, people, style, interests };
+    // A guest cannot use AI: this plan will be the one without AI. Keep the request on the phone, so signing in
+    // from the sheet that opens next brings them back to build it again with AI (useTripDraftStore.ts).
+    if (!useProfileStore.getState().token && useAiAccessStore.getState().isBlocked()) {
+      useTripDraftStore.getState().save({
+        fromDestId: preselectedId ?? null,
+        legs: legs.map((l) => ({ destinationId: l.destination.id, days: l.days })),
+        people, style, interests: [...interests],
+        pendingText: null,
+        refusedAt: Date.now(),
+      });
+    }
     // Read at the moment of generating, not from this render's `originCity`:
     // ChatStep calls this through handlers created several renders earlier, and
     // a start city typed in the same message as the destination ("Coorg from
@@ -136,6 +162,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
           }
         : templatePlan;
 
+      settleDraft(finalPlan);
       setPlan(finalPlan);
       setTweakNote(tweak ?? null);
       setStep("result");
@@ -196,6 +223,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
       finalPlan = templatePlan;
     }
 
+    settleDraft(finalPlan);
     setPlan(finalPlan);
     setTweakNote(tweak ?? null);
     setStep("result");
@@ -242,9 +270,34 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     setTweakNote(null);
   };
 
+  // Signed in after being turned away from AI: carry on with the trip that was saved. A complete trip is built
+  // again straight away, now with AI; one that still needs answers goes back to the chat, which asks for them.
+  // Only the planner the trip was started in takes it (takeResume), so two planners on screen never both build.
+  // It waits until the planner is on screen again (the sign-in screen sits over it until then), so "Welcome back" is seen.
+  const focused = useIsFocused();
+  const token = useProfileStore((s) => s.token);
+  const draftsLoaded = useTripDraftStore((s) => s.hydrated);
+  const resumeAt = useTripDraftStore((s) => s.draft?.resumeAt ?? null);
+  useEffect(() => {
+    if (!focused || !token || !draftsLoaded || resumeAt === null) return;
+    const draft = useTripDraftStore.getState().takeResume(preselectedId ?? null);
+    if (!draft) return;
+    if (draftIsComplete(draft)) {
+      const legs = draftLegs(draft) as { destination: Destination; days: number }[];
+      setResumeNote(`Welcome back. I kept your trip: ${describeTripDraft(draft, true)}.`);
+      void handleReady(legs, draft.people!, draft.style!, draft.interests);
+    } else {
+      setStep("chat");
+      setChatResume({ nonce: Date.now(), draft });
+    }
+  }, [focused, token, draftsLoaded, resumeAt]);
+  useEffect(() => {
+    if (step !== "generating") setResumeNote(null);
+  }, [step]);
+
   if (step === "generating") {
     const sc = STYLE_CONFIGS.find((s) => s.id === travelStyle)!;
-    return <GeneratingStep styleConfig={sc} />;
+    return <GeneratingStep styleConfig={sc} note={resumeNote} />;
   }
 
   if (step === "result" && plan) {
@@ -271,6 +324,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
       preselectedDestination={preselectedDestination}
       onReady={handleReady}
       tabBarHeight={tabBarHeight}
+      resume={chatResume}
     />
   );
 }

@@ -10,6 +10,7 @@ import { useThemeColors } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 import { useAiAccessStore } from "@/store/useAiAccessStore";
 import { useProfileStore } from "@/store/useProfileStore";
+import { useTripDraftStore } from "@/store/useTripDraftStore";
 
 const MAX_FONT = 1.3;
 
@@ -32,7 +33,8 @@ export default function AiPromptsNote() {
 
   return (
     <Pressable
-      onPress={() => router.push("/profile/sign-in")}
+      // This line sits on the planner itself, so signing in from here brings the person back to their trip.
+      onPress={() => { useTripDraftStore.getState().armResume(false); router.push("/profile/sign-in"); }}
       accessibilityRole="button"
       accessibilityLabel={text}
       style={{
