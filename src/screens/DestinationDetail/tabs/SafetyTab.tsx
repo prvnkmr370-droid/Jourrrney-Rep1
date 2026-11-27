@@ -1,5 +1,5 @@
 /**
- * The "Is it safe?" page, in a friendly voice (see utils/safetyTone.ts). No score
+ * The "Safety tips and help" page, in a friendly voice (see utils/safetyTone.ts). No score
  * first: one calm sentence for women, what helps here, a few things worth knowing
  * before you go (each with an easy fix), comfortable places, areas that are nicer
  * in daylight or with company (always with somewhere to go instead), easy habits,

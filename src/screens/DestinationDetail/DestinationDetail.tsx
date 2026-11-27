@@ -3,7 +3,7 @@
  * hero. The page below it is no longer a set of tabs: a destination's home
  * page is the photo, the open status with the best time to visit, the address with a Directions button, About <place>
  * (the description, and under "Read more" the Top highlights), Places Near, How to get there (the ways to reach the place, written out; a button opens the route
- * planner page), Hotels (a couple of them, with a button for all), then rows that each open their own page (What to know before I go, Is it safe? — see
+ * planner page), Hotels (a couple of them, with a button for all), then rows that each open their own page (What to know before I go, Safety tips and help — see
  * pages/DestinationPages.tsx), "A day at <place>" (the ready-made day that used
  * to be the Day plan tab).
  * The home page has no pinned "Plan my trip with AI" bar (the pages it opens do);

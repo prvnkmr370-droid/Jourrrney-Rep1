@@ -1,5 +1,5 @@
 /**
- * The friendly voice of the "Is it safe?" page and its home-page row.
+ * The friendly voice of the "Safety tips and help" page and its home-page row.
  *
  * The guide's own data (womenSafety, journeyGuides) is written in many voices, so
  * this file only decides the wording the app puts around it: a plain, kind verdict
@@ -42,7 +42,7 @@ export function safetyVerdict(d: Destination): string {
   return base[d.womenSafety.level] + (hasEveningTips(d) ? " Evenings are nicest in busy, well-lit areas." : "");
 }
 
-/** The one line under "Is it safe?" on the home page. */
+/** The one line under "Safety tips and help" on the home page. */
 export function safetyTeaser(d: Destination): string {
   switch (d.womenSafety.level) {
     case "Very Safe":

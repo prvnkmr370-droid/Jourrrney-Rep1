@@ -190,7 +190,7 @@ export function ExploreRows({ destination: d, onOpen }: { destination: Destinati
   const rows: { id: HubTarget; Icon: IconComponent; title: string; preview: string; badge?: string }[] = [
     ...(hotelCount === 0 ? [{ id: "stay" as HubTarget, Icon: BedDouble, title: "Hotels", preview: stayPreview }] : []),
     { id: "know", Icon: Backpack, title: "What to know before I go", preview: "Packing, local tips, safety notices" },
-    { id: "safety", Icon: ComfortIcon, title: "Is it safe?", preview: safetyTeaser(d), badge: headsUp > 0 ? `${headsUp} ${headsUp === 1 ? "heads-up" : "heads-ups"}` : undefined },
+    { id: "safety", Icon: ComfortIcon, title: "Safety tips and help", preview: safetyTeaser(d), badge: headsUp > 0 ? `${headsUp} ${headsUp === 1 ? "heads-up" : "heads-ups"}` : undefined },
   ];
 
   return (
