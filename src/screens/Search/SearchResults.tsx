@@ -83,8 +83,8 @@ export default function SearchResults({ onSelectDestination, initialQuery }: Pro
     if (target) handleSearchSelect(target);
   };
 
-  // The browse list shows one place from each state or territory: the most
-  // reviewed one in the chosen category, listed by state name. Every other place
+  // The browse list shows one place from each state or territory: the first
+  // in list order in the chosen category, listed by state name. Every other place
   // is one search away (the live suggestions below show up to LIVE_RESULTS).
   // `hidden` destinations are real, full pages, left out of this browse list (same
   // reasoning as Home's Popular Destinations); search for one by name to reach it.
@@ -97,7 +97,7 @@ export default function SearchResults({ onSelectDestination, initialQuery }: Pro
     const topPerState = new Map<string, Destination>();
     for (const d of inCategory) {
       const best = topPerState.get(d.state);
-      if (!best || d.reviews > best.reviews) topPerState.set(d.state, d);
+      if (!best || d.listOrder > best.listOrder) topPerState.set(d.state, d);
     }
     return [...topPerState.values()].sort((a, b) => a.state.localeCompare(b.state));
   }, [category]);

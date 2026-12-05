@@ -47,7 +47,7 @@ const API = "https://en.wikipedia.org/w/api.php";
 
 async function apiGet(params) {
   const url = `${API}?${new URLSearchParams({ format: "json", ...params })}`;
-  const res = await fetch(url, { headers: { "User-Agent": "journey-app-destination-discovery/1.0" } });
+  const res = await fetch(url, { headers: { "User-Agent": "TravelDataCheck/1.0" } });
   if (!res.ok) throw new Error(`Wikipedia API ${res.status} for ${url}`);
   return res.json();
 }

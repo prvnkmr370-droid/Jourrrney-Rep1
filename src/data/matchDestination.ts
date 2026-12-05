@@ -171,7 +171,7 @@ export function findLiveMatches(query: string, limit = 4, recentIds: string[] = 
     // outrank a loose fuzzy name match, not the other way around.
     if (a.score !== b.score) return a.score - b.score;
     if (a.isNameMatch !== b.isNameMatch) return a.isNameMatch ? -1 : 1;
-    return b.dest.reviews - a.dest.reviews;
+    return b.dest.listOrder - a.dest.listOrder;
   });
   return pool.slice(0, limit).map((r) => r.dest);
 }

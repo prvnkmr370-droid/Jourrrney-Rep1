@@ -42,13 +42,13 @@ export async function tryGenerateAiItinerary(
     `${API_BASE_URL}/plan-trip/ai`,
     {
       destination: {
+        id: dest.id, // lets the server add this place's Comfort Index from travellers' reviews, if it has one
         name: dest.name,
         state: dest.state,
         description: dest.description,
         bestSeason: dest.bestSeason,
         mustEat: dest.mustEat,
         packingTips: dest.packingTips,
-        womenSafety: { score: dest.womenSafety.score, level: dest.womenSafety.level },
         // Our own highlights + nearby places, so the AI prefers real places we
         // already cover (see stops.ts).
         knownPlaces: buildKnownPlaces(dest).map((p) => ({ name: p.name, type: p.type, distance: p.distance })),

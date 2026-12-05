@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const WD = "https://www.wikidata.org/w/api.php";
-const UA = "JourneyApp-ImageResearch/1.0 (https://github.com/prvnkmr370-droid/Jourrrney-Rep1)";
+const UA = "TravelDataCheck/1.0";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function api(params, attempt = 0) {

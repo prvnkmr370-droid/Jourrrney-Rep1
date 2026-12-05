@@ -3,8 +3,9 @@
  * appears in the app and states the licence it is shared under. Most photos
  * come from Wikimedia Commons under Creative Commons licences, which require
  * the author to be credited; the cards themselves stay clean and this screen
- * carries that credit instead. Built from each card's own `imageCredit`
- * (its original photo) plus GALLERY_CREDITS (photos added to galleries since).
+ * carries that credit instead. Built from GALLERY_CREDITS (taken from each
+ * photo's own Wikimedia record by scripts/check-photo-credits.mjs); a card's
+ * `imageCredit` is shown only when its main photo has no such entry.
  */
 import { useMemo, useState } from "react";
 import { View, Text, Pressable, SectionList, TextInput, Linking } from "react-native";
@@ -24,6 +25,22 @@ interface CreditRow {
   lines: { text: string; url?: string }[];
 }
 
+/** The Wikimedia page of a picture, where its author and licence are stated. */
+function commonsPage(url?: string): string | undefined {
+  const file = url?.match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/)?.[1];
+  return file ? `https://commons.wikimedia.org/wiki/File:${file}` : undefined;
+}
+
+/** The file name at the end of a Wikimedia page address, written one way so two addresses can be compared. */
+function fileTitle(pageUrl: string): string {
+  const name = pageUrl.split("File:")[1] ?? pageUrl;
+  try {
+    return decodeURIComponent(name).replace(/_/g, " ");
+  } catch {
+    return name.replace(/_/g, " ");
+  }
+}
+
 export default function PhotoCredits({ onBack }: Props) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
@@ -33,8 +50,10 @@ export default function PhotoCredits({ onBack }: Props) {
     const byState = new Map<string, CreditRow[]>();
     for (const d of DESTINATIONS) {
       const lines: CreditRow["lines"] = [];
-      if (d.imageCredit) lines.push({ text: d.imageCredit });
-      for (const g of GALLERY_CREDITS[d.id] ?? []) {
+      const photos = GALLERY_CREDITS[d.id] ?? [];
+      const page = commonsPage(d.image);
+      if (d.imageCredit && !(page && photos.some((g) => fileTitle(g.pageUrl) === fileTitle(page)))) lines.push({ text: d.imageCredit, url: page });
+      for (const g of photos) {
         lines.push({ text: `${g.author} — ${g.title} (${g.licence})`, url: g.pageUrl });
       }
       if (lines.length === 0) continue;
@@ -95,7 +114,9 @@ export default function PhotoCredits({ onBack }: Props) {
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 16) + 24 }}
         ListHeaderComponent={
           <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 18, color: c.textSecondary, padding: 20, paddingBottom: 8 }}>
-            Photos in this app come from Wikimedia Commons and other freely licensed sources. Each photographer is credited below, with the licence the photo is shared under.
+            Most photos in this app come from Wikimedia Commons. They are credited below, with the photographer and the licence.{"\n\n"}
+            Others come from Unsplash, Pexels, tourism websites and other sources. Not all of these are listed yet.{"\n\n"}
+            If a photo is yours and you want it credited or removed, use the contact email shown on Jourrrney's Google Play page.
           </Text>
         }
         ListFooterComponent={

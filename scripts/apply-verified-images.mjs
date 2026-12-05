@@ -26,7 +26,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEST_FILE = join(ROOT, "src/data/destinations.ts");
 const CREDITS_JSON = join(ROOT, "scripts/data/photo-credits.json");
 const CREDITS_TS = join(ROOT, "src/data/photoCredits.ts");
-const UA = "JourneyApp-ImageResearch/1.0 (https://github.com/prvnkmr370-droid/Jourrrney-Rep1)";
+const UA = "TravelDataCheck/1.0";
 const MAX_GALLERY = 12;
 
 const files = process.argv.slice(2);

@@ -31,28 +31,9 @@ export function hasEveningTips(d: Destination): boolean {
   return cleanAreas(ws.avoidAreas).length > 0 || ws.precautions.some((p) => AFTER_DARK.test(p));
 }
 
-/** One calm sentence for the top of the page. */
-export function safetyVerdict(d: Destination): string {
-  const base: Record<Destination["womenSafety"]["level"], string> = {
-    "Very Safe": "A comfortable place for women to explore, including on your own.",
-    Safe: "A comfortable place for most visitors. A few easy habits help.",
-    Moderate: "Lovely to explore with a little planning. Busy tourist areas are the easiest.",
-    "Exercise Caution": "Best explored with a little extra planning, ideally with company. Busy places and daylight make it easier.",
-  };
-  return base[d.womenSafety.level] + (hasEveningTips(d) ? " Evenings are nicest in busy, well-lit areas." : "");
-}
-
-/** The one line under "Safety tips and help" on the home page. */
+/** The one line under "Safety tips and help" on the place's page. It comes from the guide's tips, not from any score. */
 export function safetyTeaser(d: Destination): string {
-  switch (d.womenSafety.level) {
-    case "Very Safe":
-    case "Safe":
-      return hasEveningTips(d) ? "Easy going by day · evenings best in busy areas" : "Easy going, day and night";
-    case "Moderate":
-      return "Easy in busy areas · plan a little for evenings";
-    default:
-      return "Best with company · plan ahead for evenings";
-  }
+  return hasEveningTips(d) ? "Helplines and easy habits · evenings best in busy areas" : "Helplines, easy habits and who to call";
 }
 
 /** Notes in the guide's advisory that it marks as a warning (air quality, restricted areas...). */

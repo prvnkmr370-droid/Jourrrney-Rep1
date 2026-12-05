@@ -30,9 +30,12 @@ interface WeatherState {
 // WMO weather codes, as returned by Open-Meteo's `weather_code` field.
 function describeCode(code: number): { label: string; emoji: string; severity: WeatherSeverity } {
   if ([95, 96, 99].includes(code)) return { label: "Thunderstorm", emoji: "⛈️", severity: "severe" };
-  if ([65, 67, 75, 77, 82].includes(code)) return { label: "Heavy rain/snow", emoji: "🌧️", severity: "severe" };
-  if ([55, 56, 57, 63, 73, 81, 86].includes(code)) return { label: "Moderate rain/snow", emoji: "🌦️", severity: "caution" };
-  if ([51, 53, 61, 71, 80, 85].includes(code)) return { label: "Light rain/snow", emoji: "🌦️", severity: "clear" };
+  if ([65, 67, 82].includes(code)) return { label: "Heavy rain", emoji: "🌧️", severity: "severe" };
+  if ([75, 77].includes(code)) return { label: "Heavy snow", emoji: "🌧️", severity: "severe" };
+  if ([55, 56, 57, 63, 81].includes(code)) return { label: "Moderate rain", emoji: "🌦️", severity: "caution" };
+  if ([73, 86].includes(code)) return { label: "Moderate snow", emoji: "🌦️", severity: "caution" };
+  if ([51, 53, 61, 66, 80].includes(code)) return { label: "Light rain", emoji: "🌦️", severity: "clear" };
+  if ([71, 85].includes(code)) return { label: "Light snow", emoji: "🌦️", severity: "clear" };
   if ([45, 48].includes(code)) return { label: "Fog", emoji: "🌫️", severity: "caution" };
   if ([1, 2, 3].includes(code)) return { label: "Partly cloudy", emoji: "⛅", severity: "clear" };
   return { label: "Clear sky", emoji: "☀️", severity: "clear" };

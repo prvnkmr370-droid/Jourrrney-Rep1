@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "journey-app",
+    "name": "Jourrrney",
     "slug": "journey-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,15 +12,20 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.journeyapp.mobile",
+      "bundleIdentifier": "com.jourrrney.app",
       "infoPlist": {
-        "LSApplicationQueriesSchemes": ["uber", "olacabs", "rapido", "nammayatri"]
+        "LSApplicationQueriesSchemes": [
+          "uber",
+          "olacabs",
+          "rapido",
+          "nammayatri"
+        ]
       }
     },
     "android": {
-      "package": "com.journeyapp.mobile",
+      "package": "com.jourrrney.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F4F1E9",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -30,11 +35,11 @@
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "config": {
-        "googleMaps": {
-          "apiKey": "REPLACE_WITH_YOUR_ANDROID_MAPS_API_KEY"
-        }
-      }
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "versionCode": 2
     },
     "platforms": [
       "ios",
@@ -51,17 +56,27 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Journey uses your location to suggest a starting city for trip planning and nearby destinations."
+          "locationWhenInUsePermission": "Jourrrney uses your location to suggest a starting city for trip planning and nearby destinations."
         }
       ],
       [
         "expo-image-picker",
         {
           "photosPermission": "Jourrrney uses your photos so Tia can suggest a destination inspired by a picture you share.",
-          "cameraPermission": "Jourrrney uses your camera so Tia can suggest a destination inspired by a photo you take."
+          "cameraPermission": "Jourrrney uses your camera so Tia can suggest a destination inspired by a photo you take.",
+          "microphonePermission": false
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#0D5C63"
+        }
+      ]
     ],
     "extra": {
       "router": {},

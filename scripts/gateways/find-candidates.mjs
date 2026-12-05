@@ -106,7 +106,7 @@ async function road(a, b) {
 }
 
 /* ---------- Wikidata: railway stations with an Indian Railways code ---------- */
-const UA = "JourneyApp-data/1.0 (https://jourrrney.in; prvnkmr370@gmail.com)";
+const UA = "TravelDataCheck/1.0";
 async function wikidataStations(point, radiusKm) {
   const query = `SELECT ?sLabel ?code ?coord WHERE {
     SERVICE wikibase:around { ?s wdt:P625 ?coord . bd:serviceParam wikibase:center "Point(${point.lon} ${point.lat})"^^geo:wktLiteral . bd:serviceParam wikibase:radius "${radiusKm}" . }

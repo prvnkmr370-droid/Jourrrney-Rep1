@@ -10,7 +10,7 @@ Reads geocode_cache.jsonl (read only); appends to wikidata_cache.jsonl; resumabl
 import json, sys, os, re, time, unicodedata, urllib.parse, urllib.request
 
 PLACES, OUT = sys.argv[1], sys.argv[2]
-UA = "JourneyApp-data/1.0 (https://jourrrney.in; prvnkmr370@gmail.com)"
+UA = "TravelDataCheck/1.0"
 API = "https://www.wikidata.org/w/api.php"
 CACHE = os.path.join(OUT, os.environ.get("WD_CACHE", "wikidata_cache.jsonl"))
 

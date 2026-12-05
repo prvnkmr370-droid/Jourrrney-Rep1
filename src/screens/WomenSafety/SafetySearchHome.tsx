@@ -1,47 +1,63 @@
 /** Source of truth: Figma "3.1 Safety Search Home". */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { View, Text, Pressable, TextInput, ScrollView } from "react-native";
 import DestImage from "@/components/DestImage";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ChevronRight, Search, X } from "lucide-react-native";
 import { ComfortIcon } from "@/components/ComfortIcon";
-import { DESTINATIONS, getSafetyColor, type Destination } from "@/data/destinations";
+import { DESTINATIONS, type Destination } from "@/data/destinations";
+import { comfortGrade, comfortTone } from "@/data/comfort";
+import { useRatingsStore } from "@/store/useRatingsStore";
 import { findLiveMatches, matchNonIndiaPlace } from "@/data/matchDestination";
 import { withOpacity } from "@/components/withOpacity";
-import { useResolvedScheme, useThemeColors } from "@/theme/useThemeColors";
+import { useThemeColors } from "@/theme/useThemeColors";
+import SosCard from "@/components/safety/SosCard";
 
 interface Props {
   onSelectDestination: (d: Destination) => void;
   onTravelSafeSteps: () => void;
   onTripPrep: () => void;
+  onEmergencyContacts: () => void;
   tabBarHeight?: number;
 }
 
-export default function SafetySearchHome({ onSelectDestination, onTravelSafeSteps, onTripPrep, tabBarHeight = 0 }: Props) {
+export default function SafetySearchHome({ onSelectDestination, onTravelSafeSteps, onTripPrep, onEmergencyContacts, tabBarHeight = 0 }: Props) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
-  const isDark = useResolvedScheme() === "dark";
+  const places = useRatingsStore((s) => s.places);
+  useEffect(() => {
+    void useRatingsStore.getState().refresh();
+  }, []);
 
   const [query, setQuery] = useState("");
 
-  // Rendering all 1150+ destinations at once (in a plain ScrollView, with
-  // no virtualization) was the actual cause of the slow load — not the
-  // per-card content. Default view now shows just one representative per
-  // state/UT (the highest-reviewed non-hidden destination in that state),
-  // which keeps the list short while still surfacing every region. Typing
-  // a query searches the full dataset via the same fuzzy matcher used by
-  // the main Search screen, so any of the 1150+ destinations is still
-  // reachable — just not all mounted up front.
-  const defaultRated = useMemo(() => {
-    const bestPerState = new Map<string, Destination>();
+  /** The place's Comfort Index from travellers' reviews, or null while it has none. */
+  const indexOf = (d: Destination) => places[d.id]?.comfort?.index ?? null;
+
+  // Places travellers have given a Comfort Index come first, highest first.
+  const rated = useMemo(
+    () =>
+      DESTINATIONS.filter((d) => places[d.id]?.comfort?.index != null).sort(
+        (a, b) => places[b.id].comfort!.index! - places[a.id].comfort!.index!,
+      ),
+    [places],
+  );
+
+  // Rendering every destination at once (in a plain ScrollView, with no
+  // virtualization) is slow, so below the rated places the default view shows
+  // one place per state/UT that is still waiting for reviews, by state name.
+  // Typing a query searches the full dataset with the same matcher as the main
+  // Search screen, so every destination is still reachable.
+  const waiting = useMemo(() => {
+    const onePerState = new Map<string, Destination>();
     for (const d of DESTINATIONS) {
-      if (d.hidden) continue;
-      const current = bestPerState.get(d.state);
-      if (!current || d.reviews > current.reviews) bestPerState.set(d.state, d);
+      if (d.hidden || places[d.id]?.comfort?.index != null) continue;
+      const current = onePerState.get(d.state);
+      if (!current || d.listOrder > current.listOrder) onePerState.set(d.state, d);
     }
-    return [...bestPerState.values()].sort((a, b) => b.womenSafety.score - a.womenSafety.score);
-  }, []);
+    return [...onePerState.values()].sort((a, b) => a.state.localeCompare(b.state));
+  }, [places]);
 
   // A query naming a well-known place outside India (e.g. "dubai") must
   // never silently surface a coincidental fuzzy match (e.g. "Dubdi
@@ -51,12 +67,49 @@ export default function SafetySearchHome({ onSelectDestination, onTravelSafeStep
   // match" empty state below almost never fires for exactly the queries
   // that most need it.
   const nonIndiaPlace = useMemo(() => matchNonIndiaPlace(query), [query]);
-  const searchRated = useMemo(() => {
+  const matches = useMemo(() => {
     if (!query.trim() || nonIndiaPlace) return [];
-    return findLiveMatches(query, 20).sort((a, b) => b.womenSafety.score - a.womenSafety.score);
+    return findLiveMatches(query, 20); // best match first
   }, [query, nonIndiaPlace]);
 
-  const rated = query.trim() ? searchRated : defaultRated;
+  const searching = query.trim().length > 0;
+  const sections = searching
+    ? [{ title: null, list: matches }]
+    : [
+        { title: "Rated by travellers", list: rated },
+        { title: "Waiting for reviews", list: waiting },
+      ].filter((s) => s.list.length > 0);
+
+  const row = (d: Destination) => {
+    const index = indexOf(d);
+    const tone = index === null ? null : c[comfortTone(index)];
+    return (
+      <Pressable
+        key={d.id}
+        accessibilityRole="button"
+        accessibilityLabel={`${d.name}, ${d.state}. ${index === null ? "No reviews yet" : `Comfort Index ${index.toFixed(1)} out of 10, ${comfortGrade(index)}`}`}
+        onPress={() => onSelectDestination(d)}
+        style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 12 }}
+      >
+        <DestImage source={{ uri: d.image }} style={{ width: 56, height: 64, borderRadius: 12 }} contentFit="cover" />
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 14, color: c.textPrimary }}>{d.name}</Text>
+          <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: c.textSecondary }}>{d.state}</Text>
+        </View>
+        {index !== null && tone ? (
+          <View style={{ alignItems: "center", minWidth: 68, backgroundColor: withOpacity(tone, 0.15), borderRadius: 12, paddingVertical: 6, paddingHorizontal: 10 }}>
+            <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: tone }}>{index.toFixed(1)}</Text>
+            <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 10, color: tone }}>{comfortGrade(index)}</Text>
+          </View>
+        ) : (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 11.5, color: c.primary }}>No reviews yet</Text>
+            <ChevronRight color={c.primary} size={16} />
+          </View>
+        )}
+      </Pressable>
+    );
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -69,13 +122,14 @@ export default function SafetySearchHome({ onSelectDestination, onTravelSafeStep
           Travel India with confidence & assurance
         </Text>
         <View style={{ flexDirection: "row", gap: 8 }}>
-          <StatPill label="23 Safe States" />
           <StatPill label="24/7 Helplines" />
           <StatPill label="8 Solo Tips" />
         </View>
       </LinearGradient>
 
       <ScrollView contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 40 + tabBarHeight }} showsVerticalScrollIndicator={false}>
+        <SosCard onManageContacts={onEmergencyContacts} />
+
         <Pressable
           onPress={onTravelSafeSteps}
           style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: withOpacity(c.teal, 0.08), borderWidth: 1.5, borderColor: withOpacity(c.teal, 0.35), borderRadius: 16, padding: 14 }}
@@ -102,6 +156,9 @@ export default function SafetySearchHome({ onSelectDestination, onTravelSafeStep
 
         <View>
           <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: c.textPrimary, marginBottom: 12 }}>Comfort Index by Destination</Text>
+          <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 18, color: c.textSecondary, marginTop: -8, marginBottom: 12 }}>
+            From travellers' reviews only. Open a place to review it.
+          </Text>
 
           <View
             style={{
@@ -132,41 +189,21 @@ export default function SafetySearchHome({ onSelectDestination, onTravelSafeStep
               We're currently focused on destinations within India — happy to help you check safety info anywhere in India though!
             </Text>
           )}
-          {query.trim().length > 0 && !nonIndiaPlace && rated.length === 0 && (
+          {query.trim().length > 0 && !nonIndiaPlace && matches.length === 0 && (
             <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, color: c.textSecondary, marginBottom: 10 }}>
               No destinations match "{query.trim()}".
             </Text>
           )}
 
           <View style={{ gap: 10 }}>
-            {rated.map((d) => {
-              const scoreColor = getSafetyColor(d.womenSafety.score, isDark);
-              return (
-                <Pressable
-                  key={d.id}
-                  onPress={() => onSelectDestination(d)}
-                  style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 12 }}
-                >
-                  <DestImage source={{ uri: d.image }} style={{ width: 56, height: 64, borderRadius: 12 }} contentFit="cover" />
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 14, color: c.textPrimary }}>{d.name}</Text>
-                    <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary, marginBottom: 6 }}>{d.state}</Text>
-                    <View style={{ flexDirection: "row", gap: 2 }}>
-                      {Array.from({ length: 10 }).map((_, i) => (
-                        <View
-                          key={i}
-                          style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: i < d.womenSafety.score ? c.success : c.surfaceAlt }}
-                        />
-                      ))}
-                    </View>
-                  </View>
-                  <View style={{ alignItems: "center", backgroundColor: withOpacity(scoreColor, 0.15), borderRadius: 12, paddingVertical: 6, paddingHorizontal: 10 }}>
-                    <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: scoreColor }}>{d.womenSafety.score}</Text>
-                    <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 9, color: scoreColor }}>{d.womenSafety.level === "Very Safe" ? "Excellent" : d.womenSafety.level}</Text>
-                  </View>
-                </Pressable>
-              );
-            })}
+            {sections.map((section) => (
+              <View key={section.title ?? "search"} style={{ gap: 10 }}>
+                {section.title ? (
+                  <Text accessibilityRole="header" style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.textSecondary, marginTop: 4 }}>{section.title}</Text>
+                ) : null}
+                {section.list.map(row)}
+              </View>
+            ))}
           </View>
         </View>
       </ScrollView>

@@ -2,14 +2,12 @@
  * Ported from the Make prototype's SettingsTab, with the rows that
  * overlap earlier-built screens merged into those real screens instead
  * of being duplicated as disconnected toggles:
- *  - "Safety alerts" now opens Safety Guard Setup (its real toggles live
- *    there — curfew/area alerts, live location sharing).
- *  - "Offline maps" now opens Offline Maps & Guides (the real per-guide
- *    download list) instead of being a single unconnected boolean.
- *  - "Login & security" opens Settings & Privacy (sign in/out lives
- *    there); "Privacy & sharing" opens the Privacy Policy document.
- * "Notifications" stays a simple local toggle — there's no notification
- * backend, so it's intentionally inert beyond its own screen.
+ *  - "Safety alerts" opens Emergency contacts (who gets the SOS text,
+ *    its words, a test message and location permission).
+ *  - "Account & privacy" opens Settings & Privacy (sign in/out lives
+ *    there); "Privacy policy" opens the Privacy Policy document.
+ * Only things that work are listed. Notifications, offline maps and travel
+ * documents have no rows until they are real (OfflineMaps.tsx is kept).
  *
  * "Dark mode" is a real 3-way System/Light/Dark control backed by
  * useThemeStore — a plain on/off Switch can't represent "follow system"
@@ -17,14 +15,14 @@
  * Budget tab's tier selector. For a real (email) account, picking a mode
  * also persists to journey-backend via useProfileStore.setThemeMode, so
  * the choice follows the account across reinstalls/devices — for guests
- * and the fake Google/Apple accounts it still applies instantly,
- * just without that cross-device sync (no backend account to save it to).
+ * it still applies instantly, just without that cross-device sync (no
+ * backend account to save it to).
  */
 import { useState } from "react";
-import { View, Text, Pressable, Switch, ScrollView, Alert } from "react-native";
+import { View, Text, Pressable, ScrollView, Alert } from "react-native";
 import { router } from "expo-router";
 import * as Updates from "expo-updates";
-import { Bell, Shield, Globe, Lock, FileText, ChevronRight, Sparkles, Images, History, Trash2 } from "lucide-react-native";
+import { Shield, Lock, ChevronRight, Sparkles, Images, History, Trash2 } from "lucide-react-native";
 import { ComfortIcon, type IconComponent } from "@/components/ComfortIcon";
 import { useProfileStore } from "@/store/useProfileStore";
 import DeleteAccountSheet from "@/components/DeleteAccountSheet";
@@ -46,7 +44,6 @@ export default function SettingsTab() {
   // Only a real account (a saved sign-in token) has anything on the server to delete.
   const hasRealAccount = useProfileStore((s) => !!s.token);
   const mode = useThemeStore((s) => s.mode);
-  const [notifications, setNotifications] = useState(true);
   const [showDelete, setShowDelete] = useState(false);
 
   // The backend remembers a signed-in user's own earlier AI requests to
@@ -99,9 +96,7 @@ export default function SettingsTab() {
           PREFERENCES
         </Text>
 
-        <ToggleRow icon={Bell} label="Notifications" sub="Trip reminders & alerts" value={notifications} onValueChange={setNotifications} c={c} />
-        <NavRow icon={ComfortIcon} label="Safety alerts" sub="Women safety tips per destination" onPress={() => router.push("/profile/safety-guard")} c={c} />
-        <NavRow icon={Globe} label="Offline maps" sub="Save maps without data" onPress={() => router.push("/profile/offline-maps")} c={c} />
+        <NavRow icon={ComfortIcon} label="Safety alerts" sub="Emergency contacts and SOS message" onPress={() => router.push("/profile/safety-guard")} c={c} />
 
         <View style={{ paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: 1, borderTopColor: c.borderSoft }}>
           <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 13, color: c.textPrimary, marginBottom: 2 }}>Appearance</Text>
@@ -131,8 +126,8 @@ export default function SettingsTab() {
         <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 11, letterSpacing: 1, color: c.textSecondary, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 8 }}>
           ACCOUNT
         </Text>
-        <NavRow icon={Lock} label="Login & security" sub="Sign in, password, sessions" onPress={() => router.push("/profile/settings")} c={c} />
-        <NavRow icon={Shield} label="Privacy & sharing" sub="Control what you share" onPress={() => router.push("/profile/legal/privacy")} c={c} />
+        <NavRow icon={Lock} label="Account & privacy" sub={isSignedIn ? "Sign out, delete account, policies" : "Sign in and policies"} onPress={() => router.push("/profile/settings")} c={c} />
+        <NavRow icon={Shield} label="Privacy policy" sub="How we use your information" onPress={() => router.push("/profile/legal/privacy")} c={c} />
         <NavRow icon={Images} label="Photo credits" sub="Who took the photos in this app" onPress={() => router.push("/profile/photo-credits")} c={c} />
         <NavRow icon={History} label="Clear search history" sub="Remove your recent searches from this phone" onPress={handleClearSearches} c={c} />
         {isSignedIn && (
@@ -141,13 +136,6 @@ export default function SettingsTab() {
         {hasRealAccount && (
           <NavRow icon={Trash2} label="Delete my account" sub="Permanently remove your account and data" onPress={() => setShowDelete(true)} c={c} danger />
         )}
-        <NavRow
-          icon={FileText}
-          label="Travel documents"
-          sub="ID, passport, visa info"
-          onPress={() => Alert.alert("Travel documents", "This is a placeholder — no real document storage is wired up yet.")}
-          c={c}
-        />
       </View>
 
       {isSignedIn && (
@@ -176,21 +164,6 @@ export default function SettingsTab() {
         }}
       />
     </ScrollView>
-  );
-}
-
-function ToggleRow({ icon: Icon, label, sub, value, onValueChange, c }: { icon: IconComponent; label: string; sub: string; value: boolean; onValueChange: (v: boolean) => void; c: ReturnType<typeof useThemeColors> }) {
-  return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: 1, borderTopColor: c.borderSoft }}>
-      <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: withOpacity(c.teal, 0.12), alignItems: "center", justifyContent: "center" }}>
-        <Icon color={c.teal} size={16} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 13, color: c.textPrimary }}>{label}</Text>
-        <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }}>{sub}</Text>
-      </View>
-      <Switch value={value} onValueChange={onValueChange} trackColor={{ true: c.primary, false: "#D6D3D1" }} thumbColor="#FFFFFF" />
-    </View>
   );
 }
 

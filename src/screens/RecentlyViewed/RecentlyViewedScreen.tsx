@@ -13,11 +13,13 @@ import { ArrowLeft, Star } from "lucide-react-native";
 import { DESTINATIONS, type Destination } from "@/data/destinations";
 import { useRecentlyViewedStore } from "@/store/useRecentlyViewedStore";
 import { useThemeColors } from "@/theme/useThemeColors";
+import { useRatingsStore } from "@/store/useRatingsStore";
 
 export default function RecentlyViewedScreen() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const recentIds = useRecentlyViewedStore((s) => s.destinationIds);
+  const ratings = useRatingsStore((s) => s.places);
   const destinations = recentIds
     .map((id) => DESTINATIONS.find((d) => d.id === id))
     .filter((d): d is Destination => !!d);
@@ -48,9 +50,13 @@ export default function RecentlyViewedScreen() {
                 <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: c.textPrimary }}>{d.name}</Text>
                 <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: c.textSecondary, marginBottom: 4 }}>{d.state}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Star color="#FBBF24" fill="#FBBF24" size={12} />
-                  <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 12, color: c.textPrimary }}>{d.rating}</Text>
-                  <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: c.primary, marginLeft: 6 }}>
+                  {ratings[d.id]?.average != null ? (
+                    <>
+                      <Star color="#FBBF24" fill="#FBBF24" size={12} />
+                      <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 12, color: c.textPrimary, marginRight: 6 }}>{ratings[d.id].average?.toFixed(1)}</Text>
+                    </>
+                  ) : null}
+                  <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: c.primary }}>
                     ₹{d.budgetBreakdown[0]?.perDayPerPerson.toLocaleString("en-IN")}+/day
                   </Text>
                 </View>

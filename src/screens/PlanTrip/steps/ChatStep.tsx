@@ -49,6 +49,7 @@ import { withOpacity } from "@/components/withOpacity";
 import { getTabBarFootprint } from "@/components/BottomTabBar";
 import { STYLE_CONFIGS, type TravelStyle } from "../data";
 import { parseTripMessage, parseMultiDestinationMessage, extractDays, wordToNumber, MAX_TRIP_DAYS, SUGGESTED_DESTINATIONS, type TripSegment } from "../parseTripMessage";
+import { parseParty, partyLong, partyShort, CHILD_PRICE_NOTE } from "../travellers";
 import { tryParseTripIntent } from "../aiIntent";
 import AiPromptsNote from "./AiPromptsNote";
 import ReportAiSheet from "@/components/ReportAiSheet";
@@ -56,7 +57,7 @@ import type { ReportTarget } from "@/utils/aiReport";
 import { useAiAccessStore } from "@/store/useAiAccessStore";
 import { useTripDraftStore, type TripDraft } from "@/store/useTripDraftStore";
 import { draftLegs, describeTripDraft } from "../tripDraft";
-import { TripChips, PopularCards, CountStepper, PeopleCards, StayCards, SummaryCard, peopleLabel, peopleLong, STAY_GENERIC, DAY_OPTIONS, type TripFacet, type PeopleOption, type StayOption } from "./ChatWidgets";
+import { TripChips, PopularCards, CountStepper, PeopleCards, TravellerPicker, StayCards, SummaryCard, STAY_GENERIC, DAY_OPTIONS, type TripFacet, type PeopleOption, type StayOption } from "./ChatWidgets";
 
 interface Chip {
   label: string;
@@ -97,7 +98,7 @@ interface Props {
    * dreaming of going" question entirely and opens straight on the days
    * question, since the destination is already known. */
   preselectedDestination?: Destination | null;
-  onReady: (legs: { destination: Destination; days: number }[], people: number, style: TravelStyle, interests: string[]) => void;
+  onReady: (legs: { destination: Destination; days: number }[], people: number, style: TravelStyle, interests: string[], childAges: number[]) => void;
   tabBarHeight?: number;
   /** The person signed in after being turned away from AI and their saved trip is not complete yet (see
    * useTripDraftStore.ts): put the answers back, say so, and ask the next question. A new `nonce` means a new
@@ -132,9 +133,9 @@ const placeAndState = (d: Destination) => {
   return plainName(d) === state ? state : `${plainName(d)}, ${state}`;
 };
 
-/** "Surprise me": one random place from the 60 most-reviewed curated destinations. */
+/** "Surprise me": one random place from the first 60 curated destinations in list order. */
 function surprisePick(): Destination {
-  const top = DESTINATIONS.filter((d) => !d.hidden).sort((a, b) => b.reviews - a.reviews).slice(0, 60);
+  const top = DESTINATIONS.filter((d) => !d.hidden).sort((a, b) => b.listOrder - a.listOrder).slice(0, 60);
   return top[Math.floor(Math.random() * top.length)];
 }
 
@@ -241,14 +242,15 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   // whether every answer is in and Tia is waiting for "Build my trip".
   const [editing, setEditing] = useState<TripFacet | null>(null);
   const [ready, setReady] = useState(false);
-  // Set while Tia is asking "how many of you in all?" after Family or A group.
-  const [countFor, setCountFor] = useState<PeopleOption | null>(null);
+  // Set while Tia is asking for adults and children, after Family, A group, or a typed answer that mentions children.
+  const [countFor, setCountFor] = useState<{ adults: number; children: number; ages: number[] } | null>(null);
   const [inputHeight, setInputHeight] = useState(20);
   const [sending, setSending] = useState(false);
-  const collected = useRef<{ legs: Leg[]; activeLegIndex: number; people: number | null; style: TravelStyle | null; stayType: string | null; interests: string[] }>({
+  const collected = useRef<{ legs: Leg[]; activeLegIndex: number; people: number | null; childAges: number[]; style: TravelStyle | null; stayType: string | null; interests: string[] }>({
     legs: preselectedDestination ? [{ destination: preselectedDestination, days: null }] : [],
     activeLegIndex: 0,
     people: null,
+    childAges: [],
     style: null,
     stayType: null,
     interests: [],
@@ -306,14 +308,23 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   // Called after every change to `collected`. A typed idea that was waiting for AI is dropped here: the person
   // has moved on with answers, so replaying it after sign-in would undo them.
   const saveDraft = () => {
-    const { legs, people, style, stayType, interests } = collected.current;
+    const { legs, people, childAges, style, stayType, interests } = collected.current;
     if (legs.length === 0) return;
     useTripDraftStore.getState().save({
       fromDestId: preselectedDestination?.id ?? null,
       legs: legs.map((l) => ({ destinationId: l.destination.id, days: l.days })),
-      people, style, stayType, interests: [...interests],
+      people, childAges: [...childAges], style, stayType, interests: [...interests],
       pendingText: null,
     });
+  };
+
+  // Children typed without every age: kept until the "who is going" question, which then opens filled in.
+  const pendingParty = useRef<{ adults: number; children: number; ages: number[] } | null>(null);
+  const rememberParty = (party: { adults: number | null; children: number; childAges: number[] }) => {
+    const complete = party.adults !== null && party.childAges.length === party.children;
+    collected.current.people = complete ? party.adults! + party.children : null;
+    collected.current.childAges = complete ? party.childAges : [];
+    pendingParty.current = complete ? null : { adults: party.adults ?? 2, children: party.children, ages: party.childAges };
   };
 
   // Single source of truth for "what do we still need to ask" — every
@@ -343,6 +354,15 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
       return;
     }
     if (!people) {
+      const pending = pendingParty.current;
+      if (pending) {
+        pendingParty.current = null;
+        setPhase("travelers");
+        setCountFor(pending);
+        pushAi("Lovely. Check the adults and children, and add each child's age.");
+        scrollToEnd();
+        return;
+      }
       askTravelers();
       return;
     }
@@ -412,15 +432,17 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     proceedFromCollected();
   };
 
-  const selectTravelers = (n: number) => {
+  /** Everyone going: `n` in all, of whom `childAges.length` are children. */
+  const selectTravelers = (n: number, childAges: number[] = []) => {
     collected.current.people = n;
-    pushUser(peopleLong(n));
+    collected.current.childAges = childAges;
+    pushUser(partyLong(n, childAges));
     setCountFor(null);
     setEditing(null);
     proceedFromCollected();
   };
 
-  // A card answers on its own (Just me, 2 of us) or, for a family or a group, asks for the exact number next.
+  // A card answers on its own (Just me, 2 of us) or, for a family or a group, asks for adults and children next.
   const pickPeople = (o: PeopleOption) => {
     if (!o.ask) {
       selectTravelers(o.n);
@@ -428,7 +450,9 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     }
     pushUser(o.label);
     pushAi(o.ask.prompt);
-    setCountFor(o);
+    // Changing an earlier answer starts from it.
+    const { people, childAges } = collected.current;
+    setCountFor(people && childAges.length ? { adults: people - childAges.length, children: childAges.length, ages: childAges } : { adults: o.ask.adults, children: o.ask.children, ages: [] });
     scrollToEnd();
   };
 
@@ -442,9 +466,9 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   };
 
   const confirmAndGenerate = () => {
-    const { legs, people, style, interests } = collected.current;
+    const { legs, people, childAges, style, interests } = collected.current;
     if (legs.length > 0 && legs.every((l): l is { destination: Destination; days: number } => l.days !== null) && people && style) {
-      onReady(legs, people, style, interests);
+      onReady(legs, people, style, interests, childAges);
     }
   };
 
@@ -497,11 +521,13 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
       legs: preselectedDestination ? [{ destination: preselectedDestination, days: null }] : [],
       activeLegIndex: 0,
       people: null,
+      childAges: [],
       style: null,
       stayType: null,
       interests: [],
     };
     building.current = false;
+    pendingParty.current = null;
     setCountFor(null);
     setMessages([{ id: nextId(), sender: "ai", text: greeting() }]);
     setPhase(preselectedDestination ? "days" : "destination");
@@ -545,10 +571,12 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     const travelerMatch = text.match(
       /\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s*(people|travell?ers?|of us|pax)\b/i,
     );
-    if (travelerMatch) {
+    // A count that mentions children ("2 of us and a baby") is handled by the adults-and-children rules instead.
+    if (travelerMatch && !parseParty(text)) {
       const n = wordToNumber(travelerMatch[1]);
       if (n && n >= 1 && n <= 20 && n !== collected.current.people) {
         collected.current.people = n;
+        collected.current.childAges = [];
         changes.push(`${n} traveller${n === 1 ? "" : "s"}`);
       }
     }
@@ -570,7 +598,20 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     pushUser(text);
     scrollToEnd();
 
+    // "2 adults and 1 child": children need their ages. With every age typed it is taken as the answer; otherwise
+    // the adults-and-children picker opens, filled in with what was said, when that question comes up.
+    const party = parseParty(text);
+    if (party) rememberParty(party);
     const changes = applyCorrections(text);
+    if (party && collected.current.legs.length > 0 && phase !== "destination") {
+      const { people, childAges } = collected.current;
+      if (people) pushAi(`Got it: ${[...changes, partyLong(people, childAges)].join(", ")}.`);
+      setCountFor(null);
+      setEditing(null);
+      proceedFromCollected(true);
+      scrollToEnd();
+      return;
+    }
     if (changes.length > 0) {
       pushAi(`Got it — updated to ${changes.join(", ")}.`);
       setEditing(null);
@@ -657,7 +698,10 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
         setSending(false);
 
         if (intent?.destination) {
-          if (intent.people) collected.current.people = intent.people;
+          if (intent.people && !pendingParty.current && intent.people !== collected.current.people) {
+            collected.current.people = intent.people;
+            collected.current.childAges = [];
+          }
           if (intent.style) {
             collected.current.style = intent.style;
             collected.current.stayType = null;
@@ -805,7 +849,10 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     setSending(false);
 
     if (intent?.destination) {
-      if (intent.people) collected.current.people = intent.people;
+      if (intent.people && !pendingParty.current && intent.people !== collected.current.people) {
+        collected.current.people = intent.people;
+        collected.current.childAges = [];
+      }
       if (intent.style) {
             collected.current.style = intent.style;
             collected.current.stayType = null;
@@ -916,13 +963,13 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   const showChips = useMemo(() => messages[messages.length - 1]?.sender === "ai" && !!messages[messages.length - 1]?.chips, [messages]);
 
   // What each trip chip shows, and which question's cards are open under the chat.
-  const { legs, people, style } = collected.current;
+  const { legs, people, childAges, style } = collected.current;
   const totalDays = legs.reduce((sum, l) => sum + (l.days ?? 0), 0);
   const allDays = legs.length > 0 && legs.every((l) => l.days !== null);
   const chipValues: Record<TripFacet, string | null> = {
     dest: legs.length > 0 ? legs.map((l) => plainName(l.destination)).join(" → ") : null,
     days: allDays ? `${totalDays} day${totalDays === 1 ? "" : "s"}` : null,
-    people: people ? peopleLabel(people) : null,
+    people: people ? partyShort(people, childAges) : null,
     style: style ? collected.current.stayType ?? STAY_GENERIC[style] : null,
   };
   const openQuestion: TripFacet | "count" | "ready" | null =
@@ -965,6 +1012,7 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
       legs: draftLegs(draft),
       activeLegIndex: 0,
       people: draft.people,
+      childAges: draft.childAges ?? [],
       style: draft.style,
       stayType: draft.stayType,
       interests: [...draft.interests],
@@ -1079,15 +1127,23 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
               />
             )}
             {openQuestion === "people" && <PeopleCards onPick={pickPeople} c={c} />}
-            {openQuestion === "count" && countFor?.ask && (
-              <CountStepper key={`count-${countFor.key}`} initial={countFor.ask.start} unit={["person", "people"]} chips={countFor.ask.chips} max={60} onConfirm={selectTravelers} c={c} />
+            {openQuestion === "count" && countFor && (
+              <TravellerPicker
+                key={`party-${countFor.adults}-${countFor.children}-${countFor.ages.join(".")}`}
+                initialAdults={countFor.adults}
+                initialChildren={countFor.children}
+                initialAges={countFor.ages}
+                onConfirm={(adults, ages) => selectTravelers(adults + ages.length, ages)}
+                c={c}
+              />
             )}
             {openQuestion === "style" && <StayCards options={stayOptions} note={stayNote} onPick={selectStay} c={c} />}
             {openQuestion === "ready" && people && style && (
               <SummaryCard
                 image={legs[0].destination.image}
                 title={legs.length > 1 ? chipValues.dest ?? "" : placeAndState(legs[0].destination)}
-                meta={`${totalDays} day${totalDays === 1 ? "" : "s"} · ${peopleLong(people)} · ${collected.current.stayType ?? STAY_GENERIC[style]}`}
+                meta={`${totalDays} day${totalDays === 1 ? "" : "s"} · ${partyLong(people, childAges)} · ${collected.current.stayType ?? STAY_GENERIC[style]}`}
+                note={childAges.length > 0 ? CHILD_PRICE_NOTE : undefined}
                 total={estimate}
                 onBuild={buildTrip}
                 onRestart={restart}

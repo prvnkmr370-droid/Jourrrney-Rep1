@@ -56,7 +56,7 @@ async function road(p, dests) {
     const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&destinations=${need.map((_, i) => i + 1).join(";")}&annotations=distance,duration`;
     let j = null;
     for (let a = 0; a < 4 && !j; a++) {
-      try { const r = await fetch(url, { headers: { "User-Agent": "JourneyApp-data/1.0 (https://jourrrney.in; prvnkmr370@gmail.com)" } }); if (r.ok) j = await r.json(); else await sleep(3000 * (a + 1)); }
+      try { const r = await fetch(url, { headers: { "User-Agent": "TravelDataCheck/1.0" } }); if (r.ok) j = await r.json(); else await sleep(3000 * (a + 1)); }
       catch { await sleep(3000 * (a + 1)); }
     }
     await sleep(900);

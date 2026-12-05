@@ -46,7 +46,7 @@ import {
 import { ComfortIcon, type IconComponent } from "@/components/ComfortIcon";
 import type { Destination } from "./destinations";
 import { SAFETY_OVERRIDES } from "./safetyOverrides";
-import { cleanAreas, safetyTeaser, safetyVerdict, softened } from "@/utils/safetyTone";
+import { cleanAreas, softened } from "@/utils/safetyTone";
 
 export type SafetyCategoryKey =
   | "safetyLevel"
@@ -406,14 +406,13 @@ export function getSafetyDetails(d: Destination): Record<SafetyCategoryKey, Safe
   const base: Record<SafetyCategoryKey, SafetyCategoryContent> = {
     safetyLevel: {
       Icon: ComfortIcon,
-      label: "How it feels",
-      summary: safetyTeaser(d),
+      label: "Local highlights",
+      summary: ws.highlights[0] ?? "A few easy habits for this place",
       details: [
-        safetyVerdict(d),
         ...ws.highlights,
         ...(ws.precautions.length ? [`A few easy habits: ${ws.precautions.map(softened).join("; ")}`] : []),
       ],
-      sourceNote: "This app's own destination safety assessment, based on location, footfall, and available reporting. Not live crime data.",
+      sourceNote: "From our travel guide. Not live crime data.",
     },
     toilets: {
       Icon: Toilet,

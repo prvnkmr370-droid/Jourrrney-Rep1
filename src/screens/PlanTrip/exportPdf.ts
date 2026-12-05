@@ -16,6 +16,7 @@
 import type * as PrintType from "expo-print";
 import type * as SharingType from "expo-sharing";
 import type { TripPlan } from "./data";
+import { partyLong, CHILD_PRICE_NOTE } from "./travellers";
 
 function unwrap<T extends object>(mod: T & { default?: T }): T {
   return mod.default ?? mod;
@@ -88,7 +89,8 @@ function buildHtml(plan: TripPlan): string {
 
   <div class="summary">
     <div class="style">${escapeHtml(plan.styleConfig.label)}</div>
-    <div class="meta">${plan.days} days · ${plan.people} people · ${escapeHtml(plan.destination.name)}</div>
+    <div class="meta">${plan.days} days · ${plan.childAges?.length ? partyLong(plan.people, plan.childAges) : `${plan.people} people`} · ${escapeHtml(plan.destination.name)}</div>
+    ${plan.childAges?.length ? `<div class="meta">${escapeHtml(CHILD_PRICE_NOTE)}</div>` : ""}
     <div class="total">₹${plan.totalCost.toLocaleString("en-IN")} total</div>
     <div class="meta">≈ ₹${perPersonPerDay.toLocaleString("en-IN")}/person/day</div>
   </div>

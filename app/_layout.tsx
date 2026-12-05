@@ -16,8 +16,10 @@ import {
 import { useResolvedScheme, useThemeColors } from "@/theme/useThemeColors";
 import { bootstrapProfileSession } from "@/store/useProfileStore";
 import { useAiAccessStore } from "@/store/useAiAccessStore";
+import { useRatingsStore } from "@/store/useRatingsStore";
 import AiLimitSheet from "@/components/AiLimitSheet";
 import { useAutoUpdate } from "@/hooks/useAutoUpdate";
+import UpdateNotice from "@/components/UpdateNotice";
 
 // Keep the native splash screen up until fonts are ready — our own
 // animated <SplashScreen /> route (app/index.tsx) takes over from there.
@@ -51,6 +53,11 @@ export default function RootLayout() {
   // a previous sign-in — separate from the fonts/splash-screen gate above
   // so a slow/unreachable backend never blocks the app from opening.
   // Once that is known, ask the server whether a guest may use AI at all (a signed-in person always may).
+  // Read the star ratings once at start-up, so cards can show them.
+  useEffect(() => {
+    void useRatingsStore.getState().refresh();
+  }, []);
+
   useEffect(() => {
     Promise.resolve(bootstrapProfileSession())
       .catch(() => {})
@@ -96,9 +103,12 @@ export default function RootLayout() {
           <Stack.Screen name="destination/[id]/[page]" options={{ presentation: "card" }} />
           <Stack.Screen name="recently-viewed" options={{ presentation: "card" }} />
           <Stack.Screen name="safety/[id]" options={{ presentation: "card" }} />
+          <Stack.Screen name="review/[id]" options={{ presentation: "card" }} />
           <Stack.Screen name="safety/travel-safe-steps" options={{ presentation: "card" }} />
           <Stack.Screen name="safety/trip-prep" options={{ presentation: "card" }} />
         </Stack>
+        {/* "An update is ready": offered over the app, never blocking it. */}
+        <UpdateNotice />
         <AiLimitSheet />
       </SafeAreaProvider>
     </GestureHandlerRootView>

@@ -12,7 +12,7 @@ used only if nothing better turns up, and are marked low confidence.
 import json, sys, time, re, unicodedata, urllib.parse, urllib.request, os
 
 PLACES, OUT = sys.argv[1], sys.argv[2]
-UA = "JourneyApp-data/1.0 (https://jourrrney.in; prvnkmr370@gmail.com)"
+UA = "TravelDataCheck/1.0"
 CACHE = os.path.join(OUT, os.environ.get("GEO_CACHE", "photon_cache.jsonl"))
 MAIN = os.path.join(OUT, "geocode_cache.jsonl")
 

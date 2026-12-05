@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { ArrowLeft, Train, Home, Navigation, ChevronDown, ChevronUp, ChevronRight, Download, MapPin, Search, Heart, Car, Flag } from "lucide-react-native";
 import { ComfortIcon } from "@/components/ComfortIcon";
+import { comfortLabel } from "@/data/comfort";
+import { useRatingsStore } from "@/store/useRatingsStore";
 import ReportAiSheet from "@/components/ReportAiSheet";
 import { describeAiPlan, type ReportTarget } from "@/utils/aiReport";
 import DestImage from "@/components/DestImage";
@@ -21,6 +23,8 @@ import { exportItineraryPdf } from "../exportPdf";
 import { MAX_TRIP_DAYS } from "../parseTripMessage";
 import type { PlanTweak, TweakNote } from "../PlanTrip";
 import { holdPlanSession } from "../planSession";
+import { TravellerPicker } from "./ChatWidgets";
+import { partyShort, partyLong, CHILD_PRICE_NOTE } from "../travellers";
 
 interface Props {
   plan: TripPlan;
@@ -156,7 +160,7 @@ export default function ResultStep({ plan, onBack, onRebuild, onTweak, tweakNote
                 {routeLabel}
               </Text>
               <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: "rgba(255,255,255,0.88)", marginTop: 2 }}>
-                {isMultiLeg ? `${plan.legs!.length} stops` : plan.destination.state} · {plan.days} day{plan.days === 1 ? "" : "s"} · {plan.people} traveller{plan.people === 1 ? "" : "s"}
+                {isMultiLeg ? `${plan.legs!.length} stops` : plan.destination.state} · {plan.days} day{plan.days === 1 ? "" : "s"} · {plan.childAges?.length ? partyShort(plan.people, plan.childAges) : `${plan.people} traveller${plan.people === 1 ? "" : "s"}`}
               </Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
                 <HeroPill label={plan.styleConfig.label} />
@@ -191,13 +195,16 @@ export default function ResultStep({ plan, onBack, onRebuild, onTweak, tweakNote
                   {leg.days} day{leg.days === 1 ? "" : "s"} in {leg.destination.name}
                 </Text>
               ))}
-              <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: "rgba(255,255,255,0.75)" }}>{plan.people} people</Text>
+              <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: "rgba(255,255,255,0.75)" }}>{plan.childAges?.length ? partyLong(plan.people, plan.childAges) : `${plan.people} people`}</Text>
             </View>
           ) : (
             <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: "rgba(255,255,255,0.75)", marginTop: 4 }}>
-              {plan.days} days · {plan.people} people · {plan.destination.name}
+              {plan.days} days · {plan.childAges?.length ? partyLong(plan.people, plan.childAges) : `${plan.people} people`} · {plan.destination.name}
             </Text>
           )}
+          {plan.childAges?.length ? (
+            <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, lineHeight: 16, color: "rgba(255,255,255,0.85)", marginTop: 6 }}>{CHILD_PRICE_NOTE}</Text>
+          ) : null}
           <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 28, color: "#FFFFFF", marginTop: 12 }}>
             ₹{plan.totalCost.toLocaleString("en-IN")} total
           </Text>
@@ -417,11 +424,12 @@ function DayPart({ label, text, c }: { label: string; text: string; c: ReturnTyp
 }
 
 /** One stop under a day. Three looks, matching what we actually know:
- * a destination card (photo, safety score, opens that card), a place from the
+ * a destination card (photo, Comfort Index once travellers have given one, opens that card), a place from the
  * destination's own lists (text only), or an AI-added place we have no record
  * of — shown dashed and labelled so it isn't mistaken for something verified. */
 function StopCard({ stop, c }: { stop: PlanStop; c: ReturnType<typeof useThemeColors> }) {
   const meta = [stop.type, stop.distance].filter(Boolean).join(" · ");
+  const comfort = useRatingsStore((s) => (stop.destId ? (s.places[stop.destId]?.comfort?.index ?? null) : null));
 
   if (stop.kind === "card" && stop.destId) {
     const destId = stop.destId;
@@ -449,7 +457,7 @@ function StopCard({ stop, c }: { stop: PlanStop; c: ReturnType<typeof useThemeCo
           {meta ? <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 10.5, color: c.textSecondary, marginTop: 1 }}>{meta}</Text> : null}
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 5 }}>
             <Badge label="In our guide" color={c.teal} />
-            {typeof stop.safetyScore === "number" ? <Badge label={`Safety ${stop.safetyScore}/10`} color={c.textSecondary} /> : null}
+            {comfort !== null ? <Badge label={`Comfort Index ${comfort.toFixed(1)}/10`} color={c.textSecondary} /> : null}
           </View>
         </View>
         <ChevronRight color={c.primary} size={18} />
@@ -558,7 +566,7 @@ function RouteStrip({ origin, destinations, live, c }: { origin: string; destina
           {names.slice(1).join(" → ")}
         </Text>
       </View>
-      {single && live && summary === undefined ? (
+      {single && live && signedIn && summary === undefined ? (
         <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textMuted }}>Checking the route…</Text>
       ) : summary ? (
         <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, lineHeight: 16, color: c.textSecondary }}>{summary} (approximate)</Text>
@@ -567,10 +575,11 @@ function RouteStrip({ origin, destinations, live, c }: { origin: string; destina
   );
 }
 
-/** The destination's own women's-safety rating and the few facts that matter
+/** The destination's Comfort Index (once travellers' reviews give one) and the few facts that matter
  * most before leaving — read straight from the destination's data. */
 function SafetyCard({ dest, showName, c }: { dest: Destination; showName: boolean; c: ReturnType<typeof useThemeColors> }) {
   const ws = dest.womenSafety;
+  const comfort = useRatingsStore((s) => s.places[dest.id]?.comfort?.index ?? null);
   const stayIn = ws.safeZones.slice(0, 2).join(", ");
   const avoid = ws.avoidAreas[0];
   const helpline = ws.emergencyContacts.find((e) => /women/i.test(e.label)) ?? ws.emergencyContacts[0];
@@ -580,7 +589,7 @@ function SafetyCard({ dest, showName, c }: { dest: Destination; showName: boolea
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${dest.name} comfort index details`}
+      accessibilityLabel={`${dest.name} Comfort Index and safety tips`}
       onPress={() => {
         holdPlanSession();
         router.push(`/safety/${dest.id}`);
@@ -590,7 +599,7 @@ function SafetyCard({ dest, showName, c }: { dest: Destination; showName: boolea
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         <ComfortIcon color={c.teal} size={18} />
         <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 13.5, color: c.textPrimary, flex: 1 }}>
-          {showName ? `${dest.name}: ` : ""}Comfort index {ws.score}/10 · {ws.level}
+          {showName ? `${dest.name}: ` : ""}{comfort !== null ? `Comfort Index ${comfortLabel(comfort)}` : "Safety tips and help"}
         </Text>
         <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 11, color: c.teal }}>Details ›</Text>
       </View>
@@ -617,7 +626,6 @@ const INTEREST_TWEAKS = [
   { id: "nature", label: "🌿 More nature" },
   { id: "heritage", label: "🛕 More heritage" },
 ];
-const PEOPLE_CHOICES = [1, 2, 3, 4];
 
 /** "Tweak this plan": one-tap changes that rebuild the same trip, instead of
  * the all-or-nothing restart. */
@@ -649,20 +657,16 @@ function TweakSection({ plan, onTweak, onRebuild, c }: { plan: TripPlan; onTweak
         ))}
       </View>
       {choosingPeople && (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 11.5, color: c.textSecondary }}>Travellers:</Text>
-          {PEOPLE_CHOICES.filter((n) => n !== plan.people).map((n) => (
-            <TweakChip
-              key={n}
-              label={n === 4 ? "4+" : String(n)}
-              onPress={() => {
-                setChoosingPeople(false);
-                onTweak({ kind: "people", count: n });
-              }}
-              c={c}
-            />
-          ))}
-        </View>
+        <TravellerPicker
+          initialAdults={plan.people - (plan.childAges?.length ?? 0)}
+          initialChildren={plan.childAges?.length ?? 0}
+          initialAges={plan.childAges}
+          onConfirm={(adults, childAges) => {
+            setChoosingPeople(false);
+            onTweak({ kind: "people", count: adults + childAges.length, childAges });
+          }}
+          c={c}
+        />
       )}
     </View>
   );

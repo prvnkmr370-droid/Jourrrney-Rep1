@@ -29,6 +29,8 @@ export interface TripDraft {
   fromDestId: string | null;
   legs: { destinationId: string; days: number | null }[];
   people: number | null;
+  /** Ages of the travellers under 18 (see screens/PlanTrip/travellers.ts). Missing in drafts saved earlier. */
+  childAges?: number[];
   style: TravelStyle | null;
   stayType: string | null;
   interests: string[];
@@ -64,6 +66,7 @@ const blank = (): TripDraft => ({
   fromDestId: null,
   legs: [],
   people: null,
+  childAges: [],
   style: null,
   stayType: null,
   interests: [],

@@ -37,5 +37,7 @@ export function deserializePlan(saved: SerializedPlan): TripPlan | null {
       rebuiltLegs.push({ ...leg, destination: legDest });
     }
   }
-  return { ...rest, destination, styleConfig, legs: rebuiltLegs };
+  // Trips saved by an earlier version carry a score line from the old typed-in numbers; those are no longer shown.
+  const tips = rest.tips.filter((tip) => !/^comfort index:/i.test(tip));
+  return { ...rest, tips, destination, styleConfig, legs: rebuiltLegs };
 }

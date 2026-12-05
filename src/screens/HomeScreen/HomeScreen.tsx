@@ -10,6 +10,7 @@ import DestinationCard from "@/components/DestinationCard";
 import { withOpacity } from "@/components/withOpacity";
 import { useRecentlyViewedStore } from "@/store/useRecentlyViewedStore";
 import { useThemeColors } from "@/theme/useThemeColors";
+import { useRatingsStore } from "@/store/useRatingsStore";
 
 const CATEGORIES = ["All", "Heritage", "Beach", "Nature", "Adventure"];
 
@@ -51,10 +52,14 @@ export default function HomeScreen({ tabBarHeight = 0 }: Props) {
       DESTINATIONS.filter((d) => !d.hidden && (activeCategory === "All" || d.category.includes(activeCategory))),
     [activeCategory],
   );
-  const safest = useMemo(
-    () => DESTINATIONS.filter((d) => !d.hidden).sort((a, b) => b.womenSafety.score - a.womenSafety.score).slice(0, 5),
-    [],
-  );
+  // The row ranks places by what women and solo travellers themselves answered (their reviews only), and appears
+  // once at least three places have enough of them: until then there is nothing real to rank.
+  const places = useRatingsStore((s) => s.places);
+  const comfortable = useMemo(() => {
+    const scored = DESTINATIONS.filter((d) => !d.hidden && places[d.id]?.comfort?.womenSolo);
+    if (scored.length < 3) return [];
+    return scored.sort((a, b) => places[b.id].comfort!.womenSolo!.index - places[a.id].comfort!.womenSolo!.index).slice(0, 5);
+  }, [places]);
 
   return (
     // keyboardShouldPersistTaps="handled" is the actual fix for the
@@ -144,11 +149,13 @@ export default function HomeScreen({ tabBarHeight = 0 }: Props) {
         ))}
       </Section>
 
-      <Section title="Safest for Women & Solo Travel" onSeeAll={() => router.push("/(tabs)/safety")} accentColor={c.success}>
-        {safest.map((d) => (
-          <DestinationCard key={d.id} destination={d} onPress={() => goToDestination(d)} stat="safety" />
-        ))}
-      </Section>
+      {comfortable.length > 0 && (
+        <Section title="Comfort Index: Women & Solo" onSeeAll={() => router.push("/(tabs)/safety")} accentColor={c.success}>
+          {comfortable.map((d) => (
+            <DestinationCard key={d.id} destination={d} onPress={() => goToDestination(d)} stat="comfort" />
+          ))}
+        </Section>
+      )}
 
       {recentlyViewed.length > 0 && (
         <Section title="Recently Viewed" onSeeAll={() => router.push("/recently-viewed")}>

@@ -120,7 +120,6 @@ export function resolveStops(dest: Destination, stopNames: unknown): PlanStop[] 
         distance: place.distance,
         destId: card.id,
         image: card.heroImage || card.image,
-        safetyScore: card.womenSafety.score,
       });
     } else if (place) {
       out.push({ name: place.name, kind: "listed", type: place.type, distance: place.distance });

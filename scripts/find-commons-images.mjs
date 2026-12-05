@@ -33,7 +33,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const API = "https://commons.wikimedia.org/w/api.php";
-const UA = "JourneyApp-ImageResearch/1.0 (https://github.com/prvnkmr370-droid/Jourrrney-Rep1)";
+const UA = "TravelDataCheck/1.0";
 const THUMB_WIDTH = 1280;
 const MIN_WIDTH = 1000;
 const MAX_PER_CARD = Number(process.env.CAND_MAX ?? 16);
@@ -50,17 +50,30 @@ if (!cardsPath || !outPath) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Wikimedia limits how fast anonymous tools may ask, so requests are spaced out, and a card whose search was
+// refused is marked `incomplete` rather than reported as having no photos.
+const GAP_MS = Number(process.env.GAP_MS ?? 1200);
+let lastAsk = 0;
+let failures = 0;
+
 async function api(params, attempt = 0) {
   const url = `${API}?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
+  await sleep(Math.max(0, lastAsk + GAP_MS - Date.now()));
+  lastAsk = Date.now();
+  let wait = 5000 * (attempt + 1);
   try {
     const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" } });
-    if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
+    if (res.status === 429 || res.status >= 500) {
+      wait = Math.max(wait, 1000 * Number(res.headers.get("retry-after") ?? 0));
+      throw new Error(`HTTP ${res.status}`);
+    }
     return await res.json();
   } catch (err) {
-    if (attempt < 4) {
-      await sleep(1500 * (attempt + 1));
+    if (attempt < 7) {
+      await sleep(wait);
       return api(params, attempt + 1);
     }
+    failures++;
     console.error("api failed:", err.message, url.slice(0, 140));
     return {};
   }
@@ -163,6 +176,7 @@ for (const card of cards) {
   const radiusM = isWide ? 10000 : 3000;
 
   process.stderr.write(`• ${card.id} ...`);
+  const failedBefore = failures;
   const titles = new Set();
   const fromCat = new Set();
   const catQueries = card.categoryQueries ?? names.slice(0, 2);
@@ -225,7 +239,8 @@ for (const card of cards) {
 
   const score = (c) => (c.signals.inPlaceCategory ? 4 : 0) + (c.signals.catMatch ? 3 : 0) + (c.signals.geoKm !== null && c.signals.geoKm <= 3 ? 2 : 0) + (c.signals.nameMatch ? 1 : 0);
   candidates.sort((a, b) => score(b) - score(a) || b.width * b.height - a.width * a.height);
-  results.push({ id: card.id, name: card.name, state: card.state, existingCount: existing.size, candidateCount: candidates.length, candidates: candidates.slice(0, MAX_PER_CARD) });
+  results.push({ id: card.id, name: card.name, state: card.state, existingCount: existing.size, candidateCount: candidates.length, candidates: candidates.slice(0, MAX_PER_CARD), incomplete: failures > failedBefore });
+  writeFileSync(outPath, JSON.stringify(results, null, 1));
   process.stderr.write(` ${candidates.length} candidates\n`);
 }
 

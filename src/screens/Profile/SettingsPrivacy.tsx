@@ -1,13 +1,10 @@
 /**
- * Source of truth: Figma "5.5 Settings & Privacy Policy". "Export my
- * data" has no real data-export pipeline behind it (no backend to export
- * from yet) — it surfaces a plain confirmation rather than silently doing
- * nothing. Notification rows open the OS notification settings for this
- * app, since there's no in-app notification permission API to toggle
- * directly.
+ * Source of truth: Figma "5.5 Settings & Privacy Policy". The Figma frame also
+ * has "Export my data" and notification rows; neither is listed, because the
+ * app has no data export and sends no notifications.
  */
 import { useState } from "react";
-import { View, Text, Pressable, ScrollView, Alert, Linking } from "react-native";
+import { View, Text, Pressable, ScrollView } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ArrowLeft, ChevronRight } from "lucide-react-native";
@@ -43,18 +40,7 @@ export default function SettingsPrivacy({ onBack }: Props) {
           onPress={() => (isSignedIn ? signOut() : router.push("/onboarding"))}
           c={c}
         />
-        <Row
-          title="Export my data"
-          onPress={() => Alert.alert("Export my data", "This is a placeholder — no real data export is wired up yet.")}
-          c={c}
-        />
         {hasRealAccount && <Row title="Delete my account" onPress={() => setShowDelete(true)} c={c} danger />}
-      </View>
-
-      <SectionLabel c={c}>NOTIFICATIONS</SectionLabel>
-      <View style={{ gap: 10, marginBottom: 24 }}>
-        <StatusRow title="Push notifications" status="On" onPress={() => Linking.openSettings()} c={c} />
-        <StatusRow title="Trip reminders" status="On" onPress={() => Linking.openSettings()} c={c} />
       </View>
 
       <SectionLabel c={c}>LEGAL</SectionLabel>
@@ -65,7 +51,7 @@ export default function SettingsPrivacy({ onBack }: Props) {
       </View>
 
       <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, lineHeight: 16, color: c.textMuted }}>
-        Journey never asks for payment or booking details — this app is a guide, not a marketplace.
+        Jourrrney never asks for payment or booking details — this app is a guide, not a marketplace.
       </Text>
 
       <DeleteAccountSheet
@@ -96,18 +82,6 @@ function Row({ title, onPress, c, danger }: { title: string; onPress: () => void
     >
       <Text style={{ fontFamily: "Poppins_500Medium", fontSize: 14, color: danger ? c.danger : c.textPrimary }}>{title}</Text>
       <ChevronRight color={c.textMuted} size={16} />
-    </Pressable>
-  );
-}
-
-function StatusRow({ title, status, onPress, c }: { title: string; status: string; onPress: () => void; c: ReturnType<typeof useThemeColors> }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 16 }}
-    >
-      <Text style={{ fontFamily: "Poppins_500Medium", fontSize: 14, color: c.textPrimary }}>{title}</Text>
-      <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, color: c.textSecondary }}>{status}</Text>
     </Pressable>
   );
 }

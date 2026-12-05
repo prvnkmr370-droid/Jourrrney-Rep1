@@ -19,19 +19,18 @@ export default function WeatherSection({ destination: d, guide }: { destination:
           {guide.weatherSeasons.map((season) => (
             <Card key={season.season}>
               <View style={{ padding: 14, backgroundColor: rgba(c.primary, 0.06), borderBottomWidth: 1, borderBottomColor: c.border }}>
-                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+                  <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <Text style={{ fontSize: 24 }}>{season.icon}</Text>
-                    <View>
+                    <View style={{ flex: 1 }}>
                       <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.textPrimary }}>{season.season}</Text>
                       <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }}>{season.months}</Text>
                     </View>
                   </View>
-                  <View style={{ alignItems: "flex-end" }}>
-                    <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 12, color: c.teal }}>{season.tempRange}</Text>
-                    <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }}>{season.feels}</Text>
-                  </View>
+                  <Text style={{ flexShrink: 1, maxWidth: "40%", textAlign: "right", fontFamily: "Poppins_700Bold", fontSize: 12, color: c.teal }}>{season.tempRange}</Text>
                 </View>
+                {/* On its own full-width line: beside the temperature, a long description ran off the screen. */}
+                <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, lineHeight: 16, color: c.textSecondary, marginTop: 6 }}>{season.feels}</Text>
               </View>
 
               <View style={{ padding: 14, gap: 12 }}>

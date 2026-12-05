@@ -119,6 +119,8 @@ export interface TripPlan {
   startDate: string | null;
   days: number;
   people: number;
+  /** Ages of the travellers under 18, if any (see travellers.ts). Not used in any price yet. */
+  childAges?: number[];
   style: TravelStyle;
   preferences: string[];
   totalCost: number;
@@ -152,7 +154,7 @@ export interface TripLeg {
 
 /** One place a day visits, after matching what the AI wrote against the
  * destination's own data (see stops.ts). "card" = it is one of our own
- * destination cards (photo, safety score, tappable); "listed" = it is in the
+ * destination cards (photo, tappable); "listed" = it is in the
  * destination's highlights/nearby places but has no card of its own;
  * "unlisted" = the AI named it but we have no record of it, so the UI says so
  * ("Check locally") instead of presenting it as verified. */
@@ -164,7 +166,6 @@ export interface PlanStop {
   /** kind === "card" only — the destination card this stop opens. */
   destId?: string;
   image?: string;
-  safetyScore?: number;
 }
 
 export interface GeneratedDay {
@@ -332,7 +333,6 @@ export function generateItinerary(
 
   const tips = [
     `Best season: ${dest.bestSeason}`,
-    `Comfort index: ${dest.womenSafety.score}/10 — ${dest.womenSafety.level}`,
     style === "backpacker"
       ? "Book IRCTC tickets 60 days ahead. Tatkal opens 1 day before — last resort at 30% premium."
       : style === "comfortable"

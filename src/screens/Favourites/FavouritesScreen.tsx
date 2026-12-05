@@ -15,6 +15,7 @@ import { getTabBarFootprint } from "@/components/BottomTabBar";
 import { signInToSaveText } from "@/components/SignInToSaveSheet";
 import { DESTINATIONS, type Destination } from "@/data/destinations";
 import { useFavourites } from "@/hooks/useFavourites";
+import { useRatingsStore } from "@/store/useRatingsStore";
 import { useThemeColors } from "@/theme/useThemeColors";
 
 const MAX_FONT = 1.3;
@@ -31,6 +32,7 @@ export default function FavouritesScreen() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const fav = useFavourites();
+  const ratings = useRatingsStore((s) => s.places);
   const footprint = getTabBarFootprint(insets.bottom);
 
   // The place just removed, so "Undo" can put it back where it was.
@@ -141,12 +143,13 @@ export default function FavouritesScreen() {
         }
         renderItem={({ item: d }) => {
           const name = d.name.replace(/\s*\([^)]*\)/g, "").trim();
+          const average = ratings[d.id]?.average ?? null;
           return (
             <View style={{ marginHorizontal: 20, marginBottom: 12, flexDirection: "row", alignItems: "stretch", backgroundColor: c.surface, borderRadius: 18, borderWidth: 1, borderColor: c.borderSoft, overflow: "hidden" }}>
               <Pressable
                 onPress={() => router.push(`/destination/${d.id}`)}
                 accessibilityRole="button"
-                accessibilityLabel={`${name}, ${d.state}. Rated ${d.rating}. Opens the place.`}
+                accessibilityLabel={`${name}, ${d.state}.${average !== null ? ` Rated ${average.toFixed(1)} out of 5.` : ""} Opens the place.`}
                 android_ripple={{ color: withOpacity(c.primary, 0.12) }}
                 style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 12, padding: 10 }}
               >
@@ -154,10 +157,12 @@ export default function FavouritesScreen() {
                 <View style={{ flex: 1 }}>
                   <Text numberOfLines={2} maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 16, lineHeight: 22, color: c.textPrimary }}>{name}</Text>
                   <Text numberOfLines={1} maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 19, color: c.textSecondary }}>{d.state.replace(/\s*\([^)]*\)/g, "").trim()}</Text>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 }}>
-                    <Star color="#FBBF24" fill="#FBBF24" size={13} />
-                    <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.textPrimary }}>{d.rating}</Text>
-                  </View>
+                  {average !== null ? (
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 }}>
+                      <Star color="#FBBF24" fill="#FBBF24" size={13} />
+                      <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.textPrimary }}>{average.toFixed(1)}</Text>
+                    </View>
+                  ) : null}
                 </View>
               </Pressable>
               <Pressable

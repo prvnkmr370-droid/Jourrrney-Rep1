@@ -285,12 +285,12 @@ function parsePlacePart(raw: string, days: number | null, interests: string[]): 
 }
 
 // Used only for the "did you mean one of these Indian destinations"
-// nudge after an unmatched place attempt — top few by review count, same
-// popularity proxy used elsewhere (Home autocomplete, Plan Trip's old
+// nudge after an unmatched place attempt — the first few in list order, as
+// used elsewhere (Home autocomplete, Plan Trip's old
 // "Popular" row).
 export const SUGGESTED_DESTINATIONS: Destination[] = [...DESTINATIONS]
   .filter((d) => !d.hidden)
-  .sort((a, b) => b.reviews - a.reviews)
+  .sort((a, b) => b.listOrder - a.listOrder)
   .slice(0, 4);
 
 export interface TripSegment {

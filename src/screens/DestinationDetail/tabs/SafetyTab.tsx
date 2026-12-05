@@ -1,20 +1,21 @@
 /**
- * The "Safety tips and help" page, in a friendly voice (see utils/safetyTone.ts). No score
- * first: one calm sentence for women, what helps here, a few things worth knowing
+ * The "Safety tips and help" page, in a friendly voice (see utils/safetyTone.ts). First the
+ * Comfort Index from travellers' reviews, then what helps here, a few things worth knowing
  * before you go (each with an easy fix), comfortable places, areas that are nicer
  * in daylight or with company (always with somewhere to go instead), easy habits,
  * the usual safety cards, and numbers to call if you ever need a hand.
  *
- * Everything comes from the place's own guide (womenSafety, journeyGuides): this is
- * the guide's view, not live crime data, and the page says so. A real hazard is still
+ * Apart from the Comfort Index, everything comes from the place's own guide (womenSafety,
+ * journeyGuides): this is the guide's view, not live crime data, and the page says so. A real hazard is still
  * listed plainly, just worded kindly. Calm colours (teal, gold) always come with a word
  * and an icon, never colour alone; there is no red and no warning triangle for tips.
  */
 import { View, Text, Pressable, Linking, Alert } from "react-native";
-import { CircleCheck, HeartHandshake, Info, Lightbulb, Moon, Phone, Sparkles, Check, CloudSun } from "lucide-react-native";
+import { CircleCheck, HeartHandshake, Info, Lightbulb, Moon, Phone, Check, CloudSun } from "lucide-react-native";
 import type { Destination } from "@/data/destinations";
 import { getJourneyGuide, type CityHurdle } from "@/data/journeyGuides";
-import { cleanAreas, safetyVerdict, softened } from "@/utils/safetyTone";
+import { cleanAreas, softened } from "@/utils/safetyTone";
+import ComfortIndexCard from "@/components/comfort/ComfortIndexCard";
 import { withOpacity } from "@/components/withOpacity";
 import { useThemeColors } from "@/theme/useThemeColors";
 import { useDestinationWeather } from "@/hooks/useDestinationWeather";
@@ -67,19 +68,8 @@ export default function SafetyTab({ destination: d }: { destination: Destination
 
   return (
     <View style={{ paddingBottom: 8 }}>
-      {/* Our view: one calm sentence, with an honest note about where it comes from. */}
-      <View style={{ marginHorizontal: 16, marginTop: 14, padding: 16, borderRadius: 16, borderWidth: 1.5, borderColor: withOpacity(c.teal, 0.45), backgroundColor: withOpacity(c.teal, 0.07) }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Sparkles color={c.teal} size={15} />
-          <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 12.5, lineHeight: 18, color: c.teal }}>OUR VIEW FOR WOMEN</Text>
-        </View>
-        <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 17, lineHeight: 25, color: c.textPrimary, marginTop: 6 }}>{safetyVerdict(d)}</Text>
-        <View style={{ flexDirection: "row", gap: 6, marginTop: 8 }}>
-          <Info color={c.textSecondary} size={13} style={{ marginTop: 3 }} />
-          <Text maxFontSizeMultiplier={MAX_FONT} style={{ flex: 1, fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 17, color: c.textSecondary }}>
-            From our travel guide for {placeName}, not live crime data. Every trip is different.
-          </Text>
-        </View>
+      <View style={{ marginHorizontal: 16, marginTop: 14 }}>
+        <ComfortIndexCard placeId={d.id} placeName={placeName} />
       </View>
 
       {weather ? (
@@ -193,7 +183,7 @@ export default function SafetyTab({ destination: d }: { destination: Destination
       <View style={{ flexDirection: "row", gap: 8, paddingHorizontal: 20, marginTop: 18 }}>
         <HeartHandshake color={c.gold} size={16} style={{ marginTop: 2 }} />
         <Text maxFontSizeMultiplier={MAX_FONT} style={{ flex: 1, fontFamily: "Poppins_400Regular", fontSize: 12.5, lineHeight: 20, color: c.textSecondary }}>
-          This is our travel guide's own view, written from local tourism guidance, not live crime data. Every trip is different, so go at your own pace and trust your instincts.
+          The tips on this page are our travel guide's own view, written from local tourism guidance, not live crime data. Every trip is different, so go at your own pace and trust your instincts.
         </Text>
       </View>
     </View>

@@ -1,0 +1,2225 @@
+{
+ "changed": [
+  {
+   "id": "araku",
+   "before": "https://aptourism.gov.in/media-data/images/119/Araku-gallery--(1)-720-960.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/ARAKU_VALLEY.jpg/1280px-ARAKU_VALLEY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://aptourism.gov.in/media-data/images/119/Araku-gallery--(1)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/120/Araku-gallery--(2)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/121/Araku-gallery--(3)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/122/Araku-gallery--(4)-720-960.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "ARAKU VALLEY.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:ARAKU_VALLEY.jpg"
+  },
+  {
+   "id": "tirupati",
+   "before": "https://aptourism.gov.in/media-data/images/211/Tirumala-Venkateswara-gallery-(1)-720-960.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tirupati_balagi_temple.jpg/1280px-Tirupati_balagi_temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://aptourism.gov.in/media-data/images/211/Tirumala-Venkateswara-gallery-(1)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/212/Tirumala-Venkateswara-gallery-(2)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/213/Tirumala-Venkateswara-gallery-(3)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/214/Tirumala-Venkateswara-gallery-(4)-720-960.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Tirupati balagi temple.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Tirupati_balagi_temple.jpg"
+  },
+  {
+   "id": "vizag",
+   "before": "https://aptourism.gov.in/media-data/images/174/Vizag-galleries-(1)-720-960.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Bay_of_Bengal_and_Eastern_Coast_Line_%289561631395%29.jpg/1280px-Bay_of_Bengal_and_Eastern_Coast_Line_%289561631395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://aptourism.gov.in/media-data/images/174/Vizag-galleries-(1)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/175/Vizag-galleries-(2)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/176/Vizag-galleries-(3)-720-960.jpg",
+    "https://aptourism.gov.in/media-data/images/886/Submarine_-_Front_View_(4759833761).jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Bay of Bengal and Eastern Coast Line (9561631395).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Bay_of_Bengal_and_Eastern_Coast_Line_(9561631395).jpg"
+  },
+  {
+   "id": "tawang",
+   "before": "https://arunachaltourism.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-04-at-08.31.23-scaled.jpeg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Tawang_Monastery_%28Tibetan_Buddhist%29.jpg/1280px-Tawang_Monastery_%28Tibetan_Buddhist%29.jpg",
+   "removed": [
+    "https://arunachaltourism.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-04-at-08.31.23-scaled.jpeg"
+   ],
+   "proof": "record names the place",
+   "record": "Tawang Monastery (Tibetan Buddhist).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Tawang_Monastery_(Tibetan_Buddhist).jpg"
+  },
+  {
+   "id": "kaziranga",
+   "before": "https://assamtourism.gov.in/images/kaziranga01.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/HP-KZ03.jpg/1280px-HP-KZ03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://assamtourism.gov.in/images/kaziranga01.jpg",
+    "https://assamtourism.gov.in/images/kaziranga02.jpg",
+    "https://assamtourism.gov.in/images/kaziranga03.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "HP-KZ03.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:HP-KZ03.jpg"
+  },
+  {
+   "id": "capitol-complex",
+   "before": "https://chandigarhtourism.gov.in/uploads/_1767762679.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Palace_of_Assembly_Chandigarh.jpg/1280px-Palace_of_Assembly_Chandigarh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://chandigarhtourism.gov.in/uploads/_1767762679.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1767763345.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1767763408.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Palace of Assembly Chandigarh.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Palace_of_Assembly_Chandigarh.jpg"
+  },
+  {
+   "id": "chandigarh",
+   "before": "https://chandigarhtourism.gov.in/uploads/_1767762679.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Sunny_mornings_for_the_Early_birds.jpg/1280px-Sunny_mornings_for_the_Early_birds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://chandigarhtourism.gov.in/uploads/_1767762679.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1553592891.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1767763520.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1767763700.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Sunny mornings for the Early birds.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sunny_mornings_for_the_Early_birds.jpg"
+  },
+  {
+   "id": "chandigarh-bird-park",
+   "before": "https://chandigarhtourism.gov.in/uploads/_1767763700.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/African_grey_parrot_%28psttacus_erithacus%29.jpg/1280px-African_grey_parrot_%28psttacus_erithacus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://chandigarhtourism.gov.in/uploads/_1767763700.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1767763718.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "African grey parrot (psttacus erithacus).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:African_grey_parrot_(psttacus_erithacus).jpg"
+  },
+  {
+   "id": "sukhna-lake",
+   "before": "https://chandigarhtourism.gov.in/uploads/_1767763520.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Sukhna_Lake_at_sunrise_during_monsoon.jpg/1280px-Sukhna_Lake_at_sunrise_during_monsoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://chandigarhtourism.gov.in/uploads/_1767763520.jpg",
+    "https://chandigarhtourism.gov.in/uploads/_1767763533.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Sukhna Lake at sunrise during monsoon.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sukhna_Lake_at_sunrise_during_monsoon.jpg"
+  },
+  {
+   "id": "dudhani-lake",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/dudhani-lake-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Romantic_memorable_picture.jpg/1280px-Romantic_memorable_picture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/dudhani-lake-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/dudhani-lake-2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/dudhani-lake-3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Romantic memorable picture.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Romantic_memorable_picture.jpg"
+  },
+  {
+   "id": "satmaliya-deer-park",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/satmaliya-deer-park-1.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Blue_Bull_or_Nilgai.jpg/1280px-Blue_Bull_or_Nilgai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/satmaliya-deer-park-1.webp",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/satmaliya-deer-park-2.webp",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/satmaliya-deer-park-3.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Blue Bull or Nilgai.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Blue_Bull_or_Nilgai.jpg"
+  },
+  {
+   "id": "vasona-lion-safari",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/vasona-lion-safari-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Asiatic_Lion.jpg/1280px-Asiatic_Lion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/vasona-lion-safari-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/vasona-lion-safari-2.webp",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/dnh/vasona-lion-safari-3.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Asiatic Lion.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Asiatic_Lion.jpg"
+  },
+  {
+   "id": "st-francis-assisi-church",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/diu/st-francis-assisi-church-1.png",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Church_of_St._Francis_of_Assisi_%28Diu%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/diu/st-francis-assisi-church-1.png"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Church of St. Francis of Assisi (Diu).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Church_of_St._Francis_of_Assisi_(Diu).jpg"
+  },
+  {
+   "id": "ancestral-goa",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-ancestral-goa.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Big_Foot_Loutolim_-_Ancestral_Goa_%287837390884%29.jpg/1280px-Big_Foot_Loutolim_-_Ancestral_Goa_%287837390884%29.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-ancestral-goa.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Big Foot Loutolim - Ancestral Goa (7837390884).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Big_Foot_Loutolim_-_Ancestral_Goa_(7837390884).jpg"
+  },
+  {
+   "id": "aravalem-falls",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/Arvalem-waterfall.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/ArvalemFallsGoa.jpg/960px-ArvalemFallsGoa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/Arvalem-waterfall.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "ArvalemFallsGoa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:ArvalemFallsGoa.jpg"
+  },
+  {
+   "id": "archaeological-museum-of-goa",
+   "before": "https://goa-tourism.com/wp-content/uploads/2022/08/banner-museum-archaeological.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Archaeological_Museum_and_Church_of_St._Francis_of_Assisi_in_Goa_DSC02487.JPG/1280px-Archaeological_Museum_and_Church_of_St._Francis_of_Assisi_in_Goa_DSC02487.JPG",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2022/08/banner-museum-archaeological.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Archaeological Museum and Church of St. Francis of Assisi in Goa DSC02487.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Archaeological_Museum_and_Church_of_St._Francis_of_Assisi_in_Goa_DSC02487.JPG"
+  },
+  {
+   "id": "basilica-of-bom-jesus",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/basilica-of-bom-jesus.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/1280px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/basilica-of-bom-jesus.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Front Elevation of Basilica of Bom Jesus.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Front_Elevation_of_Basilica_of_Bom_Jesus.jpg"
+  },
+  {
+   "id": "betul-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/betul-min-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Old_Canon_at_Betul_Fort.jpg/1280px-Old_Canon_at_Betul_Fort.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/betul-min-1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Old Canon at Betul Fort.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Old_Canon_at_Betul_Fort.jpg"
+  },
+  {
+   "id": "bhagwan-mahavir-wildlife-sanctuary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/mahavir-sanctuary-banner-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Cruiser_Male_%28Vindula_erota%29_by_Raju_Kasambe_%281%29._Bhagwan_Mahaveer_Wildlife_Sanctuary%2C_Goa..jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/mahavir-sanctuary-banner-min.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Cruiser Male (Vindula erota) by Raju Kasambe (1). Bhagwan Mahaveer Wildlife Sanctuary, Goa..jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Cruiser_Male_(Vindula_erota)_by_Raju_Kasambe_(1)._Bhagwan_Mahaveer_Wildlife_Sanctuary,_Goa..jpg"
+  },
+  {
+   "id": "bhagwati-devi-temple-pernem",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/bhagvati-devi-temple.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Devi_Bhagvati_Mandir_in_Pedne_%28_Pernem_%29_town_-_panoramio.jpg/1280px-Devi_Bhagvati_Mandir_in_Pedne_%28_Pernem_%29_town_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/bhagvati-devi-temple.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Devi Bhagvati Mandir in Pedne ( Pernem ) town - panoramio.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Devi_Bhagvati_Mandir_in_Pedne_(_Pernem_)_town_-_panoramio.jpg"
+  },
+  {
+   "id": "bondla-wildlife-sanctuary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/banner-bondla-wildlife-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Bondla-13.jpg/1280px-Bondla-13.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/banner-bondla-wildlife-min.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Bondla-13.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Bondla-13.jpg"
+  },
+  {
+   "id": "cabo-de-rama-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/fort-cabo-de-rama-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/The_shore_of_Arabian_sea_from_Cabo_de_Rama_Fort.jpg/1280px-The_shore_of_Arabian_sea_from_Cabo_de_Rama_Fort.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/fort-cabo-de-rama-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "The shore of Arabian sea from Cabo de Rama Fort.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:The_shore_of_Arabian_sea_from_Cabo_de_Rama_Fort.jpg"
+  },
+  {
+   "id": "cabo-raj-niwas",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/fort-raj-niwas-min-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/0/03/Cabo_Raj_Bhavan_in_Goa.png",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/fort-raj-niwas-min-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Cabo Raj Bhavan in Goa.png",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Cabo_Raj_Bhavan_in_Goa.png"
+  },
+  {
+   "id": "carambolim-lake",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-carambolim-lake-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Carambolim_Lake.jpg/1280px-Carambolim_Lake.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-carambolim-lake-1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Carambolim Lake.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Carambolim_Lake.jpg"
+  },
+  {
+   "id": "chapel-of-our-lady-of-the-mount",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/our-lady-of-the-mount.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Chapel_of_Our_Lady_of_the_Mount_-Old_Goa_MG_5709.jpg/1280px-Chapel_of_Our_Lady_of_the_Mount_-Old_Goa_MG_5709.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/our-lady-of-the-mount.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Chapel of Our Lady of the Mount -Old Goa MG 5709.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Chapel_of_Our_Lady_of_the_Mount_-Old_Goa_MG_5709.jpg"
+  },
+  {
+   "id": "chapora-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/fort-chapora-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Chapora_river_Pano_26012016.jpg/1280px-Chapora_river_Pano_26012016.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/fort-chapora-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Chapora river Pano 26012016.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Chapora_river_Pano_26012016.jpg"
+  },
+  {
+   "id": "church-of-mae-de-deus-saligao",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-mae-de-deus.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mae_De_Deus_Church_-Saligao_-Goa_MG_2295.jpg/1280px-Mae_De_Deus_Church_-Saligao_-Goa_MG_2295.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-mae-de-deus.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Mae De Deus Church -Saligao -Goa MG 2295.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mae_De_Deus_Church_-Saligao_-Goa_MG_2295.jpg"
+  },
+  {
+   "id": "church-of-our-lady-of-rosary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/cover-lady-rosary.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Facade_of_the_Church_of_Our_Lady_of_Rosary%2C_Old_Goa%2C_Goa.jpg/960px-Facade_of_the_Church_of_Our_Lady_of_Rosary%2C_Old_Goa%2C_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/cover-lady-rosary.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Facade of the Church of Our Lady of Rosary, Old Goa, Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Church_of_Our_Lady_of_Rosary,_Old_Goa,_Goa.jpg"
+  },
+  {
+   "id": "church-of-st-ana",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-st-ana.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/St-Anne-church-talaulim.jpg/1280px-St-Anne-church-talaulim.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-st-ana.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "St-Anne-church-talaulim.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:St-Anne-church-talaulim.jpg"
+  },
+  {
+   "id": "church-of-st-francis-of-assisi",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/OLDGOA-ST-FRANCIS-OF-ASSISI.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Church_of_St._Francis_of_Assisi_Old_Goa.jpg/1280px-Church_of_St._Francis_of_Assisi_Old_Goa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/OLDGOA-ST-FRANCIS-OF-ASSISI.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Church of St. Francis of Assisi Old Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Church_of_St._Francis_of_Assisi_Old_Goa.jpg"
+  },
+  {
+   "id": "corjuem-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/banner-corjuem-fort-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/9/97/Fort_Corjuem.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/banner-corjuem-fort-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Fort Corjuem.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Fort_Corjuem.jpg"
+  },
+  {
+   "id": "cotigao-wildlife-sanctuary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/cotigao-wildlife-sanctuary-banner-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Bammanbuddo_seaonal_water_falls.jpg/1280px-Bammanbuddo_seaonal_water_falls.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/cotigao-wildlife-sanctuary-banner-min.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Bammanbuddo seaonal water falls.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Bammanbuddo_seaonal_water_falls.jpg"
+  },
+  {
+   "id": "dr-salim-ali-bird-sanctuary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/banner-salim-ali-sanctury-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Black_headed_ibis_and_little_egret%2C_Salim_Ali_Bird_Sanctuary%2C_Goa.jpg/1280px-Black_headed_ibis_and_little_egret%2C_Salim_Ali_Bird_Sanctuary%2C_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/banner-salim-ali-sanctury-min.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Black headed ibis and little egret, Salim Ali Bird Sanctuary, Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Black_headed_ibis_and_little_egret,_Salim_Ali_Bird_Sanctuary,_Goa.jpg"
+  },
+  {
+   "id": "dudhsagar-waterfalls",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/Dudhsagar-1170x614-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Dudhsagar_Falls%2C_Goa_%2851822452300%29.jpg/1280px-Dudhsagar_Falls%2C_Goa_%2851822452300%29.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/Dudhsagar-1170x614-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Dudhsagar Falls, Goa (51822452300).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Dudhsagar_Falls,_Goa_(51822452300).jpg"
+  },
+  {
+   "id": "fort-tiracol",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/Tiracol-Fort-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/The_Terekhol_River_from_Terekhol_Fort%2C_Goa%2C_India.jpg/1280px-The_Terekhol_River_from_Terekhol_Fort%2C_Goa%2C_India.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/Tiracol-Fort-1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "The Terekhol River from Terekhol Fort, Goa, India.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:The_Terekhol_River_from_Terekhol_Fort,_Goa,_India.jpg"
+  },
+  {
+   "id": "kamakshi-saunsthan-temple",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/kamakshi-saunsthan.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Kamakshi_Temple%2C_Shiroda.jpg/1280px-Kamakshi_Temple%2C_Shiroda.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/kamakshi-saunsthan.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Kamakshi Temple, Shiroda.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kamakshi_Temple,_Shiroda.jpg"
+  },
+  {
+   "id": "madanant-mandir",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/madanant-mandir-goa.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Madanant_Savoi-Verem_1.jpg/500px-Madanant_Savoi-Verem_1.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/madanant-mandir-goa.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Madanant Savoi-Verem 1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Madanant_Savoi-Verem_1.jpg"
+  },
+  {
+   "id": "maha-ganapati-temple",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/IMG_20181210_120120.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Shree_Mahaganpati_Temple%2C_Khandola%2C_Ponda_Goa_vrvbgoa2k24_%285%29.jpg/1280px-Shree_Mahaganpati_Temple%2C_Khandola%2C_Ponda_Goa_vrvbgoa2k24_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/IMG_20181210_120120.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Shree Mahaganpati Temple, Khandola, Ponda Goa vrvbgoa2k24 (5).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shree_Mahaganpati_Temple,_Khandola,_Ponda_Goa_vrvbgoa2k24_(5).jpg"
+  },
+  {
+   "id": "mahadev-temple-tambdi-surla",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/temple-mahadev-mandir.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Mahadev_Temple%2C_Tambdi_Surla_in_2025.jpg/1280px-Mahadev_Temple%2C_Tambdi_Surla_in_2025.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/temple-mahadev-mandir.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Mahadev Temple, Tambdi Surla in 2025.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mahadev_Temple,_Tambdi_Surla_in_2025.jpg"
+  },
+  {
+   "id": "mahalsa-temple-mardol",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/shree-mahalasa-temple.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Shri_Mahalasa_Narayani_Temple%2C_Mardol%2C_Goa_vrvbgoa2k24_%286%29.jpg/960px-Shri_Mahalasa_Narayani_Temple%2C_Mardol%2C_Goa_vrvbgoa2k24_%286%29.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/shree-mahalasa-temple.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Shri Mahalasa Narayani Temple, Mardol, Goa vrvbgoa2k24 (6).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shri_Mahalasa_Narayani_Temple,_Mardol,_Goa_vrvbgoa2k24_(6).jpg"
+  },
+  {
+   "id": "manguesh-temple",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/Mangeshi-temple-at-Priol-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Shri_Mangeshi_Temple%2C_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/Mangeshi-temple-at-Priol-1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Shri Mangeshi Temple, Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shri_Mangeshi_Temple,_Goa.jpg"
+  },
+  {
+   "id": "mayem-lake",
+   "before": "https://goa-tourism.com/wp-content/uploads/2022/07/banner-mayem-lake.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Mayem_Lake%2C_Panorama.jpg/1280px-Mayem_Lake%2C_Panorama.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2022/07/banner-mayem-lake.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Mayem Lake, Panorama.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mayem_Lake,_Panorama.jpg"
+  },
+  {
+   "id": "mhadei-wildlife-sanctuary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/banner-mhadei-wildlife-sanctuary-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Forests_of_northern_Western_Ghats_Sahyadri%2C_Mhadei_Wildlife_Sanctuary_Goa..jpg/1280px-Forests_of_northern_Western_Ghats_Sahyadri%2C_Mhadei_Wildlife_Sanctuary_Goa..jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/banner-mhadei-wildlife-sanctuary-min.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Forests of northern Western Ghats Sahyadri, Mhadei Wildlife Sanctuary Goa..jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Forests_of_northern_Western_Ghats_Sahyadri,_Mhadei_Wildlife_Sanctuary_Goa..jpg"
+  },
+  {
+   "id": "mormugao-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/fort-mormugao-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Mormugao_Fort.png/1280px-Mormugao_Fort.png",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/fort-mormugao-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Mormugao Fort.png",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mormugao_Fort.png"
+  },
+  {
+   "id": "museum-of-christian-art",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-museum-christian-art.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Museum_of_Christian_Art%2C_Old_Goa_in_2024_5.jpg/960px-Museum_of_Christian_Art%2C_Old_Goa_in_2024_5.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-museum-christian-art.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Museum of Christian Art, Old Goa in 2024 5.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Museum_of_Christian_Art,_Old_Goa_in_2024_5.jpg"
+  },
+  {
+   "id": "museum-of-goa",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-museum-of-goa.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Museum_of_Goa_%28MOG%29_vrvbgoa2k24_%2846%29.jpg/1280px-Museum_of_Goa_%28MOG%29_vrvbgoa2k24_%2846%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-museum-of-goa.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Museum of Goa (MOG) vrvbgoa2k24 (46).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Museum_of_Goa_(MOG)_vrvbgoa2k24_(46).jpg"
+  },
+  {
+   "id": "naval-aviation-museum",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-naval-aviation-museum.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Sea_Harrier_at_the_Naval_Aviation_Museum.jpg/1280px-Sea_Harrier_at_the_Naval_Aviation_Museum.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-naval-aviation-museum.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Sea Harrier at the Naval Aviation Museum.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sea_Harrier_at_the_Naval_Aviation_Museum.jpg"
+  },
+  {
+   "id": "netravali-lake",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/Bubble-lake-Netravali.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Budbudyanchi_Tali.jpg/1280px-Budbudyanchi_Tali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/Bubble-lake-Netravali.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Budbudyanchi Tali.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Budbudyanchi_Tali.jpg"
+  },
+  {
+   "id": "nunnery-of-santa-monica",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-nunnary-of-santa-monica.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Convent_of_Santa_Monica_%28Goa%29_%281%29.jpg/960px-Convent_of_Santa_Monica_%28Goa%29_%281%29.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-nunnary-of-santa-monica.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Convent of Santa Monica (Goa) (1).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Convent_of_Santa_Monica_(Goa)_(1).jpg"
+  },
+  {
+   "id": "our-lady-of-immaculate-conception",
+   "before": "https://goa-tourism.com/wp-content/uploads/2020/04/immaculate-conception-church-panjim-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Panaji_-_Church_of_Our_Lady_of_the_Immaculate_Conception_-_1.jpg/1280px-Panaji_-_Church_of_Our_Lady_of_the_Immaculate_Conception_-_1.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2020/04/immaculate-conception-church-panjim-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Panaji - Church of Our Lady of the Immaculate Conception - 1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Panaji_-_Church_of_Our_Lady_of_the_Immaculate_Conception_-_1.jpg"
+  },
+  {
+   "id": "rachol-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/banner-rachol-fort-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Arch_of_Rachol_Fort.JPG/1280px-Arch_of_Rachol_Fort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/banner-rachol-fort-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Arch of Rachol Fort.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Arch_of_Rachol_Fort.JPG"
+  },
+  {
+   "id": "rachol-seminary",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-rachol-seminary.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Rachol_Seminary_-_Goa.jpg/1280px-Rachol_Seminary_-_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-rachol-seminary.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Rachol Seminary - Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Rachol_Seminary_-_Goa.jpg"
+  },
+  {
+   "id": "radha-krishna-temple-vasco",
+   "before": "https://goa-tourism.com/wp-content/uploads/2023/12/Radha-Krishna-Temple4.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Birla_Mandir_Goa%2C_India.jpg/1280px-Birla_Mandir_Goa%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2023/12/Radha-Krishna-Temple4.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Birla Mandir Goa, India.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Birla_Mandir_Goa,_India.jpg"
+  },
+  {
+   "id": "reis-magos-church-in-verem",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-reis-magos.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/A_church_at_Reis_Magos%2C_Verem%2C_Goa_vrvbgoa2k24.jpg/1280px-A_church_at_Reis_Magos%2C_Verem%2C_Goa_vrvbgoa2k24.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-reis-magos.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "A church at Reis Magos, Verem, Goa vrvbgoa2k24.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:A_church_at_Reis_Magos,_Verem,_Goa_vrvbgoa2k24.jpg"
+  },
+  {
+   "id": "reis-magos-fort",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/10/banner-fort-reis-magos-min.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Entrance_to_Reis_Magos_Fort.jpg/1280px-Entrance_to_Reis_Magos_Fort.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/10/banner-fort-reis-magos-min.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Entrance to Reis Magos Fort.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Entrance_to_Reis_Magos_Fort.jpg"
+  },
+  {
+   "id": "ruins-of-the-church-of-st-augustine",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/banner-st-augustine.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Ruins_at_St_Augustine%60s_Tower%2C_Old_Goa.jpg/1280px-Ruins_at_St_Augustine%60s_Tower%2C_Old_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/banner-st-augustine.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Ruins at St Augustine`s Tower, Old Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Ruins_at_St_Augustine%60s_Tower,_Old_Goa.jpg"
+  },
+  {
+   "id": "safa-masjid",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/Safa-Masjid.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Safa_Masjid_%28The_Shifa_Shahourie_Masjid%29_-_Ponda%2C_Goa_01.jpg/1280px-Safa_Masjid_%28The_Shifa_Shahourie_Masjid%29_-_Ponda%2C_Goa_01.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/Safa-Masjid.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Safa Masjid (The Shifa Shahourie Masjid) - Ponda, Goa 01.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Safa_Masjid_(The_Shifa_Shahourie_Masjid)_-_Ponda,_Goa_01.jpg"
+  },
+  {
+   "id": "se-cathedral-goa",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/se-cathedral.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Old_Goa%2C_Se_Cathedral%2C_Panoramic_view.jpg/1280px-Old_Goa%2C_Se_Cathedral%2C_Panoramic_view.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/se-cathedral.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Old Goa, Se Cathedral, Panoramic view.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Old_Goa,_Se_Cathedral,_Panoramic_view.jpg"
+  },
+  {
+   "id": "shanta-durga-temple",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/shree-shantadurga-temple.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/6/69/Shri-Shantadurga-Temple%2CGoa.JPG",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/shree-shantadurga-temple.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Shri-Shantadurga-Temple,Goa.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shri-Shantadurga-Temple,Goa.JPG"
+  },
+  {
+   "id": "shri-chandranath-temple",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/shree-chandranath.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Shree_Chandreshwar_Bhootnath_Temple.jpg/1280px-Shree_Chandreshwar_Bhootnath_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/shree-chandranath.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Shree Chandreshwar Bhootnath Temple.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shree_Chandreshwar_Bhootnath_Temple.jpg"
+  },
+  {
+   "id": "shri-datta-mandir",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/12190536ShriDattatreya_Temple_Sanquelim_Main-e1663930846867.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Shri_Dattatreya_Temple_-_Datta_Mandir_-_Sanquelim_Goa_vrvbgoa2k24_%2839%29.jpg/1280px-Shri_Dattatreya_Temple_-_Datta_Mandir_-_Sanquelim_Goa_vrvbgoa2k24_%2839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/12190536ShriDattatreya_Temple_Sanquelim_Main-e1663930846867.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Shri Dattatreya Temple - Datta Mandir - Sanquelim Goa vrvbgoa2k24 (39).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shri_Dattatreya_Temple_-_Datta_Mandir_-_Sanquelim_Goa_vrvbgoa2k24_(39).jpg"
+  },
+  {
+   "id": "shri-gopal-ganapati-temple-farmagudi",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/shree-gopal-ganpati-temple.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Shri_Ganesh_Temple%2C_Farmagudi%2C_Goa.jpg/1280px-Shri_Ganesh_Temple%2C_Farmagudi%2C_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/shree-gopal-ganpati-temple.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Shri Ganesh Temple, Farmagudi, Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shri_Ganesh_Temple,_Farmagudi,_Goa.jpg"
+  },
+  {
+   "id": "shri-ramnath-temple-ramnathi",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/temple-ramnath-mandir.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Sri_Ramnath_Temple_at_Kavlem_4-7-2008_9-13-57_AM.JPG/500px-Sri_Ramnath_Temple_at_Kavlem_4-7-2008_9-13-57_AM.JPG",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/temple-ramnath-mandir.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Sri Ramnath Temple at Kavlem 4-7-2008 9-13-57 AM.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sri_Ramnath_Temple_at_Kavlem_4-7-2008_9-13-57_AM.JPG"
+  },
+  {
+   "id": "shri-saptakoteshwar-temple",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/WhatsApp-Image-2023-01-07-at-5.45.34-PM-1.png",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Saptakoteshwar_temple_-_Narve%2C_Goa_%28deepstambha%29.jpg/960px-Saptakoteshwar_temple_-_Narve%2C_Goa_%28deepstambha%29.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/WhatsApp-Image-2023-01-07-at-5.45.34-PM-1.png"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Saptakoteshwar temple - Narve, Goa (deepstambha).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Saptakoteshwar_temple_-_Narve,_Goa_(deepstambha).jpg"
+  },
+  {
+   "id": "shri-vitthal-mandir",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/temple-vitthal-mandir.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Shri_Vithal_Temple%2C_Vittal_Rukumai_Mandir_Sanquelim%2C_Goa_vrvbgoa2k24_%282%29.jpg/1280px-Shri_Vithal_Temple%2C_Vittal_Rukumai_Mandir_Sanquelim%2C_Goa_vrvbgoa2k24_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/temple-vitthal-mandir.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Shri Vithal Temple, Vittal Rukumai Mandir Sanquelim, Goa vrvbgoa2k24 (2).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shri_Vithal_Temple,_Vittal_Rukumai_Mandir_Sanquelim,_Goa_vrvbgoa2k24_(2).jpg"
+  },
+  {
+   "id": "st-cajetans-church",
+   "before": "https://goa-tourism.com/wp-content/uploads/2021/09/st-cajetan-church.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Church_of_St._Cajetan_1%2C_Old_Goa.jpg/1280px-Church_of_St._Cajetan_1%2C_Old_Goa.jpg",
+   "removed": [
+    "https://goa-tourism.com/wp-content/uploads/2021/09/st-cajetan-church.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Church of St. Cajetan 1, Old Goa.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Church_of_St._Cajetan_1,_Old_Goa.jpg"
+  },
+  {
+   "id": "anandpur-bandh-dam",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/anandpur_dam_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Surajkund_dam_%282895543580%29.jpg/1280px-Surajkund_dam_%282895543580%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/anandpur_dam_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/anandpur_dam_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/anandpur_dam_1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Surajkund dam (2895543580).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Surajkund_dam_(2895543580).jpg"
+  },
+  {
+   "id": "ancient-bricks-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_brick_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Brick_Temple_Complex%2C_Kalayat%2C_Kaithal%2C_Haryana%2C_India_11.jpg/1280px-Brick_Temple_Complex%2C_Kalayat%2C_Kaithal%2C_Haryana%2C_India_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_brick_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_brick_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_brick_5.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Brick Temple Complex, Kalayat, Kaithal, Haryana, India 11.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Brick_Temple_Complex,_Kalayat,_Kaithal,_Haryana,_India_11.jpg"
+  },
+  {
+   "id": "ancient-gumbad",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_gumbad_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/One_of_the_four_arched_entrance%2C_Pranpir_Badshah%27s_tomb_02.jpg/1280px-One_of_the_four_arched_entrance%2C_Pranpir_Badshah%27s_tomb_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_gumbad_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_gumbad_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_gumbad_4.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "One of the four arched entrance, Pranpir Badshah's tomb 02.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:One_of_the_four_arched_entrance,_Pranpir_Badshah%27s_tomb_02.jpg"
+  },
+  {
+   "id": "ancient-mound-agroha",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancien_site_agroha_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Contemplating_the_future_in_the_ruins_of_past_%286562921193%29.jpg/1280px-Contemplating_the_future_in_the_ruins_of_past_%286562921193%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancien_site_agroha_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancien_site_agroha_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancien_site_agroha_3.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Contemplating the future in the ruins of past (6562921193).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Contemplating_the_future_in_the_ruins_of_past_(6562921193).jpg"
+  },
+  {
+   "id": "ancient-site-of-sugh",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_sugh_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Ancient_Mound_site_%3DSugh%3D.jpg/1280px-Ancient_Mound_site_%3DSugh%3D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_sugh_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_sugh_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_sugh_1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Ancient Mound site =Sugh=.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Ancient_Mound_site_%3DSugh%3D.jpg"
+  },
+  {
+   "id": "baag-wala-talab",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_thehpolar_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Baag_wala_Talab_-_Rewari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_thehpolar_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pandav_pic1-1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Baag wala Talab - Rewari.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Baag_wala_Talab_-_Rewari.jpg"
+  },
+  {
+   "id": "bab-i-faiz-gate",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bab_I_faiz_gate_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/View_of_gate_through_market_road.jpg/1280px-View_of_gate_through_market_road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bab_I_faiz_gate_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bab_I_faiz_gate_1-1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "View of gate through market road.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:View_of_gate_through_market_road.jpg"
+  },
+  {
+   "id": "bada-talab",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sadhaura_pic1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/%27Cows_Ghat%27_at_%27Bada_Talao%27%2C_Rewari.JPG/1280px-%27Cows_Ghat%27_at_%27Bada_Talao%27%2C_Rewari.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sadhaura_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ancient_thehpolar_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/koel_front.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "'Cows Ghat' at 'Bada Talao', Rewari.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:%27Cows_Ghat%27_at_%27Bada_Talao%27,_Rewari.JPG"
+  },
+  {
+   "id": "baoli-ghaus-ali-shah",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Baoli_pic2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Ali_Gosh_Khan_Baoli_016.jpg/1280px-Ali_Gosh_Khan_Baoli_016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Baoli_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/baoli_ghaus_ali_shah_9.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ruined_quila_1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Ali Gosh Khan Baoli 016.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Ali_Gosh_Khan_Baoli_016.jpg"
+  },
+  {
+   "id": "bhadrakali-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhadrakali_temple_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Shaktipeeth_Shri_Devikoop_Bhadrakali_Mandir%2C_Kurukshetra.jpg/1280px-Shaktipeeth_Shri_Devikoop_Bhadrakali_Mandir%2C_Kurukshetra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhadrakali_temple_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhadrakali_temple_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhadrakali_temple_1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Shaktipeeth Shri Devikoop Bhadrakali Mandir, Kurukshetra.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shaktipeeth_Shri_Devikoop_Bhadrakali_Mandir,_Kurukshetra.jpg"
+  },
+  {
+   "id": "bhima-devi-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhima_devi05.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Subsidiary_shrine_of_Bhima_Devi_Temple%2C_Pinjore%2C_Haryana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhima_devi05.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhima_devi03.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhima_devi02.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Subsidiary shrine of Bhima Devi Temple, Pinjore, Haryana.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Subsidiary_shrine_of_Bhima_Devi_Temple,_Pinjore,_Haryana.jpg"
+  },
+  {
+   "id": "bhishma-kund-narkatari",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhishma_kund_1-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Bheeshma_Kund%2C_Narakatari.jpg/1280px-Bheeshma_Kund%2C_Narakatari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhishma_kund_1-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhishma_kund_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bhishma_kund_2.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Bheeshma Kund, Narakatari.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Bheeshma_Kund,_Narakatari.jpg"
+  },
+  {
+   "id": "bilaspur-and-kapalmochan",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/2020-02-29.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Kapal_Mochan_Temple.jpg/1280px-Kapal_Mochan_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/2020-02-29.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nada_pic4.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Kapal Mochan Temple.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kapal_Mochan_Temple.jpg"
+  },
+  {
+   "id": "birbal-ka-chhatta",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/birbal_pic3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Chatta_Rai_Bal_Mukund_Das.JPG/1280px-Chatta_Rai_Bal_Mukund_Das.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/birbal_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/birbal_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/birbal_pic1-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Chatta Rai Bal Mukund Das.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Chatta_Rai_Bal_Mukund_Das.JPG"
+  },
+  {
+   "id": "brahma-sarovar",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/brahm_sarovar_7.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Brahma_Sarovar_Park_Thanesar.JPG/1280px-Brahma_Sarovar_Park_Thanesar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/brahm_sarovar_7.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/brahm_sarovar_6.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/brahm_sarovar_5.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Brahma Sarovar Park Thanesar.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Brahma_Sarovar_Park_Thanesar.JPG"
+  },
+  {
+   "id": "buddhist-stupa-chaneti",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chaneti_stupa_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Chaneti_Buddha_Stupa_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chaneti_stupa_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chaneti_stupa_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chaneti_stupa_2.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Chaneti Buddha Stupa 04.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Chaneti_Buddha_Stupa_04.jpg"
+  },
+  {
+   "id": "cactus-garden",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cactus_pic5.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Plants_view_on_cactus_garden.jpg/1280px-Plants_view_on_cactus_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cactus_pic5.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cactus_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cactus_pic2.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Plants view on cactus garden.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Plants_view_on_cactus_garden.jpg"
+  },
+  {
+   "id": "cantonment-church-tower",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cantonement_church_tower_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Karnal_Cantonment_Church_Tower.jpg/1280px-Karnal_Cantonment_Church_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cantonement_church_tower_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cantonement_church_tower_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/cantonement_church_tower_3.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Karnal Cantonment Church Tower.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Karnal_Cantonment_Church_Tower.jpg"
+  },
+  {
+   "id": "chor-gumbad",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chor_pic2-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Chor_Gumbad%2C_Narnaul_11.jpg/1280px-Chor_Gumbad%2C_Narnaul_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chor_pic2-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chor_gumbad_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/chor_gumbad_3.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Chor Gumbad, Narnaul 11.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Chor_Gumbad,_Narnaul_11.jpg"
+  },
+  {
+   "id": "dhamtan-sahib",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/DHAMTAN_PIC-1.jpeg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Gurdwara_dhamtan_sahib.jpg/1280px-Gurdwara_dhamtan_sahib.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/DHAMTAN_PIC-1.jpeg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/DHANTAN_PIC3.jpeg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/DHANTAN_PIC4.jpeg"
+   ],
+   "proof": "record names the place",
+   "record": "Gurdwara dhamtan sahib.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Gurdwara_dhamtan_sahib.jpg"
+  },
+  {
+   "id": "dharohar-museum",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/dharohar_museum_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Dharohar_Entry.png/1280px-Dharohar_Entry.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/dharohar_museum_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/dharohar_museum_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/dharohar_museum_2.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Dharohar Entry.png",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Dharohar_Entry.png"
+  },
+  {
+   "id": "european-soldiers-grave",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/european_soldiers_grave_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/European_Soldier%27s_Grave.jpg/1280px-European_Soldier%27s_Grave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/european_soldiers_grave_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/european_soldiers_grave_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/european_soldiers_grave_4.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "European Soldier's Grave.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:European_Soldier%27s_Grave.jpg"
+  },
+  {
+   "id": "fort-of-hansi",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_15-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Main_Gate_front_look.jpg/1280px-Main_Gate_front_look.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_15-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_17.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_18.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Main Gate front look.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Main_Gate_front_look.jpg"
+  },
+  {
+   "id": "forts-and-palaces-of-bhais",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/fort_pic1-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Kaithal_Fort_in_2016_-_1.jpg/1280px-Kaithal_Fort_in_2016_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/fort_pic1-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/fort_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/fort_pic3.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Kaithal Fort in 2016 - 1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kaithal_Fort_in_2016_-_1.jpg"
+  },
+  {
+   "id": "gateway-of-old-mughal-sarai",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/taraori_pic1-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Full_view_of_mughal_sarai.jpg/1280px-Full_view_of_mughal_sarai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/taraori_pic1-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/taraori_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/taraori_pic3.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Full view of mughal sarai.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Full_view_of_mughal_sarai.jpg"
+  },
+  {
+   "id": "gujari-mahal",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gujri_mahal_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Gujri_Mahal_1.jpg/1280px-Gujri_Mahal_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gujri_mahal_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gujri_mahal_6.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gujri_mahal_7.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Gujri Mahal 1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Gujri_Mahal_1.jpg"
+  },
+  {
+   "id": "gurudawara-panjokhara-sahib",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Gurudpanjokhara_pic2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Panjokhda_sahib_Gurudwara.jpg/1280px-Panjokhda_sahib_Gurudwara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Gurudpanjokhara_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Gurudpanjokhara_pic.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gurdpanjokhara_pic1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Panjokhda sahib Gurudwara.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Panjokhda_sahib_Gurudwara.jpg"
+  },
+  {
+   "id": "harnol-and-topra",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harnol_pic4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Front_views_from_date_of_Ashok_Satambh_Park_at_topra_kalan.jpg/1280px-Front_views_from_date_of_Ashok_Satambh_Park_at_topra_kalan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harnol_pic4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harnol_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pindara_pic2.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Front views from date of Ashok Satambh Park at topra kalan.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Front_views_from_date_of_Ashok_Satambh_Park_at_topra_kalan.jpg"
+  },
+  {
+   "id": "ibrahim-lodhis-tomb",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_lodi_5.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Ibrahim_Lodhi%27s_Tomb.jpg/1280px-Ibrahim_Lodhi%27s_Tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_lodi_5.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_lodi_4.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Ibrahim Lodhi's Tomb.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Ibrahim_Lodhi%27s_Tomb.jpg"
+  },
+  {
+   "id": "jal-mahal-narnaul",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jal_mahal_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Jal_Mahal_of_Narnaul%2CHaryana%2C_India..JPG/1280px-Jal_Mahal_of_Narnaul%2CHaryana%2C_India..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jal_mahal_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jal_mahal_7.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jal_mahal_2.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Jal Mahal of Narnaul,Haryana, India..JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Jal_Mahal_of_Narnaul,Haryana,_India..JPG"
+  },
+  {
+   "id": "jyotisar",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jyotisar_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Geeta_upadesh_sthali%2C_Jyotisar%2C_Kurukshetra.jpg/1280px-Geeta_upadesh_sthali%2C_Jyotisar%2C_Kurukshetra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jyotisar_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/jyotisar_2.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Geeta upadesh sthali, Jyotisar, Kurukshetra.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Geeta_upadesh_sthali,_Jyotisar,_Kurukshetra.jpg"
+  },
+  {
+   "id": "kabuli-bagh-mosque-panipat",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kabuli_bagh_mosque_5.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Babari_Maszid_at_Panipat.jpg/1280px-Babari_Maszid_at_Panipat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kabuli_bagh_mosque_5.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_lodi_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_lodi_5.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Babari Maszid at Panipat.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Babari_Maszid_at_Panipat.jpg"
+  },
+  {
+   "id": "kalesar-forest-reserve",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kalesar_forest_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/8/8a/KALESAR_NP_AREA_GTAE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kalesar_forest_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kalesar_forest_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/herbal_park_3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "KALESAR NP AREA GTAE.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:KALESAR_NP_AREA_GTAE.jpg"
+  },
+  {
+   "id": "kalesar-national-park",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kalesar_forest_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/8/8a/KALESAR_NP_AREA_GTAE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kalesar_forest_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/herbal_park_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/herbal_park_4.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "KALESAR NP AREA GTAE.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:KALESAR_NP_AREA_GTAE.jpg"
+  },
+  {
+   "id": "kartikeya-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Kartikeya-Mandir-Pehowa.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pehowa%2C_Arunai_-_18.jpeg/500px-Pehowa%2C_Arunai_-_18.jpeg",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Kartikeya-Mandir-Pehowa.webp"
+   ],
+   "proof": "record read by hand",
+   "record": "Pehowa, Arunai - 18.jpeg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Pehowa,_Arunai_-_18.jpeg"
+  },
+  {
+   "id": "kos-minar",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kosminar_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Kos_Minar_%2C_the_Milestone.JPG/1280px-Kos_Minar_%2C_the_Milestone.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kosminar_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kosminar_3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Kos Minar , the Milestone.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kos_Minar_,_the_Milestone.JPG"
+  },
+  {
+   "id": "kurukshetra-panorama-science-centre",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/panorama_sci_cen_1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kurukshetra_Panorama_and_Science_centre.jpg/1280px-Kurukshetra_Panorama_and_Science_centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/panorama_sci_cen_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/panorama_sci_cen_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/panorama_sci_cen_2.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Kurukshetra Panorama and Science centre.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kurukshetra_Panorama_and_Science_centre.jpg"
+  },
+  {
+   "id": "lat-ki-masjid",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/lat_ki_masjid_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Hisar-Lat_ki_Masjid.jpg/1280px-Hisar-Lat_ki_Masjid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/lat_ki_masjid_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/lat_ki_masjid_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/lat_ki_masjid_4.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Hisar-Lat ki Masjid.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Hisar-Lat_ki_Masjid.jpg"
+  },
+  {
+   "id": "mata-mansa-devi-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mansa_pic3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Mansa_Devi_temple_main_shrine.jpg/1280px-Mansa_Devi_temple_main_shrine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mansa_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mansa_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mansa_pic1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Mansa Devi temple main shrine.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mansa_Devi_temple_main_shrine.jpg"
+  },
+  {
+   "id": "morni-hills",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/morni2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Tikar_Taal_Morni_Hills_near_Panchkula.jpg/1280px-Tikar_Taal_Morni_Hills_near_Panchkula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/morni2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/morni4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/morni1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Tikar Taal Morni Hills near Panchkula.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Tikar_Taal_Morni_Hills_near_Panchkula.jpg"
+  },
+  {
+   "id": "mosque-and-sarai-of-ala-vardi-khan",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mosque_of_ala_vardi_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Mosque_of_Ala_Vardi_Khan_%2C_Gurugram_1.jpg/1280px-Mosque_of_Ala_Vardi_Khan_%2C_Gurugram_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mosque_of_ala_vardi_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mosque_of_ala_vardi_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mosque_of_ala_vardi_2.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Mosque of Ala Vardi Khan , Gurugram 1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mosque_of_Ala_Vardi_Khan_,_Gurugram_1.jpg"
+  },
+  {
+   "id": "mughal-bridge",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mughal_bridge_khiwaza_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Budhiya-wala-nala-mughal-bridge.jpg/1280px-Budhiya-wala-nala-mughal-bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mughal_bridge_khiwaza_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mughal_bridge_khiwaza_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/mughal_bridge_khiwaza_1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Budhiya-wala-nala-mughal-bridge.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Budhiya-wala-nala-mughal-bridge.jpg"
+  },
+  {
+   "id": "museocamera",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Museo-Camerta-4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Museo_Camera_in_Gurugram%2C_Haryana.jpg/1280px-Museo_Camera_in_Gurugram%2C_Haryana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Museo-Camerta-4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Museo-Camerta-3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Museo-Camerta-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Museo Camera in Gurugram, Haryana.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Museo_Camera_in_Gurugram,_Haryana.jpg"
+  },
+  {
+   "id": "nabha-house",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nabha_house_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Landscape_view_of_nabha_house.jpg/1280px-Landscape_view_of_nabha_house.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nabha_house_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nabha_house_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nabha_house_1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Landscape view of nabha house.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Landscape_view_of_nabha_house.jpg"
+  },
+  {
+   "id": "nada-sahib",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nada_pic4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nadda_Sahib_-_panoramio.jpg/1280px-Nadda_Sahib_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nada_pic4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nada_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nada_pic1-1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Nadda Sahib - panoramio.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nadda_Sahib_-_panoramio.jpg"
+  },
+  {
+   "id": "nahan-kothi",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kothi_pic1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Nahan_Kothi_Front_View.jpg/1280px-Nahan_Kothi_Front_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kothi_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kothi_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/kothi_pic3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Nahan Kothi Front View.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nahan_Kothi_Front_View.jpg"
+  },
+  {
+   "id": "nahar-singh-palace",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_pic3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nahar_Singh_Palace%2C_Ballabhgarh.jpg/1280px-Nahar_Singh_Palace%2C_Ballabhgarh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_pic1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Nahar Singh Palace, Ballabhgarh.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nahar_Singh_Palace,_Ballabhgarh.jpg"
+  },
+  {
+   "id": "narwana",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Narwana_pic.jpeg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Baba_Gaibi_Saheb.jpg/1280px-Baba_Gaibi_Saheb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Narwana_pic.jpeg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Narwana_pic2.jpeg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Narwana_pic3.jpeg"
+   ],
+   "proof": "record names the place",
+   "record": "Baba Gaibi Saheb.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Baba_Gaibi_Saheb.jpg"
+  },
+  {
+   "id": "obelisk-commemorated-to-the-third-battle-of-panipat",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gauriya_image_pic3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Kala_Amb_Obelisk.JPG/1280px-Kala_Amb_Obelisk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gauriya_image_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gujri_mahal_7.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/gujri_mahal_6.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Kala Amb Obelisk.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kala_Amb_Obelisk.JPG"
+  },
+  {
+   "id": "pathar-masjid",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pathar_masjid_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Pathar_Masjid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pathar_masjid_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pathar_masjid_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pathar_masjid_6.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Pathar Masjid.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Pathar_Masjid.jpg"
+  },
+  {
+   "id": "raja-harsha-ka-tila",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harsh_ka_tila_4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Well_preserved_remaining_structures_on_the_site.jpg/1280px-Well_preserved_remaining_structures_on_the_site.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harsh_ka_tila_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harsh_ka_tila_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/harsh_ka_tila_2.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Well preserved remaining structures on the site.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Well_preserved_remaining_structures_on_the_site.jpg"
+  },
+  {
+   "id": "raja-nahar-singhfort-ballabgarh",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_image_pic1-2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nahar_Singh_Palace%2C_Ballabhgarh.jpg/1280px-Nahar_Singh_Palace%2C_Ballabhgarh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_image_pic1-2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_image_pic5.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/nahar_image_pic4-2.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Nahar Singh Palace, Ballabhgarh.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nahar_Singh_Palace,_Ballabhgarh.jpg"
+  },
+  {
+   "id": "rakhigarhi",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_12.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Rakhigarhi_Harappan_civilization.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_12.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_13.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/hisar_15.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Rakhigarhi Harappan civilization.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Rakhigarhi_Harappan_civilization.jpg"
+  },
+  {
+   "id": "sannihit-sarovar",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sannihit_sarovar_1-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sannihit_Sarovar_Large_View.jpg/1280px-Sannihit_Sarovar_Large_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sannihit_sarovar_1-1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sannihit_sarovar_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sannihit_sarovar_3.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Sannihit Sarovar Large View.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sannihit_Sarovar_Large_View.jpg"
+  },
+  {
+   "id": "sheikh-chillis-tomb",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sheikh_chilli_tomb_7.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Panoramic_view_of_complex_and_tomb_fully.jpg/1280px-Panoramic_view_of_complex_and_tomb_fully.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sheikh_chilli_tomb_7.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sheikh_chilli_tomb_4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sheikh_chilli_tomb_1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Panoramic view of complex and tomb fully.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_complex_and_tomb_fully.jpg"
+  },
+  {
+   "id": "shish-mahal",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shish_mahal_farrukh_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sheesh_Mahal_002.jpg/1280px-Sheesh_Mahal_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shish_mahal_farrukh_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shish_mahal_farrukh_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shish_mahal_farrukh_1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Sheesh Mahal 002.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sheesh_Mahal_002.jpg"
+  },
+  {
+   "id": "shri-krishna-museum",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shri_krishna_museum_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Sri_Krishna_Sangrahalay%2C_Kurukshetra.jpg/1280px-Sri_Krishna_Sangrahalay%2C_Kurukshetra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shri_krishna_museum_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shri_krishna_museum_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/shri_krishna_museum_1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Sri Krishna Sangrahalay, Kurukshetra.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sri_Krishna_Sangrahalay,_Kurukshetra.jpg"
+  },
+  {
+   "id": "st-pauls-church",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/stpaulschurch_pic2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/The_bombed_church_of_Ambala.jpg/1280px-The_bombed_church_of_Ambala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/stpaulschurch_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/stpaulschurch_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/stpaulschurch_pic.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "The bombed church of Ambala.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:The_bombed_church_of_Ambala.jpg"
+  },
+  {
+   "id": "star-monument-bhiwani",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Starmonument_pic-2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Star_2.jpg/1280px-Star_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Starmonument_pic-2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Starmonument_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/Starmonument_pic-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Star 2.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Star_2.jpg"
+  },
+  {
+   "id": "sthaneshwara-mahadev-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sthaneshwara_mahadev_3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Sthaneshwar_mahadev_mandir.jpg/1280px-Sthaneshwar_mahadev_mandir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sthaneshwara_mahadev_3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sthaneshwara_mahadev_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/sthaneshwara_mahadev_1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Sthaneshwar mahadev mandir.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sthaneshwar_mahadev_mandir.jpg"
+  },
+  {
+   "id": "sultanpur-bird-sanctuary",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bird_pic4.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/A_lake_with_wildlife_in_Sultanpur_National_park.jpg/1280px-A_lake_with_wildlife_in_Sultanpur_National_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bird_pic4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bird_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/bird_pic2.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "A lake with wildlife in Sultanpur National park.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:A_lake_with_wildlife_in_Sultanpur_National_park.jpg"
+  },
+  {
+   "id": "surajkund",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/surajkund2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Suraj_Kund_Masonary_003.jpg/1280px-Suraj_Kund_Masonary_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/surajkund2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/surajkund1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/surajkund3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Suraj Kund Masonary 003.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Suraj_Kund_Masonary_003.jpg"
+  },
+  {
+   "id": "surajkund-a-masonry-tank",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/suraj_pic1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Suraj_Kund_Masonary_001.jpg/1280px-Suraj_Kund_Masonary_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/suraj_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/suraj_pic2.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Suraj Kund Masonary 001.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Suraj_Kund_Masonary_001.jpg"
+  },
+  {
+   "id": "kala-amb-park",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/park_pic3.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kala_Amb.jpg/1280px-Kala_Amb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/park_pic3.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/park_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/park_pic4.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Kala Amb.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Kala_Amb.jpg"
+  },
+  {
+   "id": "tirath-satkumbha-temple",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pinjore_image_pic5.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Satkumba_Mandir_form_Kheri_Gujjar_%28Ravi_Kumar%29_-_panoramio.jpg/1280px-Satkumba_Mandir_form_Kheri_Gujjar_%28Ravi_Kumar%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pinjore_image_pic5.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/pipli_image_pic4.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/tayyab_pic3.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Satkumba Mandir form Kheri Gujjar (Ravi Kumar) - panoramio.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Satkumba_Mandir_form_Kheri_Gujjar_(Ravi_Kumar)_-_panoramio.jpg"
+  },
+  {
+   "id": "tomb-of-bu-ali-shah-qalandar",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ali_pic1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Tomb_of_Bu_Ali_Shah_Qalandar.jpg/1280px-Tomb_of_Bu_Ali_Shah_Qalandar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ali_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ali_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ali_pic3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Tomb of Bu Ali Shah Qalandar.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Tomb_of_Bu_Ali_Shah_Qalandar.jpg"
+  },
+  {
+   "id": "tomb-of-ibrahim-khan-suri",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_khan_2.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Shah_Ibrahim_Tomb.jpg/1280px-Shah_Ibrahim_Tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_khan_2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/ibrahim_khan_1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/suri_pic3.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Shah Ibrahim Tomb.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Shah_Ibrahim_Tomb.jpg"
+  },
+  {
+   "id": "tomb-of-sheikh-tayyab",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/tayyab_pic1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Front_view_of_monument.jpg/1280px-Front_view_of_monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/tayyab_pic1.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/tayyab_pic2.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/haryana/tayyab_pic3.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Front view of monument.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Front_view_of_monument.jpg"
+  },
+  {
+   "id": "coorg",
+   "before": "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/07/Abbey-falls-Coorg-1024x576.avif",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rapids_Nagrahalli_Waterfall_Coorg_Nov24_A7CR_04640.jpg/1280px-Rapids_Nagrahalli_Waterfall_Coorg_Nov24_A7CR_04640.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/07/Abbey-falls-Coorg-1024x576.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/07/Raja-seat-Coorg-1-1024x576.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/07/DUBARE-HARANGI-ELEPHANT-1024x576.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/07/Golden-Temple-Coorg-1024x576.avif"
+   ],
+   "proof": "record read by hand",
+   "record": "Rapids Nagrahalli Waterfall Coorg Nov24 A7CR 04640.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Rapids_Nagrahalli_Waterfall_Coorg_Nov24_A7CR_04640.jpg"
+  },
+  {
+   "id": "gokarna",
+   "before": "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/05/gokarna-9868.jpg-1024x683.avif",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Gokarna%2C_February%2C_2018-7.jpg/1280px-Gokarna%2C_February%2C_2018-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/05/gokarna-9868.jpg-1024x683.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/05/kudlebeach-9991.jpg-1024x683.avif",
+    "https://karnatakatourism.org/ci/q_85,w_2560/cms/wp-content/uploads/2025/09/Om-Beach-1-scaled.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/05/halfmoon-9050.jpg-1024x683.avif"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Gokarna, February, 2018-7.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Gokarna,_February,_2018-7.jpg"
+  },
+  {
+   "id": "kabini",
+   "before": "https://web-cms.karnatakatourism.org/wp-content/uploads/2025/07/Kabini-River-Lodge.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Dhole_at_kabini.jpg/1280px-Dhole_at_kabini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://web-cms.karnatakatourism.org/wp-content/uploads/2025/07/Kabini-River-Lodge.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Dhole at kabini.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Dhole_at_kabini.jpg"
+  },
+  {
+   "id": "mysuru",
+   "before": "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/03/Mysore-Palace-8-1024x683.avif",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Mysuru_Palace_-_Central_Towers.jpg/1280px-Mysuru_Palace_-_Central_Towers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/03/Mysore-Palace-8-1024x683.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/03/Mysore-Palace-1-1024x645.avif",
+    "https://karnatakatourism.org/ci/q_85,w_1024/cms/wp-content/uploads/2026/03/Chamundihill-3-scaled-1-1024x683.avif",
+    "https://karnatakatourism.org/ci/q_85,w_550/cms/wp-content/uploads/2025/07/lalitha-mahal-palace.avif"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Mysuru Palace - Central Towers.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace_-_Central_Towers.jpg"
+  },
+  {
+   "id": "sandur",
+   "before": "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/karnataka/sandur_01.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Sandur_pano_%2854458%29.jpg/1280px-Sandur_pano_%2854458%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/karnataka/sandur_01.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/karnataka/sandur_04.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/karnataka/sandur_02.jpg",
+    "https://raw.githubusercontent.com/prvnkmr370-droid/Jourrrney-Rep1/main/assets/destinations/karnataka/sandur_03.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Sandur pano (54458).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sandur_pano_(54458).jpg"
+  },
+  {
+   "id": "khajuraho",
+   "before": "https://www.mptourism.com/images/point-of-interest/Kandariya%20Mahadev1.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Dusk_-_Kandariya_Mahadev_Temple%2C_Khajuraho.jpg/1280px-Dusk_-_Kandariya_Mahadev_Temple%2C_Khajuraho.jpg",
+   "removed": [
+    "https://www.mptourism.com/images/point-of-interest/Kandariya%20Mahadev1.webp",
+    "https://www.mptourism.com/images/point-of-interest/Chaunsat%20Yogini.webp",
+    "https://www.mptourism.com/images/point-of-interest/Matangeshwar%20Temple.webp",
+    "https://www.mptourism.com/images/point-of-interest/Laxman%20Temple.webp"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Dusk - Kandariya Mahadev Temple, Khajuraho.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Dusk_-_Kandariya_Mahadev_Temple,_Khajuraho.jpg"
+  },
+  {
+   "id": "barak-waterfalls",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/barak-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/5/58/The_Barak_Waterfall.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/barak-1.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "The Barak Waterfall.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:The_Barak_Waterfall.jpg"
+  },
+  {
+   "id": "dzuko-valley",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/dzuko-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/8/89/Dzukou_Lily_01.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/dzuko-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Dzukou Lily 01.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Dzukou_Lily_01.jpg"
+  },
+  {
+   "id": "ina-memorial-moirang",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/ina.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/INA_Memorial%2C_Moirang%2C_Manipur_%2816%29.jpeg/1280px-INA_Memorial%2C_Moirang%2C_Manipur_%2816%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/ina.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "INA Memorial, Moirang, Manipur (16).jpeg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:INA_Memorial,_Moirang,_Manipur_(16).jpeg"
+  },
+  {
+   "id": "keibul-lamjao-national-park",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/keibullamjao.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Keibul_lamjao_national_park.jpeg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/keibullamjao.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Keibul lamjao national park.jpeg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Keibul_lamjao_national_park.jpeg"
+  },
+  {
+   "id": "loktak-lake",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/loktak-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/2/22/A_home_on_Loktak_Lake_Moirang_Manipur_India.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/loktak-1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "A home on Loktak Lake Moirang Manipur India.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:A_home_on_Loktak_Lake_Moirang_Manipur_India.jpg"
+  },
+  {
+   "id": "moreh",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/moreh.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/MOREH_INDO_MYANMAY_FRIENDSHIP_GATE.jpg/1280px-MOREH_INDO_MYANMAY_FRIENDSHIP_GATE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/moreh.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "MOREH INDO MYANMAY FRIENDSHIP GATE.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:MOREH_INDO_MYANMAY_FRIENDSHIP_GATE.jpg"
+  },
+  {
+   "id": "ngaloi-waterfall",
+   "before": "https://cdn.s3waas.gov.in/s34c56ff4ce4aaf9573aa5dff913df997a/uploads/bfi_thumb/2018061517-rr7mogmwe9gg1exdjem5hs7cx0chdzi4hdi3kqfs7e.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ngaloi_Waterfall.jpg",
+   "removed": [
+    "https://cdn.s3waas.gov.in/s34c56ff4ce4aaf9573aa5dff913df997a/uploads/bfi_thumb/2018061517-rr7mogmwe9gg1exdjem5hs7cx0chdzi4hdi3kqfs7e.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Ngaloi Waterfall.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Ngaloi_Waterfall.jpg"
+  },
+  {
+   "id": "sadu-chiru-waterfall",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/sadu-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Sadu_Chiru_Waterfall.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/sadu-1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Sadu Chiru Waterfall.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Sadu_Chiru_Waterfall.jpg"
+  },
+  {
+   "id": "shirui-hills",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/shirui-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/3/31/Siroy_Lily_at_Siroy_National_Park%2C_Manipur.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/shirui-1.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Siroy Lily at Siroy National Park, Manipur.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Siroy_Lily_at_Siroy_National_Park,_Manipur.jpg"
+  },
+  {
+   "id": "khoupum-valley",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/khoupum.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Khoupum_Dam.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/khoupum.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Khoupum Dam.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Khoupum_Dam.jpg"
+  },
+  {
+   "id": "yangkhullen-makhel-willong",
+   "before": "https://manipurtourism.gov.in/wp-content/uploads/2017/06/yangkhullen-1.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Stone_Erections_of_Willong_Khullen.jpg/960px-Stone_Erections_of_Willong_Khullen.jpg",
+   "removed": [
+    "https://manipurtourism.gov.in/wp-content/uploads/2017/06/yangkhullen-1.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "Stone Erections of Willong Khullen.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Stone_Erections_of_Willong_Khullen.jpg"
+  },
+  {
+   "id": "arwah-cave",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/arwah-cave.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/1/18/Fossils_in_Arwah_Cave.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/arwah-cave.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Fossils in Arwah Cave.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Fossils_in_Arwah_Cave.jpg"
+  },
+  {
+   "id": "balpakram-national-park",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/balpakram.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Balpakram_Canyon.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/balpakram.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Balpakram Canyon.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Balpakram_Canyon.jpg"
+  },
+  {
+   "id": "dawki",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/dawki.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/2/22/Umngot_River_View.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/dawki.jpg",
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/gallery/dawki-shnongpdeng.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Umngot River View.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Umngot_River_View.jpg"
+  },
+  {
+   "id": "don-bosco-museum",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/don-bosco-museum.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Don_Bosco_Centre_for_Indigenous_Culture.jpg/1280px-Don_Bosco_Centre_for_Indigenous_Culture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/don-bosco-museum.webp",
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/destinations/dont-miss/sky-walk.jpg",
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/destinations/dont-miss/gallery.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Don Bosco Centre for Indigenous Culture.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Don_Bosco_Centre_for_Indigenous_Culture.jpg"
+  },
+  {
+   "id": "elephant-falls",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/plan/itineraries/elephant-falls.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/8/82/Elephant_Falls_at_Shillong.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/plan/itineraries/elephant-falls.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Elephant Falls at Shillong.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Elephant_Falls_at_Shillong.jpg"
+  },
+  {
+   "id": "krang-suri-falls",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/krangshuri.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/1/18/Krang_Suri_Waterfall.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/krangshuri.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Krang Suri Waterfall.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Krang_Suri_Waterfall.jpg"
+  },
+  {
+   "id": "mawkdok-dympep-valley",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/experiences/adventure/mawkdok.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/4/44/Mawkdok_Dympep_Valley.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/experiences/adventure/mawkdok.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Mawkdok Dympep Valley.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mawkdok_Dympep_Valley.jpg"
+  },
+  {
+   "id": "mawphlang",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/featured/mawphlang.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/0/01/Mawphlang_Sacred_Forest%2C_Mawphlang%2C_Meghalaya.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/featured/mawphlang.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Mawphlang Sacred Forest, Mawphlang, Meghalaya.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mawphlang_Sacred_Forest,_Mawphlang,_Meghalaya.jpg"
+  },
+  {
+   "id": "mawsmai-cave",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/mawsmai-cave.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/2/23/Mawsmai_Cave.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/mawsmai-cave.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Mawsmai Cave.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Mawsmai_Cave.jpg"
+  },
+  {
+   "id": "nohkalikai-falls",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/nohkalikai.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Nohkalikai_falls_bikash.jpg/1280px-Nohkalikai_falls_bikash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/nohkalikai.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Nohkalikai falls bikash.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nohkalikai_falls_bikash.jpg"
+  },
+  {
+   "id": "seven-sisters-falls",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/nohsngithiang.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Nohsngithiang_Falls.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/nohsngithiang.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Nohsngithiang Falls.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nohsngithiang_Falls.jpg"
+  },
+  {
+   "id": "nongriat",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/destinations/interest/nongriat-banner.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Double_Decker_Root_Bridge%2C_Nongriat.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/destinations/interest/nongriat-banner.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Double Decker Root Bridge, Nongriat.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Double_Decker_Root_Bridge,_Nongriat.jpg"
+  },
+  {
+   "id": "padu-root-bridge",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/padu.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/27_Padu_3.JPG/960px-27_Padu_3.JPG",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/padu.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "27 Padu 3.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:27_Padu_3.JPG"
+  },
+  {
+   "id": "phe-phe-falls",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/phe-phe.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Phe_Phe_falls.jpg/500px-Phe_Phe_falls.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/phe-phe.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Phe Phe falls.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Phe_Phe_falls.jpg"
+  },
+  {
+   "id": "root-bridge-trek-experience",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/ekh.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1_Rangthylliang_1.JPG/960px-1_Rangthylliang_1.JPG",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/ekh.jpg"
+   ],
+   "proof": "record read by hand",
+   "record": "1 Rangthylliang 1.JPG",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:1_Rangthylliang_1.JPG"
+  },
+  {
+   "id": "shillong-peak",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/destinations/interest/shillong-peak.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/2/25/View_from_Shillong_Peak.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/explore/destinations/interest/shillong-peak.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "View from Shillong Peak.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:View_from_Shillong_Peak.jpg"
+  },
+  {
+   "id": "siju-bird-sanctuary",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/siju-bird-sanctuary.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/1/19/Pond_Siju_Bird_Sanctuary_Meghalaya_Oct24_A7CR_04020.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/siju-bird-sanctuary.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Pond Siju Bird Sanctuary Meghalaya Oct24 A7CR 04020.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Pond_Siju_Bird_Sanctuary_Meghalaya_Oct24_A7CR_04020.jpg"
+  },
+  {
+   "id": "siju-cave",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/siju-caves.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Entrance_Siju_Cave_South_Garo_Oct24_A7CR_04109.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/siju-caves.webp"
+   ],
+   "proof": "record names the place",
+   "record": "Entrance Siju Cave South Garo Oct24 A7CR 04109.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Entrance_Siju_Cave_South_Garo_Oct24_A7CR_04109.jpg"
+  },
+  {
+   "id": "sohra",
+   "before": "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/sohra.webp",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Lyngksiar%2C_Sohra%2C_India.jpg",
+   "removed": [
+    "https://meghtour.web-assets.org/cdn-cgi/image/format=auto,width=1366,quality=90,fit=scale-down,slow-connection-quality=45/overview/sohra.webp"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Lyngksiar, Sohra, India.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Lyngksiar,_Sohra,_India.jpg"
+  },
+  {
+   "id": "jaipur",
+   "before": "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/city/banners/desk/14.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Hawa_Mahal_2011.jpg/1280px-Hawa_Mahal_2011.jpg",
+   "removed": [
+    "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/city/banners/desk/14.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Hawa Mahal 2011.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_2011.jpg"
+  },
+  {
+   "id": "udaipur",
+   "before": "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/city/banners/desk/10.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/City_Palace_-Udaipur_-Rajasthan_MG_2754.jpg/1280px-City_Palace_-Udaipur_-Rajasthan_MG_2754.jpg",
+   "removed": [
+    "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/city/banners/desk/10.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "City Palace -Udaipur -Rajasthan MG 2754.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:City_Palace_-Udaipur_-Rajasthan_MG_2754.jpg"
+  },
+  {
+   "id": "chennai",
+   "before": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Marina_Beach_as_seen_from_Light_House.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Chennai_train_station.jpg/1280px-Chennai_train_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://upload.wikimedia.org/wikipedia/commons/b/b0/Marina_Beach_as_seen_from_Light_House.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Chennai train station.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Chennai_train_station.jpg"
+  },
+  {
+   "id": "kanchipuram",
+   "before": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kailasanathar_Temple%2C_Kanchipuram%2C_India.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Front_View_-_Kailasanathar_Temple%2C_Kanchipuram_%2843604942765%29.jpg/1280px-Front_View_-_Kailasanathar_Temple%2C_Kanchipuram_%2843604942765%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kailasanathar_Temple%2C_Kanchipuram%2C_India.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Front View - Kailasanathar Temple, Kanchipuram (43604942765).jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Front_View_-_Kailasanathar_Temple,_Kanchipuram_(43604942765).jpg"
+  },
+  {
+   "id": "mahabalipuram",
+   "before": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Mamallapuram_shore_temple_002.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2025_-_Mahabalipuram_-_32.jpg/1280px-2025_-_Mahabalipuram_-_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/3e/Mamallapuram_shore_temple_002.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "2025 - Mahabalipuram - 32.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:2025_-_Mahabalipuram_-_32.jpg"
+  },
+  {
+   "id": "ooty",
+   "before": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Nilgiri_Mountain_Railway_on_Bridge%2C_May_2010.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nilgiri_Mountain_Railway-NMR_X_37386-Udhagamandalam_railway_station-WUS05943.jpg/1280px-Nilgiri_Mountain_Railway-NMR_X_37386-Udhagamandalam_railway_station-WUS05943.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/eb/Nilgiri_Mountain_Railway_on_Bridge%2C_May_2010.jpg"
+   ],
+   "proof": "record names the place and where it is",
+   "record": "Nilgiri Mountain Railway-NMR X 37386-Udhagamandalam railway station-WUS05943.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Nilgiri_Mountain_Railway-NMR_X_37386-Udhagamandalam_railway_station-WUS05943.jpg"
+  },
+  {
+   "id": "rameswaram",
+   "before": "https://upload.wikimedia.org/wikipedia/commons/4/49/Ramanathaswamy_temple_corridor.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/%40rameswaram.1.jpg/1280px-%40rameswaram.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "removed": [
+    "https://upload.wikimedia.org/wikipedia/commons/4/49/Ramanathaswamy_temple_corridor.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "@rameswaram.1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:@rameswaram.1.jpg"
+  },
+  {
+   "id": "varanasi",
+   "before": "https://uptourism.gov.in/downloadmedia/PageGallary/PG_202405281030242592.jpg",
+   "after": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Boat_Varansi_1.jpg/1280px-Boat_Varansi_1.jpg",
+   "removed": [
+    "https://uptourism.gov.in/downloadmedia/PageGallary/PG_202405281030242592.jpg"
+   ],
+   "proof": "record names the place",
+   "record": "Boat Varansi 1.jpg",
+   "recordPage": "https://commons.wikimedia.org/wiki/File:Boat_Varansi_1.jpg"
+  }
+ ],
+ "notChanged": [
+  {
+   "id": "fortress-of-panikotha",
+   "reason": "the record says only 'Diu prison in the sea', not Panikotha (very likely right)"
+  },
+  {
+   "id": "nani-daman-beach",
+   "reason": "the record says 'beach of Daman', not which beach"
+  },
+  {
+   "id": "european-cemetery",
+   "reason": "the record is an Ambala cemetery; the card doesn't say it is that one"
+  },
+  {
+   "id": "ruined-qila",
+   "reason": "same photo as Fort of Hansi"
+  },
+  {
+   "id": "kushan-stupa",
+   "reason": "shows the town seen from the mound, not the stupa"
+  },
+  {
+   "id": "hemus-samadhi-sthal",
+   "reason": "neither photo is both clearly the memorial and free of crowds"
+  },
+  {
+   "id": "salar-gunj-gate",
+   "reason": "the record says this photo is a different gate (Bab-e-Faiz)"
+  },
+  {
+   "id": "nokrek-national-park",
+   "reason": "taken on a path outside the park"
+  },
+  {
+   "id": "lepakshi",
+   "reason": "close-up of a pillar base"
+  },
+  {
+   "id": "mahalaxmi-temple",
+   "reason": "date stamp on the photo"
+  },
+  {
+   "id": "feroz-shahs-palace-and-tahakhanas",
+   "reason": "same photo is on another card"
+  },
+  {
+   "id": "fort-of-prithvi-raj",
+   "reason": "same photo is on another card"
+  },
+  {
+   "id": "fort-of-jind",
+   "reason": "a painting, not a photo"
+  },
+  {
+   "id": "palace-at-pihowa",
+   "reason": "very old sepia print"
+  },
+  {
+   "id": "taraori-sarai",
+   "reason": "shows a kos minar, not a sarai"
+  },
+  {
+   "id": "light-and-sound-show-at-jyotisar",
+   "reason": "only a tree"
+  },
+  {
+   "id": "prachin-shiva-temple",
+   "reason": "same photo is on another card"
+  },
+  {
+   "id": "vishvamitra-ka-tila",
+   "reason": "same photo is on another card"
+  },
+  {
+   "id": "the-original-babri-masjid",
+   "reason": "same photo is on another card"
+  },
+  {
+   "id": "tilyar-convention-centre",
+   "reason": "a person's back, not the centre"
+  },
+  {
+   "id": "red-hills-maibam-lokpaching",
+   "reason": "only a museum signboard"
+  },
+  {
+   "id": "zeilad-lake",
+   "reason": "a tree, no lake"
+  },
+  {
+   "id": "the-ancient-temple-of-pandvas-bhimeshwari-goddess",
+   "reason": "the only free photo is a roadside view in Jhajjar"
+  }
+ ]
+}

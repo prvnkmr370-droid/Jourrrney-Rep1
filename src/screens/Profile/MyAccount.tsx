@@ -4,34 +4,25 @@
  * screenshots the user supplied. Replaces the earlier Figma-based
  * "5.1 Profile Hub" entirely as the /profile destination.
  *
- * USER is the same static demo persona the Make code hardcodes (Priya
- * Sharma) — it's mock data there too, not something this port is faking
- * on top of a real feature. The header still reflects real auth state
- * (guest vs signed-in) via useProfileStore, and several rows that were
- * inert no-ops in the Make code now route to real screens built in
- * earlier phases (Safety Guard Setup, Travel Preferences, Offline Maps,
- * Settings & Privacy) instead of duplicating that functionality here.
+ * The header shows only what is true of this person: their name, email,
+ * initials and how many trips and places they have saved. A guest sees
+ * "Guest" and a way to sign in.
  */
 import { useState } from "react";
-import { View, Text, Pressable, Alert } from "react-native";
+import { View, Text, Pressable } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ArrowLeft, Camera, MapPin, User, Settings, ChevronRight, UserRound, Briefcase, type LucideIcon } from "lucide-react-native";
+import { ArrowLeft, User, Settings, ChevronRight, UserRound, Briefcase, type LucideIcon } from "lucide-react-native";
 import { useProfileStore } from "@/store/useProfileStore";
+import { useSavedTripsStore } from "@/store/useSavedTripsStore";
 import { useFavourites } from "@/hooks/useFavourites";
 import { useThemeColors } from "@/theme/useThemeColors";
-import { USER } from "./mockUser";
+import { DESTINATIONS } from "@/data/destinations";
+import { initialsOf } from "@/utils/initials";
 
 import MyTripsTab from "./tabs/MyTripsTab";
 import ProfileInfoTab from "./tabs/ProfileInfoTab";
 import SettingsTab from "./tabs/SettingsTab";
-
-// Trips and Upcoming are still placeholder numbers; "Saved" is the real count of
-// the account's favourites (see MyAccount below).
-const PLACEHOLDER_STATS = [
-  { value: 3, label: "Trips" },
-  { value: 2, label: "Upcoming" },
-];
 
 type Section = "trips" | "profile" | "settings";
 // (The Searches tab was removed: recent searches still show on Home, and
@@ -45,18 +36,17 @@ const TABS: { id: Section; label: string; icon: LucideIcon }[] = [
 export default function MyAccount() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
-  const { isSignedIn, name, email, token } = useProfileStore();
+  const { isSignedIn, name, email } = useProfileStore();
   const favourites = useFavourites();
-  const STATS = [...PLACEHOLDER_STATS, { value: favourites.ids.length, label: "Saved" }];
+  // Counted as the Trips tab lists them: a trip to a place no longer in the app isn't shown there.
+  const savedTrips = useSavedTripsStore((s) => s.trips.filter((t) => DESTINATIONS.some((d) => d.id === t.plan.destinationId)).length);
+  const stats = [
+    { value: savedTrips, label: "Saved trips" },
+    { value: favourites.ids.length, label: "Saved places" },
+  ];
   const [section, setSection] = useState<Section>("trips");
-  // A saved token means a real account from journey-backend (email code or
-  // Facebook) — show the actual name/email that was signed in with, not the
-  // static demo persona (still used for Google/Apple, which aren't real auth yet).
-  const isRealAccount = !!token;
-  const displayName = isRealAccount ? (name || email || USER.name) : USER.name;
-  const initials = isRealAccount
-    ? displayName.slice(0, 2).toUpperCase()
-    : USER.avatar;
+  const displayName = name || email || "Your account";
+  const initials = initialsOf(name, email);
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -68,57 +58,30 @@ export default function MyAccount() {
           <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 16, color: c.textPrimary }}>My Account</Text>
         </View>
 
-        {/* Everything below the name now consistently checks isSignedIn —
-            previously the location line and stat strip kept showing
-            Priya's demo data even after the name itself correctly
-            switched to "Guest", which made it look like the app was
-            showing a stranger's account. */}
         <View style={{ flexDirection: "row", alignItems: "center", gap: 16, paddingHorizontal: 20, marginBottom: 20 }}>
-          <View>
-            <View
-              style={{
-                width: 64, height: 64, borderRadius: 32, alignItems: "center", justifyContent: "center",
-                backgroundColor: isSignedIn ? "#333C81" : "#D6D3D1",
-              }}
-            >
-              {isSignedIn ? (
-                <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 22, color: "#FFFFFF" }}>{initials}</Text>
-              ) : (
-                // Fixed dark icon color, not c.textSecondary — the circle
-                // behind it is a fixed light gray regardless of theme, so
-                // the icon needs to stay dark rather than flip light and
-                // wash out against it in dark mode.
-                <UserRound color="#78716C" size={26} />
-              )}
-            </View>
-            {/* Previously decorative (no onPress at all) — now at least
-                honest about not being wired up yet, same pattern as
-                Settings' "Travel documents" row, instead of looking
-                tappable and silently doing nothing. */}
-            {isSignedIn && (
-              <Pressable
-                onPress={() => Alert.alert("Profile photo", "This is a placeholder — no real photo upload is wired up yet.")}
-                style={{ position: "absolute", bottom: 0, right: 0, width: 24, height: 24, borderRadius: 12, backgroundColor: "#1C1917", borderWidth: 2, borderColor: c.surface, alignItems: "center", justifyContent: "center" }}
-              >
-                <Camera color="#FFFFFF" size={12} />
-              </Pressable>
+          <View
+            style={{
+              width: 64, height: 64, borderRadius: 32, alignItems: "center", justifyContent: "center",
+              backgroundColor: isSignedIn && initials ? "#333C81" : "#D6D3D1",
+            }}
+          >
+            {isSignedIn && initials ? (
+              <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 22, color: "#FFFFFF" }}>{initials}</Text>
+            ) : (
+              // Fixed dark icon color, not c.textSecondary — the circle
+              // behind it is a fixed light gray regardless of theme, so
+              // the icon needs to stay dark rather than flip light and
+              // wash out against it in dark mode.
+              <UserRound color="#78716C" size={26} />
             )}
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 18, color: c.textPrimary }}>{isSignedIn ? displayName : "Guest"}</Text>
             {isSignedIn ? (
-              <>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 5, marginTop: 4 }}>
-                  <MapPin color={c.textSecondary} size={12} />
-                  {/* Location and member-since are still the demo persona's —
-                      real profile fields weren't in this pass's scope
-                      (auth only); the name/avatar above are the real ones. */}
-                  <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: c.textSecondary }}>{USER.location}</Text>
-                </View>
-                <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary, marginTop: 2 }}>
-                  Member since {USER.memberSince}
-                </Text>
-              </>
+              // Not repeated when the email is already standing in for the name.
+              email && email !== displayName ? (
+                <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: c.textSecondary, marginTop: 4 }}>{email}</Text>
+              ) : null
             ) : (
               <Pressable
                 onPress={() => router.push("/profile/sign-in")}
@@ -133,8 +96,8 @@ export default function MyAccount() {
 
         {isSignedIn && (
           <View style={{ flexDirection: "row", marginHorizontal: 20, marginBottom: 20, backgroundColor: c.bg, borderWidth: 1, borderColor: c.border, borderRadius: 16, overflow: "hidden" }}>
-            {STATS.map((s, i) => (
-              <View key={s.label} style={{ flex: 1, alignItems: "center", paddingVertical: 12, borderRightWidth: i < STATS.length - 1 ? 1 : 0, borderRightColor: c.border }}>
+            {stats.map((s, i) => (
+              <View key={s.label} style={{ flex: 1, alignItems: "center", paddingVertical: 12, borderRightWidth: i < stats.length - 1 ? 1 : 0, borderRightColor: c.border }}>
                 <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 20, color: c.textPrimary }}>{s.value}</Text>
                 <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary, marginTop: 2 }}>{s.label}</Text>
               </View>

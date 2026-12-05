@@ -23,6 +23,7 @@ import { newId } from "@/utils/deviceId";
 import { resolveStops } from "./stops";
 import { draftLegs, draftIsComplete, describeTripDraft } from "./tripDraft";
 import ChatStep from "./steps/ChatStep";
+import { partyShort } from "./travellers";
 import GeneratingStep from "./steps/GeneratingStep";
 import ResultStep from "./steps/ResultStep";
 
@@ -41,6 +42,8 @@ type Step = "chat" | "generating" | "result";
 interface TripRequest {
   legs: { destination: Destination; days: number }[];
   people: number;
+  /** Ages of the travellers under 18. */
+  childAges: number[];
   style: TravelStyle;
   interests: string[];
 }
@@ -50,7 +53,7 @@ export type PlanTweak =
   | { kind: "cheaper" }
   | { kind: "addDay" }
   | { kind: "interest"; id: string }
-  | { kind: "people"; count: number };
+  | { kind: "people"; count: number; childAges: number[] };
 
 /** Shown on the rebuilt plan so the change is visible, with the old plan kept
  * for Undo. */
@@ -97,16 +100,17 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     people: number,
     style: TravelStyle,
     interests: string[],
+    childAges: number[] = [],
     tweak?: { label: string; previous: TripPlan; previousRequest: TripRequest },
   ) => {
-    lastRequest.current = { legs, people, style, interests };
+    lastRequest.current = { legs, people, childAges, style, interests };
     // A guest cannot use AI: this plan will be the one without AI. Keep the request on the phone, so signing in
     // from the sheet that opens next brings them back to build it again with AI (useTripDraftStore.ts).
     if (!useProfileStore.getState().token && useAiAccessStore.getState().isBlocked()) {
       useTripDraftStore.getState().save({
         fromDestId: preselectedId ?? null,
         legs: legs.map((l) => ({ destinationId: l.destination.id, days: l.days })),
-        people, style, interests: [...interests],
+        people, childAges, style, interests: [...interests],
         pendingText: null,
         refusedAt: Date.now(),
       });
@@ -163,7 +167,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
         : templatePlan;
 
       settleDraft(finalPlan);
-      setPlan(finalPlan);
+      setPlan({ ...finalPlan, childAges });
       setTweakNote(tweak ?? null);
       setStep("result");
       return;
@@ -224,7 +228,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     }
 
     settleDraft(finalPlan);
-    setPlan(finalPlan);
+    setPlan({ ...finalPlan, childAges });
     setTweakNote(tweak ?? null);
     setStep("result");
   };
@@ -237,7 +241,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     if (!request || !plan) return;
     // The chat may have left interests empty (generation then defaults them) —
     // start from what the current plan actually used.
-    let { legs, people, style } = request;
+    let { legs, people, childAges, style } = request;
     let interests = plan.preferences;
     let label = "";
 
@@ -255,12 +259,13 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
       interests = [...interests, tweak.id];
       label = `More ${tweak.id}`;
     } else {
-      if (tweak.count === people) return;
+      if (tweak.count === people && tweak.childAges.join() === childAges.join()) return;
       people = tweak.count;
-      label = `${people} traveller${people === 1 ? "" : "s"}`;
+      childAges = tweak.childAges;
+      label = partyShort(people, childAges);
     }
 
-    handleReady(legs, people, style, interests, { label, previous: plan, previousRequest: request });
+    handleReady(legs, people, style, interests, childAges, { label, previous: plan, previousRequest: request });
   };
 
   const handleUndoTweak = () => {
@@ -285,7 +290,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     if (draftIsComplete(draft)) {
       const legs = draftLegs(draft) as { destination: Destination; days: number }[];
       setResumeNote(`Welcome back. I kept your trip: ${describeTripDraft(draft, true)}.`);
-      void handleReady(legs, draft.people!, draft.style!, draft.interests);
+      void handleReady(legs, draft.people!, draft.style!, draft.interests, draft.childAges ?? []);
     } else {
       setStep("chat");
       setChatResume({ nonce: Date.now(), draft });

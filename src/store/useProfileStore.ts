@@ -26,6 +26,10 @@ export interface RealProfile {
 const TOKEN_KEY = "journey_auth_token";
 // Which button the saved session came from ("email" or "facebook"), so "Signed in with…" survives a restart.
 const PROVIDER_KEY = "journey_auth_provider";
+// The signed-in person's name and email, so they show at once, before the server has answered.
+const USER_KEY = "journey_auth_user";
+/** When to ask again if the server could not confirm a saved sign-in: the free server can take a minute to wake. */
+const SESSION_RETRY_MS = [3000, 10_000, 30_000, 60_000];
 const EMPTY_PROFILE: RealProfile = { bio: null, languages: null, location: null, themeMode: null };
 
 /** What "Create account" sends along with the email. */
@@ -48,8 +52,9 @@ interface ProfileState {
    * is known. */
   restoring: boolean;
 
-  /** Checks SecureStore for a saved session token and, if found, verifies
-   * it's still valid against the backend. Call once on app start. */
+  /** Checks SecureStore for a saved session token and, if found, signs the person
+   * in with it straight away, then confirms it with the backend (see
+   * confirmSession). Call once on app start. */
   restoreSession: () => Promise<void>;
 
   /** Real request to the backend: generates and stores a one-time code
@@ -123,32 +128,25 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   restoreSession: async () => {
     try {
       const token = await SecureStore.getItemAsync(TOKEN_KEY);
-      if (!token) {
+      // Nothing saved, or the person has signed in afresh while this was reading.
+      if (!token || get().token) {
         set({ restoring: false });
         return;
       }
-      const res = await fetch(`${API_BASE_URL}/auth/me`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) {
-        await SecureStore.deleteItemAsync(TOKEN_KEY);
-        set({ restoring: false });
-        return;
-      }
-      const { user } = await res.json();
       const savedProvider = await SecureStore.getItemAsync(PROVIDER_KEY).catch(() => null);
+      const saved = await readSavedUser();
       set({
         isSignedIn: true,
         authProvider: isSocialProvider(savedProvider) ? savedProvider : "email",
-        name: user.name,
-        email: user.email,
+        name: saved?.name ?? null,
+        email: saved?.email ?? null,
         token,
         restoring: false,
       });
-      get().fetchProfile();
+      // Not awaited: a sleeping server must not hold up the app.
+      void confirmSession(token);
     } catch {
-      // Backend unreachable (not running, wrong IP, phone off Wi-Fi) —
-      // fail quietly into the guest state rather than blocking the app.
+      // The phone's secure storage could not be read: carry on as a guest.
       set({ restoring: false });
     }
   },
@@ -190,6 +188,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       // (the web preview has no secure storage) still signs in for this visit instead of failing.
       await SecureStore.setItemAsync(TOKEN_KEY, data.token).catch(() => {});
       await SecureStore.setItemAsync(PROVIDER_KEY, "email").catch(() => {});
+      await saveUser(data.user);
       set({
         isSignedIn: true,
         authProvider: "email",
@@ -232,6 +231,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       // has no secure storage) still signs in for this visit, the same as the email sign-in above.
       await SecureStore.setItemAsync(TOKEN_KEY, data.token).catch(() => {});
       await SecureStore.setItemAsync(PROVIDER_KEY, provider).catch(() => {});
+      await saveUser(data.user);
       set({
         isSignedIn: true,
         authProvider: provider,
@@ -325,12 +325,60 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   skip: () => set({ isSignedIn: false, authProvider: null, name: null, email: null, token: null, profile: EMPTY_PROFILE }),
 
   signOut: async () => {
-    await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
-    await SecureStore.deleteItemAsync(PROVIDER_KEY).catch(() => {});
     useTripDraftStore.getState().clear();
-    set({ isSignedIn: false, authProvider: null, name: null, email: null, token: null, profile: EMPTY_PROFILE });
+    await endSession();
   },
 }));
+
+/** Forgets the saved sign-in on this phone. */
+async function endSession() {
+  useProfileStore.setState({ isSignedIn: false, authProvider: null, name: null, email: null, token: null, profile: EMPTY_PROFILE });
+  for (const key of [TOKEN_KEY, PROVIDER_KEY, USER_KEY]) await SecureStore.deleteItemAsync(key).catch(() => {});
+}
+
+async function saveUser(user: { name: string | null; email: string | null }) {
+  await SecureStore.setItemAsync(USER_KEY, JSON.stringify({ name: user.name, email: user.email })).catch(() => {});
+}
+
+async function readSavedUser(): Promise<{ name: string | null; email: string | null } | null> {
+  try {
+    const text = await SecureStore.getItemAsync(USER_KEY);
+    return text ? JSON.parse(text) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Asks the server whether a saved sign-in still counts. Only its "401" (run out, or the account no longer exists)
+ * signs the person out. Anything else, such as no internet or a server that is waking up, busy or failing, says
+ * nothing about the sign-in: it is kept, and the question is asked again a few times.
+ */
+async function confirmSession(token: string, attempt = 0): Promise<void> {
+  /** False once the person has signed out, or signed in again, since the question was asked. */
+  const stillCurrent = () => useProfileStore.getState().token === token;
+  if (!stillCurrent()) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
+    if (!stillCurrent()) return;
+    if (res.status === 401) {
+      await endSession();
+      return;
+    }
+    if (res.ok) {
+      const { user } = await res.json();
+      if (!stillCurrent()) return;
+      useProfileStore.setState({ name: user.name, email: user.email });
+      await saveUser(user);
+      await useProfileStore.getState().fetchProfile();
+      return;
+    }
+  } catch {
+    // No answer, or one that could not be read: try again below.
+  }
+  const delay = SESSION_RETRY_MS[attempt];
+  if (delay !== undefined) setTimeout(() => void confirmSession(token, attempt + 1), delay);
+}
 
 // Exported so app/_layout.tsx can trigger the one-time session check on
 // launch without every screen needing to know about restoreSession.

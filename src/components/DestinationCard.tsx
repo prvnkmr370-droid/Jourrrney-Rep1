@@ -5,6 +5,7 @@ import { Star, MapPin } from "lucide-react-native";
 import { ComfortIcon } from "@/components/ComfortIcon";
 import type { Destination } from "@/data/destinations";
 import { useThemeColors } from "@/theme/useThemeColors";
+import { useRatingsStore } from "@/store/useRatingsStore";
 
 interface Props {
   destination: Destination;
@@ -20,9 +21,9 @@ interface Props {
   /** Smaller row with no stat/price line — used for live search suggestions. */
   compact?: boolean;
   /** Which stat pill to surface on the card: gold star + rating (default),
-   *  or green shield + women-safety score (the "Safest for Women & Solo
-   *  Travel" rail). */
-  stat?: "rating" | "safety";
+   *  or the Comfort Index from women and solo travellers' reviews (Home's
+   *  "Comfort Index: Women & Solo" row). */
+  stat?: "rating" | "comfort";
   /** Also show the starting daily budget next to the stat (row layout only). */
   showPrice?: boolean;
 }
@@ -44,10 +45,14 @@ export default function DestinationCard({
   showPrice,
 }: Props) {
   const c = useThemeColors();
-  const isSafety = stat === "safety";
+  const isComfort = stat === "comfort";
+  const comfort = useRatingsStore((s) => s.places[destination.id]?.comfort?.womenSolo?.index ?? null);
+  // A star only appears once enough signed-in people have rated the place.
+  const average = useRatingsStore((s) => s.places[destination.id]?.average ?? null);
+  const showStat = isComfort ? comfort !== null : average !== null;
 
   const StatPill = ({ tone }: { tone: "onImage" | "onSurface" }) =>
-    isSafety ? (
+    !showStat ? null : isComfort ? (
       <>
         <ComfortIcon color={tone === "onImage" ? "#FFFFFF" : "#15803D"} strokeWidth={2.6} size={tone === "onImage" ? 12 : 14} />
         <Text
@@ -58,7 +63,7 @@ export default function DestinationCard({
             color: tone === "onImage" ? "#FFFFFF" : c.textPrimary,
           }}
         >
-          {destination.womenSafety.score}/10
+          {comfort?.toFixed(1)}/10
         </Text>
       </>
     ) : (
@@ -72,7 +77,7 @@ export default function DestinationCard({
             color: tone === "onImage" ? "#FFFFFF" : c.textPrimary,
           }}
         >
-          {destination.rating}
+          {average?.toFixed(1)}
         </Text>
       </>
     );
@@ -105,7 +110,7 @@ export default function DestinationCard({
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                 <StatPill tone="onSurface" />
                 {showPrice && (
-                  <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: c.primary, marginLeft: 6 }}>
+                  <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: c.primary, marginLeft: showStat ? 6 : 0 }}>
                     ₹{destination.budgetBreakdown[0]?.perDayPerPerson.toLocaleString("en-IN")}+/day
                   </Text>
                 )}
@@ -135,16 +140,18 @@ export default function DestinationCard({
           scale so the two pills — sitting at the same top offset on
           opposite corners — line up instead of one looking taller or
           off-center against the other. */}
-      <View
-        style={{
-          position: "absolute", top: 10, right: 10, height: 20,
-          flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 3,
-          backgroundColor: isSafety ? "rgba(21,128,61,0.9)" : "rgba(0,0,0,0.45)", borderRadius: 999,
-          paddingHorizontal: 8,
-        }}
-      >
-        <StatPill tone="onImage" />
-      </View>
+      {showStat ? (
+        <View
+          style={{
+            position: "absolute", top: 10, right: 10, height: 20,
+            flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 3,
+            backgroundColor: isComfort ? "rgba(21,128,61,0.9)" : "rgba(0,0,0,0.45)", borderRadius: 999,
+            paddingHorizontal: 8,
+          }}
+        >
+          <StatPill tone="onImage" />
+        </View>
+      ) : null}
 
       <View
         style={{

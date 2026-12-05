@@ -1,14 +1,9 @@
 /**
- * Ported from the user-supplied brand asset "Logo compass.svg" (a
- * multi-size reference sheet, "journey-compass-*.svg", 25px → 400px) —
- * a simplified compass mark: 8 major ticks, a block "N" at true north,
- * and a tapered two-tone needle (forest green north / rust south)
- * pivoting on a small ringed dot. This supersedes the earlier, more
- * ornate CompassMark.svg port (16 ticks + script "N") from the Make
- * prototype's src/imports/CompassMark.svg.
+ * The Jourrrney logo: the compass from the brand artwork (see compassArtwork.ts, the same shapes as the app icon)
+ * with its needle pointing north-east, and optionally the wordmark beside it.
  */
 import { View, Text } from "react-native";
-import Svg, { Circle, Line, Polygon, Text as SvgText } from "react-native-svg";
+import Svg, { G, Path } from "react-native-svg";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -18,17 +13,16 @@ import Animated, {
   Easing,
 } from "react-native-reanimated";
 import { useEffect } from "react";
+import { CENTRE, DISC, NEEDLE_ANGLE, NEEDLE_NORTH, NEEDLE_SOUTH, NORTH_LETTER, PIVOT, PIVOT_HOLE, RING_WIDTH, TICKS, VIEW_BOX } from "./compassArtwork";
 
 const BRAND_GREEN = "#1E4739";
 const RING_GREEN = "#2C4A3E";
 const NEEDLE_RUST = "#C45A2A";
 const DISC_CREAM = "#F5F0E8";
 
-const TICK_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
-
 interface CompassMarkProps {
   size?: number;
-  /** Subtle needle wobble, like a compass settling on north. Off by
+  /** Subtle needle wobble, like a compass settling on its bearing. Off by
    * default — only the Splash screen turns this on. */
   animated?: boolean;
 }
@@ -52,58 +46,41 @@ export function CompassMark({ size = 40, animated = false }: CompassMarkProps) {
     transform: [{ rotate: `${rotation.value}deg` }],
   }));
 
-  const ring = (
+  const dial = (
     <>
-      <Circle cx={50} cy={50} r={45} fill={DISC_CREAM} stroke={RING_GREEN} strokeWidth={3.5} />
-      {TICK_ANGLES.map((angle) => (
-        <Line
-          key={angle}
-          x1={50}
-          y1={9}
-          x2={50}
-          y2={16}
-          stroke={RING_GREEN}
-          strokeWidth={2.4}
-          strokeLinecap="round"
-          transform={`rotate(${angle} 50 50)`}
-        />
+      <Path d={DISC} fill={DISC_CREAM} />
+      <Path d={DISC} fill="none" stroke={RING_GREEN} strokeWidth={RING_WIDTH} />
+      {TICKS.map((tick) => (
+        <Path key={tick.d} d={tick.d} fill="none" stroke={RING_GREEN} strokeWidth={tick.width} />
       ))}
-      <SvgText
-        x={50}
-        y={22}
-        fontSize={9}
-        fontWeight="700"
-        fill={RING_GREEN}
-        textAnchor="middle"
-        fontFamily="Poppins_700Bold"
-      >
-        N
-      </SvgText>
+      <Path d={NORTH_LETTER} fill={RING_GREEN} />
     </>
   );
 
   const needle = (
     <>
-      <Polygon points="50,20 45,50 55,50" fill={RING_GREEN} />
-      <Polygon points="50,80 45,50 55,50" fill={NEEDLE_RUST} />
-      <Circle cx={50} cy={50} r={4.5} fill={RING_GREEN} />
-      <Circle cx={50} cy={50} r={1.8} fill={DISC_CREAM} />
+      <G transform={`rotate(${NEEDLE_ANGLE} ${CENTRE.x} ${CENTRE.y})`}>
+        <Path d={NEEDLE_SOUTH} fill={NEEDLE_RUST} />
+        <Path d={NEEDLE_NORTH} fill={RING_GREEN} />
+      </G>
+      <Path d={PIVOT} fill={RING_GREEN} />
+      <Path d={PIVOT_HOLE} fill={DISC_CREAM} />
     </>
   );
 
   return (
     <View style={{ width: size, height: size }}>
-      <Svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute" }}>
-        {ring}
+      <Svg width={size} height={size} viewBox={VIEW_BOX} style={{ position: "absolute" }}>
+        {dial}
       </Svg>
       {animated ? (
         <Animated.View style={[{ width: size, height: size }, needleStyle]}>
-          <Svg width={size} height={size} viewBox="0 0 100 100">
+          <Svg width={size} height={size} viewBox={VIEW_BOX}>
             {needle}
           </Svg>
         </Animated.View>
       ) : (
-        <Svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute" }}>
+        <Svg width={size} height={size} viewBox={VIEW_BOX} style={{ position: "absolute" }}>
           {needle}
         </Svg>
       )}

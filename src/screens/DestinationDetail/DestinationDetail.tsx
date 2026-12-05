@@ -15,10 +15,11 @@ import DestImage from "@/components/DestImage";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ArrowLeft, Star, Images, MoveHorizontal, ChevronLeft, ChevronRight, Heart, Share2 } from "lucide-react-native";
+import { ArrowLeft, Images, MoveHorizontal, ChevronLeft, ChevronRight, Heart, Share2 } from "lucide-react-native";
 import type { Destination } from "@/data/destinations";
 import { useFavourites } from "@/hooks/useFavourites";
 import SignInToSaveSheet from "@/components/SignInToSaveSheet";
+import { PlaceRatingCard, RatingLine } from "@/components/ratings/PlaceRating";
 import { QuickFacts, AddressRow, ExploreRows, type HubTarget } from "./HubSections";
 import { placeAddress, directionsUrl } from "@/utils/placeAddress";
 import { useRecentlyViewedStore } from "@/store/useRecentlyViewedStore";
@@ -413,13 +414,7 @@ export default function DestinationDetail({ destination: d, onBack, onPlanTrip }
                 dedicated gallery grid (app/destination/[id]/gallery.tsx),
                 which has its own back button returning here. */}
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-              <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 3 }}>
-                <Star color="#FBBF24" fill="#FBBF24" size={12} />
-                <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 12, color: "#FFFFFF" }}>{d.rating}</Text>
-                <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: "rgba(255,255,255,0.7)" }}>
-                  ({d.reviews.toLocaleString("en-IN")})
-                </Text>
-              </View>
+              <RatingLine placeId={d.id} />
               <Pressable
                 onPress={() => router.push(`/destination/${d.id}/gallery`)}
                 accessibilityRole="button"
@@ -438,6 +433,8 @@ export default function DestinationDetail({ destination: d, onBack, onPlanTrip }
           </View>
         </View>
 
+        {/* Real ratings only: signed-in people tap a star, confirm the visit and save. */}
+        <PlaceRatingCard placeId={d.id} placeName={placeName} onMessage={showToast} />
         <QuickFacts destination={d} />
         <AddressRow address={address.text} placeName={placeName} onDirections={onDirections} />
         <AboutIntro destination={d} />

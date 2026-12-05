@@ -5,6 +5,7 @@
 import { DESTINATIONS, type Destination } from "@/data/destinations";
 import type { TripDraft } from "@/store/useTripDraftStore";
 import { STAY_GENERIC } from "./steps/ChatWidgets";
+import { partyShort } from "./travellers";
 
 const plainName = (d: Destination) => d.name.replace(/\s*\([^)]*\)/g, "").trim();
 
@@ -29,7 +30,7 @@ export function describeTripDraft(draft: TripDraft, withStay = false): string {
   if (legs.length > 0) parts.push(legs.map((l) => plainName(l.destination)).join(" → "));
   const days = legs.reduce((sum, l) => sum + (l.days ?? 0), 0);
   if (legs.length > 0 && legs.every((l) => l.days !== null) && days > 0) parts.push(`${days} day${days === 1 ? "" : "s"}`);
-  if (draft.people) parts.push(`${draft.people} ${draft.people === 1 ? "person" : "people"}`);
+  if (draft.people) parts.push(draft.childAges?.length ? partyShort(draft.people, draft.childAges) : `${draft.people} ${draft.people === 1 ? "person" : "people"}`);
   if (withStay && draft.style) parts.push(STAY_GENERIC[draft.style].toLowerCase());
   return parts.join(", ");
 }

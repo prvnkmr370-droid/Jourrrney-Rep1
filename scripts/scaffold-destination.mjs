@@ -113,8 +113,8 @@ const destinationBlock = `  {
       safeZones: [${TODO("named areas")}],
       avoidAreas: [${TODO("named areas, factual not alarmist — see project note below")}],
     },
-    rating: ${TODO("plausible, e.g. 4.5")},
-    reviews: ${TODO("plausible count")},
+    // Only decides list order (higher first); never shown. Star ratings come from the app's users.
+    listOrder: 100,
     mustEat: [${TODO("real local dishes/named eateries")}],
     packingTips: [${TODO("real, climate/culture-specific tips")}],
   },`;
