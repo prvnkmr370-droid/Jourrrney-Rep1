@@ -19,6 +19,7 @@
  * Distances and times are BY ROAD from the airport/station/bus station to the
  * place (OpenStreetMap routing), rounded, and always shown as approximate.
  */
+import type { RoadEnd } from "./roadEnds";
 
 /** How many flights an airport has, as a plain-words tag. */
 export type AirService = "few" | "more" | "most";
@@ -83,6 +84,8 @@ export interface PlaceGateways {
   busTown?: { name: string; km: number; minutes: number };
   /** The last leg, as plain text, e.g. "Taxi about ₹1,000 to ₹1,500, about 1 h." */
   fromHub?: { air?: string; rail?: string; bus?: string };
+  /** For places no road reaches. Every road distance above is then to that point, not to the place. */
+  roadEnd?: RoadEnd;
 }
 
 export const GATEWAYS: Record<string, PlaceGateways> = {
@@ -196,6 +199,25 @@ export const GATEWAYS: Record<string, PlaceGateways> = {
     bus: [
       { name: "Sindhi Camp Bus Stand", area: "Station Road", km: 3, minutes: 5, operator: "both", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/", goesTo: [{ place: "Delhi", note: "Frequent" }, { place: "Kota" }, { place: "Bundi" }], note: "Some RSRTC buses also leave from Narayan Singh Circle." },
     ],
+  },
+  kedarnath: {
+    checked: "Dec 2026",
+    air: [
+      { name: "Dehradun Jolly Grant Airport", code: "DED", area: "Jolly Grant, near Dehradun", km: 240, minutes: 540, service: "more" },
+    ],
+    rail: [
+      { name: "Yog Nagari Rishikesh", code: "YNRK", km: 210, minutes: 510, note: "The nearest railhead. Newer station (opened January 2021) where several long-distance trains stop." },
+      { name: "Haridwar Junction", code: "HW", area: "Haridwar", km: 240, minutes: 570, junction: true, note: "The main railhead for this area, much better connected than Rishikesh's own stations." },
+    ],
+    railNone: "There is no railway close by. Yog Nagari Rishikesh is the nearest railhead.",
+    bus: [],
+    roadEnd: {
+      name: "Gaurikund",
+      step: "≈ 17 km on foot, by pony or palki",
+      note: "No road goes to Kedarnath. The road ends at Gaurikund. The last 17 km is on foot (a pony or palki can be hired) or by helicopter.",
+      buses: "Buses and taxis to Gaurikund run from Dehradun, Rishikesh, Haridwar and Srinagar (Garhwal).",
+      other: "A helicopter also flies to Kedarnath from Phata or Sersi.",
+    },
   },
   khajuraho: {
     checked: "Oct 2026",
@@ -392,6 +414,283 @@ export const GATEWAYS: Record<string, PlaceGateways> = {
     ],
     bus: [
       { name: "Varanasi Cantt Bus Station (Chaudhary Charan Singh Bus Station)", area: "Next to Varanasi Cantt railway station", km: 2, minutes: 5, operator: "government", operatorName: "UPSRTC", bookingUrl: "https://upsrtc.up.gov.in/", goesTo: [{ place: "Prayagraj" }, { place: "Lucknow" }, { place: "Patna" }] },
+    ],
+  },
+
+  // ---- Corrected cards, 6 Dec 2026 --------------------------------------------------------------------------------
+  // These places had a generated card (gatewaysBulk.ts) built around a same-named place elsewhere (a clock tower in
+  // Jodhpur sent to Indore, Chittorgarh Fort sights to Udaipur and Falna, Pochampally to a village 233 km away...). Each
+  // was re-measured from the place's real map position (Wikipedia, OpenStreetMap), with the same picking rules, airports
+  // checked for flights now (scripts/gateways/bulk/data/airports_verified.json) and road distances from OSRM. They stay
+  // "mapdata": the app still says to check before travelling. Listing them here also keeps a later re-run of
+  // scripts/gateways/bulk/write-bulk.mjs from bringing the wrong cards back (it skips places listed in this file).
+  // Two positions are only approximate and say so on the card: tapovan-hill-deoghar (Wikipedia: "10 km from Deoghar";
+  // measured to Deoghar town) and panchmukhi-hanuman-mandir (Haryana Tourism: "on the road from Bilaspur to Chhachhrauli";
+  // measured to the midpoint). phalut has no card: it is a road-end entry in roadEnds.ts.
+  "ghanta-ghar-jodhpur": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Jodhpur Airport", code: "JDH", km: 11, minutes: 30, service: "more" },
+      { name: "Jaipur International Airport", code: "JAI", km: 337, minutes: 385, service: "most" },
+    ],
+    rail: [
+      { name: "Jodhpur", code: "JU", km: 2, minutes: 5, junction: true },
+      { name: "Raikabag Palace Junction", code: "RKB", km: 2, minutes: 5, junction: true },
+      { name: "Mahamandir", code: "MMC", km: 3, minutes: 5, note: "A small station. Only some trains stop here. Check that your train stops here." },
+    ],
+    bus: [
+      { name: "Jodhpur Bus Stand", km: 2, minutes: 5, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+      { name: "Bhadwasiya bus stand", km: 5, minutes: 10, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+    ],
+  },
+  "fateh-prakash-palace-chittorgarh": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Maharana Pratap Airport", code: "UDR", km: 98, minutes: 125, service: "more" },
+      { name: "Jaipur International Airport", code: "JAI", km: 316, minutes: 365, service: "most" },
+    ],
+    rail: [
+      { name: "Chittaurgarh Junction", code: "COR", km: 7, minutes: 15, junction: true },
+      { name: "Chanderiya", code: "CNA", km: 11, minutes: 25 },
+    ],
+    bus: [
+      { name: "Chittorgarh Bus Stand", km: 5, minutes: 15, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+    ],
+  },
+  "kirti-stambh": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Maharana Pratap Airport", code: "UDR", km: 98, minutes: 125, service: "more" },
+      { name: "Jaipur International Airport", code: "JAI", km: 316, minutes: 365, service: "most" },
+    ],
+    rail: [
+      { name: "Chittaurgarh Junction", code: "COR", km: 7, minutes: 15, junction: true },
+      { name: "Chanderiya", code: "CNA", km: 11, minutes: 25 },
+    ],
+    bus: [
+      { name: "Chittorgarh Bus Stand", km: 5, minutes: 15, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+    ],
+  },
+  "lalgarh-palace": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Nal Airport", code: "BKB", km: 20, minutes: 55, service: "few", note: "Few flights land here. Check your dates first." },
+      { name: "Jodhpur Airport", code: "JDH", km: 253, minutes: 295, service: "more" },
+      { name: "Jaipur International Airport", code: "JAI", km: 350, minutes: 385, service: "most" },
+    ],
+    rail: [
+      { name: "Lalgarh Junction", code: "LGH", km: 4, minutes: 15, junction: true },
+      { name: "Bikaner Junction", code: "BKN", km: 5, minutes: 15, junction: true },
+    ],
+    bus: [
+      { name: "Government Bus Stand", km: 2, minutes: 10, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+      { name: "Private Bus Stand", km: 3, minutes: 10, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+    ],
+  },
+  "ghanta-ghar-ajmer": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Kishangarh Airport Ajmer", code: "KQH", area: "Kishangarh, about 27 km from Ajmer", km: 25, minutes: 40, service: "few", note: "Few flights land here. Check your dates first." },
+      { name: "Jaipur International Airport", code: "JAI", km: 137, minutes: 165, service: "most" },
+    ],
+    rail: [
+      { name: "Ajmer Junction", code: "AII", km: 2, minutes: 5, junction: true },
+      { name: "Jaipur Junction", code: "JP", km: 132, minutes: 160, junction: true },
+    ],
+    bus: [
+      { name: "Ajmer Bus Stand", km: 2, minutes: 5, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+      { name: "New Bus Station", km: 14, minutes: 20, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+    ],
+  },
+  "chambal-garden-kota": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Kishangarh Airport Ajmer", code: "KQH", area: "Kishangarh, about 27 km from Ajmer", km: 234, minutes: 295, service: "few", note: "Few flights land here. Check your dates first." },
+      { name: "Jaipur International Airport", code: "JAI", km: 243, minutes: 270, service: "most" },
+    ],
+    rail: [
+      { name: "Dakaniya Talav", code: "DKNT", km: 7, minutes: 15 },
+      { name: "Kota Junction", code: "KOTA", km: 11, minutes: 25, junction: true },
+    ],
+    bus: [
+      { name: "Main Bus Stand", km: 8, minutes: 15, operator: "unknown", operatorName: "RSRTC", bookingUrl: "https://rsrtconline.rajasthan.gov.in/" },
+    ],
+  },
+  "khuri-village": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Jaisalmer Airport", code: "JSA", km: 54, minutes: 70, service: "few", note: "Flights run only part of the year. Winter-season airport: flights run about October to March and the airport is closed to passenger flights April to September. Winter 2026-27 flights restart around 25 Oct 2026." },
+      { name: "Jodhpur Airport", code: "JDH", km: 331, minutes: 365, service: "more" },
+    ],
+    rail: [
+      { name: "Jaisalmer", code: "JSM", km: 48, minutes: 50, note: "A small station. Only some trains stop here. Check that your train stops here." },
+    ],
+    bus: [
+    ],
+    busTown: { name: "Jaisalmer", km: 49, minutes: 55 },
+  },
+  "padmanabhapuram-palace": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Thiruvananthapuram International Airport", code: "TRV", km: 58, minutes: 90, service: "more" },
+    ],
+    rail: [
+      { name: "Nagercoil", code: "NCJ", km: 17, minutes: 30, junction: true },
+      { name: "Thiruvananthapuram Central", code: "TVC", km: 56, minutes: 80 },
+    ],
+    bus: [
+      { name: "Thiruvattar Bus Station", km: 13, minutes: 20, operator: "unknown", operatorName: "KSRTC", bookingUrl: "https://onlineksrtcswift.com/" },
+      { name: "Anna Town Bus Stand", km: 15, minutes: 30, operator: "unknown", operatorName: "KSRTC", bookingUrl: "https://onlineksrtcswift.com/" },
+    ],
+  },
+  "pochampally": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Rajiv Gandhi International Airport", code: "HYD", km: 58, minutes: 75, service: "most" },
+    ],
+    rail: [
+      { name: "Bibinagar", code: "BN", km: 17, minutes: 30 },
+      { name: "Bhongir", code: "BG", km: 32, minutes: 50 },
+      { name: "Secunderabad Junction", code: "SC", km: 48, minutes: 80, junction: true },
+    ],
+    bus: [
+    ],
+    busTown: { name: "Hyderabad (Uppal)", km: 36, minutes: 70 },
+  },
+  "nagunur-fort": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Bidar Airport / Bidar Air Force Station", code: "IXX", km: 246, minutes: 330, service: "few", note: "Few flights land here. Check your dates first." },
+      { name: "Rajiv Gandhi International Airport", code: "HYD", km: 249, minutes: 280, service: "most" },
+    ],
+    rail: [
+      { name: "Karimnagar", code: "KRMR", km: 7, minutes: 15, note: "A newer or little-used station. Check that trains stop here." },
+      { name: "Kothapalli", code: "KPHI", km: 19, minutes: 30, note: "A newer or little-used station. Check that trains stop here." },
+      { name: "Warangal", code: "WL", km: 88, minutes: 105 },
+    ],
+    bus: [
+    ],
+    busTown: { name: "Karimnagar", km: 7, minutes: 15 },
+  },
+  "ram-bagh-palace-amritsar": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Sri Guru Ram Das Ji International Airport", code: "ATQ", km: 13, minutes: 20, service: "more" },
+    ],
+    rail: [
+      { name: "Amritsar", code: "ASR", km: 3, minutes: 5, junction: true },
+      { name: "Verka Junction", code: "VKA", km: 7, minutes: 15, junction: true, note: "A small station. Only some trains stop here. Check that your train stops here." },
+    ],
+    bus: [
+      { name: "Amritsar Bus Station", km: 1, minutes: 5, operator: "unknown", operatorName: "PUNBUS", bookingUrl: "https://www.punbusonline.com/" },
+    ],
+  },
+  "mughal-sarai-doraha": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Halwara International Airport", code: "HWR", area: "Halwara, roughly 25-30 km west of Ludhiana", km: 59, minutes: 85, service: "few", note: "Few flights land here. Check your dates first." },
+      { name: "Shaheed Bhagat Singh International Airport", code: "IXC", km: 89, minutes: 110, service: "more" },
+      { name: "Indira Gandhi International Airport", code: "DEL", km: 322, minutes: 365, service: "most" },
+    ],
+    rail: [
+      { name: "Doraha", code: "DOA", km: 1, minutes: 5, note: "A small station. Only some trains stop here. Check that your train stops here." },
+      { name: "Ludhiana Junction", code: "LDH", km: 24, minutes: 35, junction: true },
+      { name: "Chandigarh Junction", code: "CDG", km: 94, minutes: 120, junction: true },
+    ],
+    bus: [
+      { name: "Bus Station Doraha", km: 4, minutes: 15, operator: "unknown", operatorName: "PUNBUS", bookingUrl: "https://www.punbusonline.com/" },
+    ],
+  },
+  "bandhavgarh-national-park": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Rewa Airport, Chorhata, REWA", code: "REW", km: 150, minutes: 190, service: "few", note: "Few flights land here. Check your dates first." },
+      { name: "Jabalpur Airport", code: "JLR", km: 160, minutes: 210, service: "more" },
+    ],
+    rail: [
+      { name: "Umaria", code: "UMR", km: 34, minutes: 55, note: "Umaria is the nearest station, about 35 km from the Tala gate (the main entrance)." },
+      { name: "Katni Junction", code: "KTE", km: 95, minutes: 115, junction: true },
+      { name: "Jabalpur Junction", code: "JBP", km: 170, minutes: 210, junction: true },
+    ],
+    bus: [
+    ],
+    busTown: { name: "Umaria", km: 34, minutes: 55 },
+  },
+  "burachapori": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Lokpriya Gopinath Bordoloi International Airport", code: "GAU", km: 164, minutes: 200, service: "most" },
+      { name: "Jorhat Airport", code: "JRH", km: 178, minutes: 225, service: "few", note: "Few flights land here. Check your dates first." },
+    ],
+    rail: [
+      { name: "Nagaon", code: "NGAN", km: 25, minutes: 45, note: "A small station. Only some trains stop here. Check that your train stops here." },
+      { name: "Guwahati", code: "GHY", km: 144, minutes: 180 },
+    ],
+    bus: [
+    ],
+    busTown: { name: "Nagaon", km: 25, minutes: 45 },
+  },
+  "lengteng-wildlife-sanctuary": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Lengpui Airport", code: "AJL", area: "Lengpui, about 32 km north of Aizawl", km: 196, minutes: 240, service: "more" },
+    ],
+    rail: [
+      { name: "Sairang", code: "SANG", km: 186, minutes: 225, note: "A newer or little-used station. Check that trains stop here." },
+    ],
+    railNone: "There is no railway close by. Sairang is the nearest railhead.",
+    bus: [
+    ],
+    busTown: { name: "Aizawl", km: 170, minutes: 210 },
+  },
+  "tapovan-hill-deoghar": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Deoghar Airport", code: "DGH", km: 5, minutes: 15, service: "few", note: "Few flights land here. Check your dates first. Distances here are to Deoghar town; Tapovan Hill is about 10 km out of town." },
+      { name: "Kazi Nazrul Islam Airport", code: "RDP", area: "Andal, about 17 km from Durgapur city centre", km: 165, minutes: 215, service: "more" },
+      { name: "Netaji Subhash Chandra Bose International Airport", code: "CCU", km: 335, minutes: 395, service: "most" },
+    ],
+    rail: [
+      { name: "Baidyanathdham Deoghar", code: "BDME", km: 1, minutes: 5, note: "A small station. Only some trains stop here. Check that your train stops here. Distances here are to Deoghar town; Tapovan Hill is about 10 km out of town." },
+      { name: "Deoghar Junction", code: "DGHR", km: 4, minutes: 10, junction: true, note: "A small station. Only some trains stop here. Check that your train stops here." },
+      { name: "Jasidih Junction", code: "JSME", km: 7, minutes: 10, junction: true },
+    ],
+    bus: [
+    ],
+    busTown: { name: "Deoghar", km: 10, minutes: 25 },
+  },
+  "panchmukhi-hanuman-mandir": {
+    checked: "Dec 2026",
+    basis: "mapdata",
+    air: [
+      { name: "Shaheed Bhagat Singh International Airport", code: "IXC", km: 90, minutes: 135, service: "more", note: "Measured to the Bilaspur to Chhachhrauli road, where the temple stands. The exact spot was not pinned down, so allow a few km either way." },
+      { name: "Dehradun Jolly Grant Airport", code: "DED", km: 121, minutes: 175, service: "more" },
+      { name: "Indira Gandhi International Airport", code: "DEL", km: 237, minutes: 305, service: "most" },
+    ],
+    rail: [
+      { name: "Yamunanagar Jagadhri", code: "YJUD", km: 22, minutes: 45, note: "Measured to the Bilaspur to Chhachhrauli road, where the temple stands. The exact spot was not pinned down, so allow a few km either way." },
+      { name: "Jagadhri", code: "JUD", km: 24, minutes: 50 },
+      { name: "Chandigarh Junction", code: "CDG", km: 88, minutes: 125, junction: true },
+    ],
+    bus: [
+      { name: "Jagadhri Bus Stand", km: 19, minutes: 35, operator: "unknown", operatorName: "Haryana Roadways", bookingUrl: "https://ebooking.hrtransport.gov.in/" },
+      { name: "Yamunanagar bus stand", km: 23, minutes: 45, operator: "unknown", operatorName: "Haryana Roadways", bookingUrl: "https://ebooking.hrtransport.gov.in/" },
     ],
   },
 };

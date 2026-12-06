@@ -3917,7 +3917,7 @@ const DESTINATIONS_PART_1: Destination[] = [
       { type: "See nearby town/city", priceRange: "Varies", examples: ["Check accommodation at the nearest major town/city"], description: "Base yourself at Malavli or Lonavala; the fort itself has no lodging, and there is no water on the fort." },
     ],
     localTransport: [
-      { mode: "Hired taxi", cost: "Varies by distance", notes: "The practical way to reach and explore this spot from the nearest town", available: true },
+      { mode: "Hired taxi", cost: "Varies by distance", notes: "Takes you as far as Bhaje or Patan village; the fort is a climb on foot", available: true },
       { mode: "Walking (on site)", cost: "Free", notes: "Explored on foot once there", available: true },
     ],
     nearbyPlaces: [
@@ -5088,9 +5088,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     duration: "Multi-day trek (about 21 km from Sandakphu)",
     highlights: [{ name: "Sunrise and sunset over the Kangchenjunga massif" }, { name: "The Everest, Lhotse and Makalu skyline" }, { name: "The tri-junction marker a short walk from the hut, where West Bengal, Sikkim and Nepal meet" }, { name: "The Sandakphu-to-Phalut stretch via Sabarkum, through rhododendron and silver-fir forest" }],
     transport: [
-      { mode: "Flight", icon: "✈️", fromDelhi: "Fly to Bagdogra (IXB), then taxi onward", fromMumbai: "Fly to Bagdogra via a connection, then taxi onward", fromBangalore: "Fly to Bagdogra via a connection, then taxi onward", duration: "Bagdogra Airport is ~66 km away", costRange: "₹3,000–₹9,000 flight, varies by route", tips: "See this destination's own \"Getting There\" tab for a live distance/transport breakdown from your actual starting city." },
-      { mode: "Train", icon: "🚂", fromDelhi: "To New Jalpaiguri (NJP), then taxi onward", fromMumbai: "To New Jalpaiguri via a connection, then taxi onward", fromBangalore: "To New Jalpaiguri via a connection, then taxi onward", duration: "New Jalpaiguri is ~71 km away", costRange: "₹300–₹2,500, varies by distance/class", tips: "See this destination's own \"Getting There\" tab for a live distance/transport breakdown from your actual starting city." },
-      { mode: "Road", icon: "🚗", fromDelhi: "Varies by route — see the \"Getting There\" tab", fromMumbai: "Varies by route — see the \"Getting There\" tab", fromBangalore: "Varies by route — see the \"Getting There\" tab", duration: "Varies by origin", costRange: "Varies by distance", tips: "A hired taxi from the nearest major town/city is usually the most practical way to reach this specific spot." },
+      { mode: "Road", icon: "🚗", fromDelhi: "Fly to Bagdogra then road to Manebhanjan (the 4x4 and trek start point)", fromMumbai: "Fly to Bagdogra then road", fromBangalore: "Fly to Bagdogra then road", duration: "About 3 hrs Bagdogra to Manebhanjan, then a local 4x4 or a trek by way of Sandakphu", costRange: "₹1,500–₹3,000 to Manebhanjan, 4x4 and trek costs vary", tips: "Manebhanjan, near Darjeeling, is where ordinary cars stop. Sandakphu to Phalut is a one-day trek of about 21 km." },
     ],
     accommodation: [
       { type: "See nearby town/city", priceRange: "Varies", examples: ["Check accommodation at the nearest major town/city"], description: "There is no village here — the only stay is the GTA trekkers' hut (book ahead via GTA Tourism), and there is no electricity. The trek starts from Manebhanjan." },
@@ -5915,7 +5913,7 @@ const DESTINATIONS_PART_1: Destination[] = [
       { type: "See nearby town/city", priceRange: "Varies", examples: ["Check accommodation at the nearest major town/city"], description: "About 9 km from Virar railway station and 17 km from Vasai Fort — usually a day trip from Mumbai's western suburbs." },
     ],
     localTransport: [
-      { mode: "Hired taxi", cost: "Varies by distance", notes: "The practical way to reach and explore this spot from the nearest town", available: true },
+      { mode: "Hired taxi", cost: "Varies by distance", notes: "Takes you as far as Arnala beach; the fort is reached by boat", available: true },
       { mode: "Walking (on site)", cost: "Free", notes: "Explored on foot once there", available: true },
     ],
     nearbyPlaces: [
@@ -7114,7 +7112,7 @@ const DESTINATIONS_PART_1: Destination[] = [
       { type: "See nearby town/city", priceRange: "Varies", examples: ["Check accommodation at the nearest major town/city"], description: "The trek starts from Velhe village, roughly 3–4 hours up. Carry your own water — there is none on the trail and no mobile network." },
     ],
     localTransport: [
-      { mode: "Hired taxi", cost: "Varies by distance", notes: "The practical way to reach and explore this spot from the nearest town", available: true },
+      { mode: "Hired taxi", cost: "Varies by distance", notes: "Takes you as far as Velhe village; the fort is a climb on foot", available: true },
       { mode: "Walking (on site)", cost: "Free", notes: "Explored on foot once there", available: true },
     ],
     nearbyPlaces: [
@@ -9016,7 +9014,7 @@ const DESTINATIONS_PART_1: Destination[] = [
       { type: "See nearby town/city", priceRange: "Varies", examples: ["Check accommodation at the nearest major town/city"], description: "A half-day trip by ferry from Old Goa, Ribandar, or Naroa — no need to stay overnight." },
     ],
     localTransport: [
-      { mode: "Hired taxi", cost: "Varies by distance", notes: "The practical way to reach and explore this spot from the nearest town", available: true },
+      { mode: "Hired taxi", cost: "Varies by distance", notes: "Getting onto the island means a river ferry first", available: true },
       { mode: "Walking (on site)", cost: "Free", notes: "Explored on foot once there", available: true },
     ],
     nearbyPlaces: [],
@@ -22651,21 +22649,21 @@ const DESTINATIONS_PART_1: Destination[] = [
     visitingHours: { opens: "6:00 AM", closes: "6:00 PM", note: "Most ASI monuments across the site keep this window (the Vittala Temple opens slightly later, at 8:30 AM); the still-active Virupaksha Temple runs its own darshan schedule around it." },
     bestSeason: "October – February",
     duration: "3–4 days",
-    highlights: [{ name: "Vittala Temple Stone Chariot", id: "vittala-temple-stone-chariot" }, { name: "Virupaksha Temple (still active)" }, { name: "Matanga Hill sunrise" }, { name: "Hippie Island (Virupapur Gaddi)" }, { name: "Hampi Bazaar ruins" }],
+    highlights: [{ name: "Vittala Temple Stone Chariot", id: "vittala-temple-stone-chariot" }, { name: "Virupaksha Temple (still active)" }, { name: "Matanga Hill sunrise" }, { name: "Anegundi Village", id: "anegundi" }, { name: "Hampi Bazaar ruins" }],
     transport: [
       { mode: "Train", icon: "🚂", fromDelhi: "Via Bengaluru/Hospet — 30h+", fromMumbai: "To Hospet Jn (HPT) — 18–20h via Pune", fromBangalore: "To Hospet Jn — 9h overnight (Hampi Express, Train #16592)", duration: "Hospet is 13 km from Hampi", costRange: "₹300–₹1,800", tips: "Hampi Express (Bangalore–Hospet, 16592) departs KSR Bengaluru at 10pm, arrives Hospet 6:55am. Perfect overnight — wake up in Hampi. Book sleeper or 3AC." },
       { mode: "Road", icon: "🚗", fromDelhi: "Via Bengaluru — 600+ km from Bengaluru", fromMumbai: "Via Pune/Solapur — 600 km", fromBangalore: "370 km, NH-48 + NH-67 — 7–8h drive or KSRTC bus", duration: "7–8h from Bengaluru", costRange: "₹400 KSRTC bus / ₹4,000–₹6,000 cab", tips: "KSRTC Airavata (AC Volvo) from Bengaluru Majestic to Hospet departs 8pm, arrives 5am — cheaper than a guesthouse night! Book at ksrtc.in." },
       { mode: "Flight", icon: "✈️", fromDelhi: "Fly to Bengaluru (2h) + Hampi Express overnight", fromMumbai: "Fly to Bengaluru (1.5h) + Hampi Express overnight", fromBangalore: "No direct flight to Hampi — overnight train/bus", duration: "Fly to Bengaluru, then overnight train", costRange: "₹3,000–₹8,000 flight + ₹400 train", tips: "The nearest airport is Bengaluru (375 km) or Hubli (170 km). Hubli has limited flights but much closer." },
     ],
     accommodation: [
-      { type: "Guesthouses / Camps", priceRange: "₹400–₹1,200/night", examples: ["Mowgli Guest House", "Hampi's Boulders Hostel", "Gopi Guest House", "Shanthi Guest House"], description: "Basic rooms or tents in Hampi Bazaar and Hippie Island (Virupapur). Hammocks and rooftop beds available." },
-      { type: "Mid-Range Stays", priceRange: "₹2,000–₹5,000/night", examples: ["Evolve Back Hampi (Club Mahindra)", "Heritage Resort Hampi", "Kishkinda Heritage Resort"], description: "Comfortable AC rooms with pool; some on the river bank with views of boulders and ruins." },
-      { type: "Luxury Boutique", priceRange: "₹12,000–₹35,000/night", examples: ["Evolve Back Kamalapura Palace", "Orange County Kabini (for pre/post trip)", "The Hampi Ritz"], description: "Unique luxury experiences within heritage settings; private plunge pools and guided heritage walks." },
+      { type: "Guesthouses / Homestays", priceRange: "₹400–₹1,200/night", examples: ["Guest houses in Hampi village", "Homestays around Anegundi", "Hotels in Hospet"], description: "Basic rooms near the ruins or across the river. Ask to see the stay's Tourism Department registration: inspections in 2026 found many unregistered ones." },
+      { type: "Mid-Range Stays", priceRange: "₹2,000–₹5,000/night", examples: ["Heritage Resort Hampi", "Kishkinda Heritage Resort"], description: "Comfortable AC rooms with pool; some on the river bank with views of boulders and ruins." },
+      { type: "Luxury Boutique", priceRange: "₹12,000–₹35,000/night", examples: ["Evolve Back Kamalapura Palace", "The Hampi Ritz"], description: "Unique luxury experiences within heritage settings; private plunge pools and guided heritage walks." },
     ],
     localTransport: [
       { mode: "Bicycle", cost: "₹80–₹150/day", notes: "Best way to explore — 26 sq km covered in a day on cycle", available: true },
       { mode: "Auto Rickshaw", cost: "₹150–₹300 half day", notes: "Negotiate for a full-day tour — saves time covering spread-out ruins", available: true },
-      { mode: "Coracle (Putti)", cost: "₹50–₹100", notes: "Round wicker boats cross Tungabhadra to Hippie Island — unique experience", available: true },
+      { mode: "Coracle (Putti)", cost: "₹50–₹100", notes: "Round wicker boats on the Tungabhadra. Ask locally whether they are running; they may not when the river is high.", available: true },
       { mode: "Moped/Scooter", cost: "₹300–₹400/day", notes: "Best for independent exploration; available at Hospet and some Hampi shops", available: true },
       { mode: "Ola / Uber / Rapido", cost: "₹150–₹400 within Hospet/Hampi", notes: "Cars and autos are bookable through Ola and Uber around Hospet and Hampi; bike-taxi rides from Ola/Uber are currently paused statewide under a Karnataka High Court order, though Rapido continues its bike service as 'Bike Direct'", available: true },
     ],
@@ -22683,18 +22681,18 @@ const DESTINATIONS_PART_1: Destination[] = [
       { tier: "luxury", label: "Heritage Resort", perDayPerPerson: 16000, accommodation: 12500, food: 2000, transport: 800, activities: 700 },
     ],
     defaultItinerary: [
-      { day: 1, title: "Vittala Complex & Hampi Bazaar", morning: "Cycle to Vittala Temple complex — the Stone Chariot and musical pillars of the Vittala Temple are extraordinary. Arrive before 8am to beat tour groups.", afternoon: "Hampi Bazaar ruins and Virupaksha Temple (still an active temple; daily puja at 11am).", evening: "Sunset from Matanga Hill — 360° panoramic view of the entire ruined city and boulders. 30-min climb. Carry a torch for descent.", stay: "Guesthouse in Hampi Bazaar area", meals: "Mango lassi breakfast (₹60), thali lunch (₹100), rooftop dinner (₹200)", tips: "Buy the combined ticket (₹600 Indians/₹1,200 foreigners) for all major monuments." },
-      { day: 2, title: "Royal Enclosure & Hippie Island", morning: "Royal Centre — Elephant Stables, Lotus Mahal, Hazara Rama Temple. Hire a guide (₹400) — these tell the stories of the empire's glory and fall.", afternoon: "Take a coracle (putti) across the Tungabhadra to Virupapur Gaddi (Hippie Island). Rent a scooter to explore banana plantations and paddy fields.", evening: "Sunset from Hippie Island's rooftop cafes — views of Hampi ruins across the river. Stay for dinner.", stay: "Hippie Island guesthouse (better view and quieter)", meals: "Hostel breakfast (₹80), island restaurant lunch (₹150), riverside dinner (₹250)", tips: "Last coracle back from Hippie Island: ~6:30pm. Check with boatmen." },
+      { day: 1, title: "Vittala Complex & Hampi Bazaar", morning: "Cycle to Vittala Temple complex — the Stone Chariot and musical pillars of the Vittala Temple are extraordinary. Arrive before 8am to beat tour groups.", afternoon: "Hampi Bazaar ruins and Virupaksha Temple (still an active temple; daily puja at 11am).", evening: "Sunset from Matanga Hill — 360° panoramic view of the entire ruined city and boulders. 30-min climb. Carry a torch for descent.", stay: "Guesthouse in Hampi Bazaar area", meals: "Mango lassi breakfast (₹60), thali lunch (₹100), rooftop dinner (₹200)", tips: "One combined ticket covers the main ticketed monuments. Recent guides give ₹40 for Indians and ₹600 for foreign visitors; check at the counter." },
+      { day: 2, title: "Royal Enclosure & Museum", morning: "Royal Centre — Elephant Stables, Lotus Mahal, Hazara Rama Temple. Hire a guide (₹400) — these tell the stories of the empire's glory and fall.", afternoon: "Kamalapur Archaeological Museum (4 km), with sculptures and finds from the Vijayanagara city. Check its opening days.", evening: "Sunset from Hemakuta Hill, beside the Virupaksha Temple.", stay: "Same guesthouse", meals: "Hostel breakfast (₹80), lunch near Kamalapur (₹150), dinner near your stay (₹250)", tips: "Check museum and monument opening days before you set out." },
       { day: 3, title: "Boulder Walk & Anegundi", morning: "Self-guided boulder scramble in the southern plains — ancient inscriptions, hidden temples, and views unlike anywhere in India.", afternoon: "Boat/road to Anegundi village — the mythological Kishkinda where Ramayana events took place. Visit Anjani Parvata (Hanuman's birthplace).", evening: "Tungabhadra sunset with reflection of ruins in the water.", stay: "Check out or final night", meals: "Village lunch in Anegundi (₹80), packed snacks for bouldering", tips: "Wear proper shoes for boulder climbing — not sandals." },
     ],
     womenSafety: {
       score: 8,
       level: "Very Safe",
-      highlights: ["International backpacker community creates safe, inclusive vibe", "Hippie Island is well-regarded for safety", "ASI and local police actively patrol heritage zones"],
-      precautions: ["Remote boulder areas — go with at least one other person", "Hippie Island — last coracle at 6:30pm; don't miss it", "Hampi Bazaar at night is quiet and safe but poorly lit"],
-      soloTips: ["Hampi has a large solo traveler culture — you'll make friends easily at guesthouses", "Join group cycling tours organized by guesthouses", "Hippie Island rooftop cafes are great for solo travelers — communal tables", "Most guesthouse owners will help with safety information and guide contacts"],
+      highlights: ["Main monuments have other visitors about during the day", "ASI and local police actively patrol heritage zones"],
+      precautions: ["Remote boulder areas — go with at least one other person", "At night, avoid isolated spots such as canal banks and lakesides, including around Sanapur and Anegundi", "Hampi Bazaar at night is quiet and safe but poorly lit"],
+      soloTips: ["Hampi has a large solo traveler culture — you'll make friends easily at guesthouses", "Join group cycling tours organized by guesthouses", "Most guesthouse owners will help with safety information and guide contacts"],
       emergencyContacts: [{ label: "Hampi Police", number: "08394-241244" }, { label: "Karnataka Tourist Helpline", number: "1800-425-5678" }, { label: "Emergency", number: "112" }],
-      safeZones: ["Hampi Bazaar main street", "Vittala Temple approach road", "Hippie Island guesthouses"],
+      safeZones: ["Hampi Bazaar main street", "Vittala Temple approach road"],
       avoidAreas: ["Isolated boulder fields after sunset alone", "Remote temple sites outside main circuit after 6pm"],
     },
     listOrder: 9600,
@@ -22878,7 +22876,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     ],
     nearbyPlaces: [
       { name: "Abbey Falls", distance: "9 km from Madikeri", type: "Waterfall", isHidden: true, id: "abbey-falls" },
-      { name: "Dubare Elephant Camp", distance: "35 km", type: "Wildlife / Elephant interaction", isHidden: true, id: "dubare-elephant-camp" },
+      { name: "Dubare Elephant Camp", distance: "35 km", type: "Wildlife / Elephant camp (viewing only)", isHidden: true, id: "dubare-elephant-camp" },
       { name: "Namdroling Monastery", distance: "35 km (Kushalnagar)", type: "Buddhist Monastery (Golden Temple)", isHidden: true, id: "namdroling-monastery" },
       { name: "Talacauvery (Cauvery source)", distance: "48 km", type: "Spiritual / Hidden Highland", isHidden: true, id: "talacauvery" },
       { name: "Iruppu Falls", distance: "80 km", type: "Hidden Waterfall", isHidden: true, id: "iruppu-falls" },
@@ -22890,7 +22888,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     ],
     defaultItinerary: [
       { day: 1, title: "Arrive & Coffee Estate Walk", morning: "Arrive from Bengaluru. Check into your estate homestay. Afternoon coffee estate walk with the planter — see, smell, and pick coffee cherries.", afternoon: "Raja's Seat — a Kodava king's favourite sunset viewpoint (free entry). Rose garden below.", evening: "Home-cooked Kodava meal: Pandi Curry (pork), Koli Curry (chicken), Akki Rotti (rice bread). Traditional evening at the homestay.", stay: "Coffee estate homestay", meals: "Home-cooked meals included in most homestay packages", tips: "If vegetarian, inform your homestay in advance — Kodava cuisine is meat-heavy but they always have alternatives." },
-      { day: 2, title: "Abbey Falls & Elephant Camp", morning: "Abbey Falls (9 km from Madikeri) — 70-foot falls surrounded by coffee and spice plantations. Arrive before 9am for minimal crowds.", afternoon: "Dubare Elephant Camp (35 km) — bathe elephants in the Cauvery River at 9am. Book ahead.", evening: "Namdroling Monastery (Kushalnagar) — the gilded Zangdog Palri Fo-Brang temple is breathtaking at sunset. Tibetan exile community.", stay: "Same homestay", meals: "Packed breakfast from homestay, lunch at Madikeri town, monastery canteen momos (₹60)", tips: "Elephant bathing at Dubare: ₹300. Book at junglelodges.com." },
+      { day: 2, title: "Elephant Camp, Monastery & Abbey Falls", morning: "Dubare Elephant Camp (35 km): arrive for the 9:30 AM start. Watch the elephants from about 10 metres away; touching, feeding and bathing them is not allowed.", afternoon: "Namdroling Monastery in nearby Kushalnagar (the gilded Zangdog Palri Fo-Brang temple, in a Tibetan exile community), then back towards Madikeri to see Abbey Falls before it closes at 5 PM.", evening: "A relaxed dinner in Madikeri.", stay: "Same homestay", meals: "Packed breakfast from homestay, lunch in Kushalnagar, monastery canteen momos (₹60)", tips: "When Dubare reopened in September 2026 it took visitors only from 9:30 to 11:30 AM. Check timings before you go." },
       { day: 3, title: "Mandalpatti Peak & Return", morning: "Early jeep ride to Mandalpatti — through misty forest to a clifftop with panoramic views of the Ghats. Jeep only (₹1,500 shared).", afternoon: "Explore Madikeri market — Kodava honey, coffee powder, cardamom, pepper. Best buys to carry home.", evening: "Depart for Bengaluru overnight bus.", stay: "Check out", meals: "Tea at summit, market snacks", tips: "Mandalpatti jeep safari: book through hotel the previous evening." },
     ],
     womenSafety: {
@@ -28912,7 +28910,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     name: "Campbell Bay (Great Nicobar)",
     state: "Andaman & Nicobar",
     tagline: "India's Southernmost Frontier, Permit-Only",
-    description: "Campbell Bay, on Great Nicobar Island, is about as remote as Indian tourism gets — a 31–36 hour ferry south of Port Blair, and the one Nicobar settlement foreign nationals may visit at all (with prior Ministry of Home Affairs clearance; Indian nationals need a Restricted Area Permit). The reward is Campbell Bay National Park and Great Nicobar Biosphere Reserve, rainforest running down to the sea with wildlife found nowhere else — the Nicobar treeshrew, the Great Nicobar serpent eagle.",
+    description: "Campbell Bay, on Great Nicobar Island, is about as remote as Indian tourism gets — a 31–36 hour ferry south of Port Blair, for Indian nationals (check the current permit rule before booking). The islands' shipping directorate says foreign nationals are not permitted beyond Hut Bay, in Little Andaman. The reward is Campbell Bay National Park and Great Nicobar Biosphere Reserve, rainforest running down to the sea with wildlife found nowhere else — the Nicobar treeshrew, the Great Nicobar serpent eagle.",
     image: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Great_Nicobar_Serpent_Eagle_%28Spilornis_klossi%29_by_Shreeram_MV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Great_Nicobar_Serpent_Eagle_%28Spilornis_klossi%29_by_Shreeram_MV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     gallery: [
@@ -28936,7 +28934,7 @@ const DESTINATIONS_PART_1: Destination[] = [
       { name: "India's southernmost point (Indira Point)" },
     ],
     transport: [
-      { mode: "Ferry (from Port Blair)", icon: "⛴️", fromDelhi: "Fly to Port Blair, then ferry — 31–36h", fromMumbai: "Fly to Port Blair, then ferry", fromBangalore: "Fly to Port Blair, then ferry", duration: "31–36h", costRange: "₹2,500–₹6,000", tips: "Book well ahead — schedules are infrequent and seats fill fast. A Restricted Area Permit (Indian nationals) or Ministry of Home Affairs clearance (foreign nationals) is required before travel." },
+      { mode: "Ferry (from Port Blair)", icon: "⛴️", fromDelhi: "Fly to Port Blair, then ferry — 31–36h", fromMumbai: "Fly to Port Blair, then ferry", fromBangalore: "Fly to Port Blair, then ferry", duration: "31–36h", costRange: "₹2,500–₹6,000", tips: "Book well ahead — schedules are infrequent and seats fill fast. Check the current permit rule before booking. Foreign nationals are not permitted beyond Hut Bay." },
       { mode: "Helicopter (Pawan Hans, seasonal)", icon: "🚁", fromDelhi: "Fly to Port Blair, then helicopter where available", fromMumbai: "Fly to Port Blair, then helicopter", fromBangalore: "Fly to Port Blair, then helicopter", duration: "A few hours, weather permitting", costRange: "Higher than ferry; check current Pawan Hans schedules", tips: "Not always running — treat as a possible option rather than a guarantee." },
     ],
     accommodation: [
@@ -29140,7 +29138,7 @@ const DESTINATIONS_PART_1: Destination[] = [
       { name: "Marine life en route (dolphins, occasionally)" },
     ],
     transport: [
-      { mode: "Boat/Helicopter Tour", icon: "ship", fromDelhi: "Fly to Port Blair then book a permitted boat/helicopter tour", fromMumbai: "Fly to Port Blair then tour", fromBangalore: "Fly to Port Blair then tour", duration: "6–8 hrs round trip by boat from Port Blair", costRange: "₹8,000–₹25,000 per person (boat tour)", tips: "Only licensed operators with Forest Department/Coast Guard permits can take visitors near the island; book through registered Port Blair tour agencies" },
+      { mode: "Boat Tour", icon: "ship", fromDelhi: "Fly to Port Blair then book a permitted boat/helicopter tour", fromMumbai: "Fly to Port Blair then tour", fromBangalore: "Fly to Port Blair then tour", duration: "6–8 hrs round trip by boat from Port Blair", costRange: "₹8,000–₹25,000 per person (boat tour)", tips: "Only licensed operators with Forest Department/Coast Guard permits can take visitors near the island; book through registered Port Blair tour agencies" },
     ],
     accommodation: [
       { type: "Day Trip Only", priceRange: "N/A", examples: ["Stay in Port Blair"], description: "No accommodation on the island — it is uninhabited and landing is prohibited; visited as a day tour from Port Blair" },
@@ -30236,7 +30234,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     ],
     nearbyPlaces: [
       { name: "Konaseema", distance: "50 km", type: "River Delta", isHidden: false, id: "konaseema" },
-      { name: "Vijayawada", distance: "70 km", type: "City", isHidden: false, id: "vijayawada" },
+      { name: "Vijayawada", distance: "160 km", type: "City", isHidden: false, id: "vijayawada" },
     ],
     budgetBreakdown: [
       { tier: "budget", label: "Budget", perDayPerPerson: 1200, accommodation: 600, food: 300, transport: 150, activities: 150 },
@@ -41965,7 +41963,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     duration: "Half day",
     highlights: [{ name: "600+ year old banyan, 4.33-acre canopy" }, { name: "Legend of Kabir's discarded toothbrush" }, { name: "Possibly referenced by Alexander's admiral Nearchus" }],
     transport: [
-      { mode: "Road + Boat", icon: "🚗⛴️", fromDelhi: "Via Bharuch — long haul", fromMumbai: "~320 km, ~6h", fromBangalore: "Not practical", duration: "~50 km / ~1h from Bharuch, plus a short boat ride to the island", costRange: "₹1,500–₹3,000 (cab + boat)", tips: "The island is only reachable by boat — factor in boat availability/timing when planning the visit." },
+      { mode: "Road + Boat", icon: "🚗⛴️", fromDelhi: "Via Bharuch — long haul", fromMumbai: "~320 km, ~6h", fromBangalore: "Not practical", duration: "~16 km east of Bharuch, plus a short boat ride to the island", costRange: "₹1,500–₹3,000 (cab + boat)", tips: "The island is only reachable by boat — factor in boat availability/timing when planning the visit." },
     ],
     accommodation: [
       { type: "Base in Bharuch", priceRange: "₹800–₹4,000/night (estimate)", examples: ["Hotels in Bharuch town"], description: "The practical regional base." },
@@ -50471,7 +50469,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     ],
     localTransport: [
       { mode: "Boat/Houseboat", cost: "₹500–₹1,500 per person (approx.)", notes: "The only way to reach the island", available: true },
-      { mode: "Ola / Uber", cost: "N/A", notes: "Not usable — the island has no road access at all; a boat or houseboat from Alleppey is the only way over", available: false },
+      { mode: "Ola / Uber", cost: "N/A", notes: "Not usable — the island has no road access at all; a boat is the only way over: Muhamma jetty is nearest (about 1.5 km), and boats also come from Kumarakom or Alleppey", available: false },
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
     nearbyPlaces: [
@@ -51500,30 +51498,28 @@ const DESTINATIONS_PART_2: Destination[] = [
     name: "Dubare Elephant Camp",
     state: "Karnataka",
     hidden: true,
-    tagline: "A Former Logging-Elephant Training Ground on the Kaveri, Now an Eco-Tourism Model",
-    description: "Dubare, a forest camp on the banks of the Kaveri in Kodagu, was historically a genuine training ground for the Karnataka Forest Department's working elephants — most notably, it served as the primary site where elephants were prepared for Mysuru's famous Dasara festival processions. When commercial logging by elephants was phased out, the Forest Department, in a real partnership with Jungle Lodges & Resorts (JLR), reoriented the camp into an interactive eco-tourism model, designed to sustainably support the retired elephants and their mahouts while building public wildlife awareness. Around 88 tribal families live at Dubare today, employed by the Forest Department to care for the roughly 150 elephants across its various camps, and visitors can genuinely take part in feeding, bathing, and learning about the elephants directly from the mahouts who work with them daily — a real, functioning conservation and livelihood model, not a staged photo-op.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Dubare_Elephant_Camp.jpg/1280px-Dubare_Elephant_Camp.jpg",
-    heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Dubare_Elephant_Camp.jpg/1280px-Dubare_Elephant_Camp.jpg",
+    tagline: "A Former Logging-Elephant Training Ground on the Kaveri, Now Seen from a Safe Distance",
+    description: "Dubare, a forest camp on the banks of the Kaveri in Kodagu, was historically a genuine training ground for the Karnataka Forest Department's working elephants — most notably, it served as the primary site where elephants were prepared for Mysuru's famous Dasara festival processions. When commercial logging by elephants was phased out, the Forest Department, in a real partnership with Jungle Lodges & Resorts (JLR), reoriented the camp for eco-tourism, to support the retired elephants and their mahouts while building public wildlife awareness. Visitors can no longer bathe, feed or touch the elephants: Karnataka stopped this in May 2026, after a visitor was killed when two elephants fought during a bathing session. The camp reopened on 20 September 2026; visitors are now taken round in guided groups and must stay about 10 metres from the elephants.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/THE_MAJESTIC_ELEPHANTS.jpg/1280px-THE_MAJESTIC_ELEPHANTS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/THE_MAJESTIC_ELEPHANTS.jpg/1280px-THE_MAJESTIC_ELEPHANTS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     gallery: [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Dubare_Elephant_Camp.jpg/1280px-Dubare_Elephant_Camp.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Elephant_bathing_at_Dubare_Elephant_Camp_Kodagu.jpg/1280px-Elephant_bathing_at_Dubare_Elephant_Camp_Kodagu.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/THE_MAJESTIC_ELEPHANTS.jpg/1280px-THE_MAJESTIC_ELEPHANTS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Roaming.jpg/1280px-Roaming.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Dubareforest.JPG/1280px-Dubareforest.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     ],
-    imageCredit: "Photos: Shital 90, BHARATHESHA ALASANDEMAJALU — Wikimedia Commons, CC BY-SA 4.0.",
-    visitingHours: { opens: "8:30 AM", closes: "5:30 PM", note: "Elephant feeding/bathing interactions run in fixed slots, roughly 9–11 AM and 4:30–5:30 PM — book ahead where possible." },
+    imageCredit: "Photos: Nithya E, Shobhan Tudu — Wikimedia Commons, CC BY-SA 4.0.",
+    visitingHours: { opens: "9:30 AM", closes: "11:30 AM", note: "Morning visits only when the camp reopened on 20 September 2026; later slots may be added. Check before you go." },
     category: ["Nature", "Adventure"],
     bestSeason: "October – May",
     duration: "2–4 hours",
     highlights: [
       { name: "Historically the training ground for elephants used in Mysuru's Dasara festival" },
       { name: "Now a Forest Department-JLR eco-tourism partnership supporting retired elephants and mahouts" },
-      { name: "~150 elephants across Karnataka Forest Department camps, many based here" },
-      { name: "Hands-on feeding and bathing experiences directly with resident mahouts" },
+      { name: "Home to around 30 Forest Department elephants" },
+      { name: "Guided viewing from about 10 metres; no touching, feeding or bathing" },
     ],
     transport: [
-      { mode: "Road", icon: "🚗", fromDelhi: "Not practical — fly to Bengaluru/Mangaluru then road", fromMumbai: "Fly to Bengaluru, then road", fromBangalore: "~230 km / ~5h from Bengaluru", duration: "~15 km / ~25 min from Kushalnagar", costRange: "₹500–₹1,200 by cab from Kushalnagar", tips: "Book feeding/bathing sessions in advance where possible — these run at fixed times and can have limited daily slots." },
+      { mode: "Road", icon: "🚗", fromDelhi: "Not practical — fly to Bengaluru/Mangaluru then road", fromMumbai: "Fly to Bengaluru, then road", fromBangalore: "~230 km / ~5h from Bengaluru", duration: "~15 km / ~25 min from Kushalnagar", costRange: "₹500–₹1,200 by cab from Kushalnagar", tips: "Go early: when the camp reopened, entry was only 9:30–11:30 AM, in guided groups of limited size. Check before you set out." },
     ],
     accommodation: [
       { type: "Base in Kushalnagar or Madikeri", priceRange: "₹800–₹10,000/night (estimate)", examples: ["Kushalnagar guesthouses", "Madikeri resorts"], description: "Kushalnagar is closest; Madikeri offers Coorg's wider accommodation range." },
@@ -51543,21 +51539,21 @@ const DESTINATIONS_PART_2: Destination[] = [
       { tier: "luxury", label: "Royal Experience", perDayPerPerson: 12000, accommodation: 8000, food: 1500, transport: 1000, activities: 1200 },
     ],
     defaultItinerary: [
-      { day: 1, title: "Dubare Elephant Day", morning: "Elephant feeding and bathing session with resident mahouts.", afternoon: "River rafting or a coracle ride on the Kaveri, if offered.", evening: "Return to Madikeri or Kushalnagar.", stay: "Madikeri or Kushalnagar", meals: "Coorg-style pandi curry, riverside snacks (₹250–₹500)", tips: "Wear clothes you don't mind getting wet or muddy if joining the bathing session." },
+      { day: 1, title: "Dubare Elephant Day", morning: "Guided visit to the elephant camp (9:30–11:30 AM at reopening). Watch from about 10 metres; no touching, feeding or bathing.", afternoon: "River rafting or a coracle ride on the Kaveri, if offered.", evening: "Return to Madikeri or Kushalnagar.", stay: "Madikeri or Kushalnagar", meals: "Coorg-style pandi curry, riverside snacks (₹250–₹500)", tips: "Check the camp's current timings and rules before you go." },
     ],
     womenSafety: {
       score: 8,
       level: "Very Safe",
-      highlights: ["A well-organized, forest-department-run eco-tourism site with staff and mahouts present throughout"],
-      precautions: ["Follow mahout instructions closely during any elephant interaction", "Wear a life jacket for the river crossing/rafting as provided"],
-      soloTips: ["Comfortable for solo visitors given the site's structured, staffed activities"],
+      highlights: ["A Forest Department camp where staff guide visitors in groups, behind barriers"],
+      precautions: ["Stay behind the barriers, about 10 metres from the elephants, and follow staff instructions", "Wear a life jacket for the river crossing/rafting as provided"],
+      soloTips: ["Comfortable for solo visitors, as visits are guided and staffed"],
       emergencyContacts: [{ label: "Karnataka Women Helpline", number: "181" }, { label: "Kodagu District Police", number: "100" }, { label: "Police", number: "100" }],
-      safeZones: ["The designated camp activity areas under mahout supervision"],
-      avoidAreas: ["Approaching elephants without a mahout present"],
+      safeZones: ["The marked visitor viewing area"],
+      avoidAreas: ["Crossing the barriers or going close to the elephants"],
     },
     listOrder: 4300,
     mustEat: ["Coorg-style pandi curry near Kushalnagar"],
-    packingTips: ["Clothes you don't mind getting wet/muddy", "Sun protection", "Water bottle", "Change of clothes"],
+    packingTips: ["Comfortable footwear", "Sun protection", "Water bottle"],
   },
 
   {
@@ -68924,7 +68920,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     name: "Prashar Lake",
     state: "Himachal Pradesh",
     tagline: "A Sacred Lake With a Floating Island, Named for Sage Parashar",
-    description: "Reached by a genuine trek from the Mandi valley floor, Prashar Lake sits at around 2,730 metres, its round shape and small floating island — said to shift position over time — giving it a distinctly mythic reputation locally. A three-tiered pagoda-style temple dedicated to sage Parashar stands on its bank, and camping beside the lake under a clear high-altitude sky is, for many visitors, the real point of the trip.",
+    description: "Reached by road (about 50 km from Mandi town, per the district) or on foot as a trek, Prashar Lake sits at around 2,730 metres, its round shape and small floating island — said to shift position over time — giving it a distinctly mythic reputation locally. A three-tiered pagoda-style temple dedicated to sage Parashar stands on its bank, and camping beside the lake under a clear high-altitude sky is, for many visitors, the real point of the trip.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Prashar_Lake%2CMandi_%2CHimachal_Pardesh.jpg/1280px-Prashar_Lake%2CMandi_%2CHimachal_Pardesh.jpg",
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Prashar_Lake%2CMandi_%2CHimachal_Pardesh.jpg/1280px-Prashar_Lake%2CMandi_%2CHimachal_Pardesh.jpg",
     gallery: [
@@ -68958,7 +68954,7 @@ const DESTINATIONS_PART_2: Destination[] = [
       { mode: "Local Bus / HRTC", cost: "₹10–₹40", notes: "Standard way around town and to nearby villages", available: true },
       { mode: "Taxi Union", cost: "₹200–₹1,500", notes: "Fixed local rates for day trips", available: true },
       { mode: "Own Vehicle", cost: "—", notes: "Recommended for reaching more remote lake/valley spots", available: true },
-      { mode: "App Cab (Ola/Uber)", cost: "N/A", notes: "No app-cab coverage on this trek route — a shared taxi or own vehicle to the trailhead is the standard option", available: false },
+      { mode: "App Cab (Ola/Uber)", cost: "N/A", notes: "No app-cab coverage here — a shared taxi, bus or own vehicle is the usual way", available: false },
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
     nearbyPlaces: [{ name: "Mandi", distance: "45 km", type: "Heritage Town", isHidden: false, id: "mandi" }],
@@ -69684,7 +69680,7 @@ const DESTINATIONS_PART_2: Destination[] = [
       { name: "Betaab Valley's meadows, named for the Bollywood film" },
       { name: "Aru Valley, a genuine trekking and pony-ride gateway" },
       { name: "Chandanwari, the traditional start of the Amarnath Yatra trek" },
-      { name: "Baisaran meadow, reached by a forested trek or pony ride" },
+      { name: "Baisaran meadow (currently closed to visitors)" },
     ],
     transport: [
       { mode: "Flight", icon: "✈️", fromDelhi: "Srinagar Airport (SXR) — ~1h20m direct, then ~95 km road to Pahalgam", fromMumbai: "~2.5h direct or via Delhi", fromBangalore: "~4–5h via Delhi", duration: "1.5–5h plus ~2.5h road", costRange: "₹3,000–₹10,000", tips: "Pahalgam has no airport — fly into Srinagar and continue by road." },
@@ -69698,7 +69694,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     ],
     localTransport: [
       { mode: "Local Taxi / Union Cab", cost: "₹1,500–₹3,500 for Betaab/Aru/Chandanwari circuit", notes: "Union-rate shared or private taxis cover the valley's main sights", available: true },
-      { mode: "Pony", cost: "₹500–₹1,500", notes: "For Baisaran meadow and other short treks", available: true },
+      { mode: "Pony", cost: "₹500–₹1,500", notes: "For short treks and valley rides", available: true },
       { mode: "App Cab (Ola/Uber)", cost: "N/A", notes: "No app-cab coverage in Pahalgam — union-rate local taxis are the standard option", available: false },
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
@@ -69713,7 +69709,7 @@ const DESTINATIONS_PART_2: Destination[] = [
       { tier: "luxury", label: "Premium", perDayPerPerson: 13000, accommodation: 9500, food: 1300, transport: 1200, activities: 1000 },
     ],
     defaultItinerary: [
-      { day: 1, title: "Arrival & Baisaran Meadow", morning: "Arrive from Srinagar, check in, and settle by the Lidder River.", afternoon: "Trek or pony-ride up to Baisaran meadow through pine forest.", evening: "Riverside walk through Pahalgam town.", stay: "A hotel in Pahalgam", meals: "Kashmiri and North Indian food riverside", tips: "The Baisaran trek is manageable on foot in about an hour if you'd rather skip the pony." },
+      { day: 1, title: "Arrival & Lidder River", morning: "Arrive from Srinagar, check in, and settle by the Lidder River.", afternoon: "A gentle walk along the Lidder River (Baisaran meadow is closed to visitors).", evening: "Riverside walk through Pahalgam town.", stay: "A hotel in Pahalgam", meals: "Kashmiri and North Indian food riverside", tips: "Baisaran meadow is currently closed: check the district's latest notice." },
       { day: 2, title: "Betaab Valley, Aru Valley & Chandanwari", morning: "Visit Betaab Valley's meadows early, before the day's crowds arrive.", afternoon: "Continue to Aru Valley for a walk or short trek, then Chandanwari, the Amarnath Yatra's starting point.", evening: "Return to Pahalgam for the night.", stay: "A hotel in Pahalgam", meals: "Local dhaba food along the valley circuit", tips: "A single union taxi typically covers all three stops as one circuit — confirm the full itinerary and price upfront." },
     ],
     womenSafety: {
@@ -69728,7 +69724,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     },
     listOrder: 11500,
     mustEat: ["Kashmiri kahwa", "Trout, fresh from the Lidder River", "Rogan josh and yakhni at valley dhabas"],
-    packingTips: ["Warm layers even in summer — Pahalgam sits at real altitude", "Comfortable shoes for the Baisaran/Aru walks", "A raincoat — weather turns quickly in the valley"],
+    packingTips: ["Warm layers even in summer — Pahalgam sits at real altitude", "Comfortable shoes for the Aru walks", "A raincoat — weather turns quickly in the valley"],
   },
   {
     id: "amarnath-shrine",
@@ -69772,8 +69768,8 @@ const DESTINATIONS_PART_2: Destination[] = [
     localTransport: [
       { mode: "On Foot / Trek", cost: "Free", notes: "Both routes are trekked; no vehicle access beyond the base camps", available: true },
       { mode: "Pony / Palanquin", cost: "₹3,000–₹8,000 one-way depending on route", notes: "Registered operators only, booked through official yatra counters", available: true },
-      { mode: "Helicopter", cost: "₹3,500–₹4,500 one-way per person", notes: "From Baltal or Panchtarni, cutting the trek significantly — book through the official Shrine Board portal only", available: true },
-      { mode: "App Cab (Ola/Uber)", cost: "N/A", notes: "No app-cab coverage on the yatra route — registered pony/palki or helicopter, booked via the Shrine Board, are the standard options", available: false },
+      { mode: "Helicopter", cost: "₹3,500–₹4,500 one-way per person", notes: "From Baltal or Panchtarni, cutting the trek significantly — book through the official Shrine Board portal only", available: false },
+      { mode: "App Cab (Ola/Uber)", cost: "N/A", notes: "No app-cab coverage on the yatra route — registered pony or palki, booked through official counters, are the standard options", available: false },
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
     nearbyPlaces: [
@@ -69782,7 +69778,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     budgetBreakdown: [
       { tier: "budget", label: "Backpacker", perDayPerPerson: 1500, accommodation: 500, food: 300, transport: 500, activities: 200 },
       { tier: "mid", label: "Comfortable", perDayPerPerson: 4500, accommodation: 2000, food: 700, transport: 1300, activities: 500 },
-      { tier: "luxury", label: "Premium (Helicopter Package)", perDayPerPerson: 12000, accommodation: 4000, food: 1200, transport: 6000, activities: 800 },
+      { tier: "luxury", label: "Premium", perDayPerPerson: 12000, accommodation: 4000, food: 1200, transport: 6000, activities: 800 },
     ],
     defaultItinerary: [
       { day: 1, title: "Registration & Base Camp", morning: "Complete mandatory registration and the compulsory health check-up well before travel (registration opens months in advance).", afternoon: "Travel to Pahalgam or Baltal base camp.", evening: "Rest and acclimatise at the base camp.", stay: "Base camp hotel or Shrine Board accommodation", meals: "Langar food widely available", tips: "Registration and a valid Compulsory Health Certificate (CHC) from an authorised doctor are both mandatory — arrange these well ahead of your travel dates." },
@@ -71228,8 +71224,8 @@ const DESTINATIONS_PART_2: Destination[] = [
     id: "baisaran-valley",
     name: "Baisaran Valley",
     state: "Jammu and Kashmir (UT)",
-    tagline: "Pahalgam's \"Mini Switzerland\" Meadow, Reachable Only by Foot or Pony",
-    description: "Baisaran Valley is a high-altitude meadow about 5 km from Pahalgam town, sitting roughly 2,438 metres up — an open grassy bowl ringed on all sides by dense pine forest, with snow-capped Himalayan peaks rising behind the tree line, earning it the popular nickname \"mini Switzerland of Kashmir.\" There's no motorable road in; visitors reach it on foot or by a roughly hour-long pony ride from Pahalgam, arriving at a wide, flat meadow used for picnics, short walks, and photographs against the surrounding pine-and-snow backdrop. It's important that visitors know Baisaran was the site of a terror attack on 22 April 2025 that killed 26 people, one of the deadliest attacks on civilians in India in recent years, after which J&K authorities temporarily closed dozens of tourist sites across the valley and significantly increased security. Tourism to the meadow has been reported reviving through 2025 under a heavier security presence, but travellers should check current official advisories and on-the-ground conditions before visiting, and stay alert to any local guidance while there.",
+    tagline: "Pahalgam's \"Mini Switzerland\" Meadow, Closed to Visitors",
+    description: "Baisaran Valley is a high-altitude meadow about 5 km from Pahalgam town, sitting roughly 2,438 metres up — an open grassy bowl ringed on all sides by dense pine forest, with snow-capped Himalayan peaks rising behind the tree line, earning it the popular nickname \"mini Switzerland of Kashmir.\" There's no motorable road in; it has been reached on foot or by a roughly hour-long pony ride from Pahalgam, a wide, flat meadow that was used for picnics, short walks, and photographs against the surrounding pine-and-snow backdrop. It's important that visitors know Baisaran was the site of a terror attack on 22 April 2025 that killed 26 people, one of the deadliest attacks on civilians in India in recent years, after which J&K authorities temporarily closed dozens of tourist sites across the valley and significantly increased security. The meadow is currently closed to visitors: Anantnag district lists it among its closed tourist destinations (as on 7 July 2026, in a notice running to 31 December 2026). Check the district's latest notice and official advisories before planning anything.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Baisaran_Valley_Kashmir24102023.jpg/1280px-Baisaran_Valley_Kashmir24102023.jpg",
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Baisaran_Valley_Kashmir24102023.jpg/1280px-Baisaran_Valley_Kashmir24102023.jpg",
     gallery: [
@@ -71250,7 +71246,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     highlights: [
       { name: "The open meadow bowl ringed by pine forest" },
       { name: "Snow-capped peaks visible above the tree line" },
-      { name: "The pony-ride or on-foot approach from Pahalgam" },
+      { name: "Closed to visitors: check the district notice" },
       { name: "Picnic spots across the flat meadow floor" },
     ],
     transport: [
@@ -71264,10 +71260,10 @@ const DESTINATIONS_PART_2: Destination[] = [
       { type: "Luxury Hotels", priceRange: "₹9,000–₹20,000/night", examples: ["Resort properties around Pahalgam"], description: "Premium stays in Pahalgam town." },
     ],
     localTransport: [
-      { mode: "Pony Ride", cost: "₹800–₹1,500 round trip", notes: "The standard way up from Pahalgam, roughly an hour each way", available: true },
-      { mode: "On Foot", cost: "Free", notes: "A manageable uphill walk for fitter visitors, roughly 1.5–2 hours", available: true },
+      { mode: "Pony Ride", cost: "₹800–₹1,500 round trip", notes: "The standard way up from Pahalgam, roughly an hour each way", available: false },
+      { mode: "On Foot", cost: "Free", notes: "A manageable uphill walk for fitter visitors, roughly 1.5–2 hours", available: false },
       { mode: "App Cab (Ola/Uber)", cost: "N/A", notes: "No app-cab coverage — pony or the uphill walk from Pahalgam is the standard option", available: false },
-      { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
+      { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: false },
     ],
     nearbyPlaces: [
       { name: "Pahalgam", distance: "~5 km", type: "Hill Station", isHidden: false, id: "pahalgam" },
@@ -71279,16 +71275,16 @@ const DESTINATIONS_PART_2: Destination[] = [
       { tier: "luxury", label: "Premium", perDayPerPerson: 9800, accommodation: 7000, food: 1200, transport: 1100, activities: 500 },
     ],
     defaultItinerary: [
-      { day: 1, title: "Baisaran Meadow", morning: "Pony ride or walk up from Pahalgam to Baisaran Valley.", afternoon: "Picnic and photographs in the meadow, then descend.", evening: "Return to Pahalgam.", stay: "A hotel in Pahalgam", meals: "Kashmiri cuisine in Pahalgam", tips: "Check current official travel advisories and local security guidance before visiting, given the April 2025 attack at this site — conditions and access can change." },
+      { day: 1, title: "Pahalgam (Meadow Closed)", morning: "Baisaran meadow is closed to visitors, so stay in Pahalgam town.", afternoon: "Walk along the Lidder River.", evening: "Evening in Pahalgam town.", stay: "A hotel in Pahalgam", meals: "Kashmiri cuisine in Pahalgam", tips: "The meadow has been closed since the April 2025 attack. Do not try to reach it while it is closed." },
     ],
     womenSafety: {
       score: 6.5,
       level: "Exercise Caution",
-      highlights: ["Increased security presence since 2025 following government intervention", "A well-known destination with organized pony-guide operators"],
-      precautions: ["Baisaran was the site of a terror attack on 22 April 2025 that killed 26 civilians — check current official travel advisories before visiting", "Tourism has been reported reviving under heavier security through 2025, but conditions can change; stay alert to local guidance on-site", "As with any forest-adjacent, foot-access-only site, stick to marked trails and organized pony routes"],
-      soloTips: ["Travel with an organized local pony guide rather than alone, and check current conditions immediately before your visit"],
+      highlights: ["Increased security presence since 2025 following government intervention", "The J&K Tourist Police in Pahalgam can say what is open"],
+      precautions: ["Baisaran was the site of a terror attack on 22 April 2025 that killed 26 civilians — check current official travel advisories before visiting", "Anantnag district lists the meadow as closed to visitors (notice running to 31 December 2026)", "Do not go past barriers or security checks towards the meadow"],
+      soloTips: ["Do not try to visit while the meadow is closed; check current notices before making any plan"],
       emergencyContacts: [{ label: "Police", number: "100" }, { label: "Women Helpline", number: "1091" }, { label: "J&K Tourist Police, Pahalgam", number: "01936-243219" }],
-      safeZones: ["The main meadow area during organized daylight visits"],
+      safeZones: ["Pahalgam town in daylight"],
       avoidAreas: ["Surrounding forest edges away from the open meadow and marked trail"],
     },
     listOrder: 1400,
@@ -75013,8 +75009,8 @@ const DESTINATIONS_PART_2: Destination[] = [
     id: "trikut-hill",
     name: "Trikut Hill",
     state: "Jharkhand",
-    tagline: "A Three-Peaked Hill Near Deoghar, Crossed by a Dramatic Ropeway",
-    description: "Trikut Hill rises near Deoghar, its name literally meaning \"three peaks,\" a genuinely striking rocky outcrop visible for miles across the surrounding plains. The hill's main draw for visitors is its ropeway, a cable car system that climbs steeply up the rock face and offers sweeping views over the flat agricultural land below — a dramatic, slightly vertiginous ride that's become the site's signature experience. Often combined with a Baidyanath Dham or Deoghar pilgrimage visit given the short distance between them, Trikut Hill offers a genuinely different kind of experience from the region's temple circuit — a natural landmark and adventure activity rather than a religious site, though its silhouette has long been a familiar backdrop to Deoghar's pilgrimage town.",
+    tagline: "A Three-Peaked Hill Near Deoghar",
+    description: "Trikut Hill rises near Deoghar, its name literally meaning \"three peaks,\" a genuinely striking rocky outcrop visible for miles across the surrounding plains. The hill was long known for its ropeway, but that has been closed since an accident in April 2022, so for now the way up is on foot by stairs, about two hours of hard climbing. Often combined with a Baidyanath Dham or Deoghar pilgrimage visit given the short distance between them, Trikut Hill offers a genuinely different kind of experience from the region's temple circuit — a natural landmark and adventure activity rather than a religious site, though its silhouette has long been a familiar backdrop to Deoghar's pilgrimage town.",
     image: "https://upload.wikimedia.org/wikipedia/commons/7/79/Trikut_pahar_ropeway.jpg",
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/7/79/Trikut_pahar_ropeway.jpg",
     gallery: [
@@ -75031,9 +75027,9 @@ const DESTINATIONS_PART_2: Destination[] = [
     category: ["Adventure", "Nature"],
     bestSeason: "October – March",
     duration: "2–3 hours",
-    visitingHours: { opens: "8:00 AM", closes: "5:00 PM", note: "The ropeway's own operating hours." },
+    visitingHours: { opens: "8:00 AM", closes: "5:00 PM", note: "Daytime only. The ropeway has been closed since April 2022." },
     highlights: [
-      { name: "The dramatic ropeway climbing the rock face" },
+      { name: "A climb by stairs (the ropeway is closed)" },
       { name: "Sweeping views over the plains from the hilltop" },
       { name: "The distinctive three-peaked rock formation" },
       { name: "An easy pairing with a Deoghar/Baidyanath Dham visit" },
@@ -75048,7 +75044,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     ],
     localTransport: [
       { mode: "Local Taxi/Auto", cost: "₹400–₹1,000", notes: "From Deoghar to the base of Trikut Hill", available: true },
-      { mode: "Ropeway", cost: "₹100–₹250", notes: "The main way up the hill", available: true },
+      { mode: "Ropeway", cost: "₹100–₹250", notes: "The main way up the hill", available: false },
       { mode: "Ola / Uber", cost: "N/A", notes: "App coverage in Deoghar is unconfirmed — a local taxi is the standard option", available: false },
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
@@ -75061,21 +75057,21 @@ const DESTINATIONS_PART_2: Destination[] = [
       { tier: "luxury", label: "Premium", perDayPerPerson: 3200, accommodation: 0, food: 800, transport: 1200, activities: 700 },
     ],
     defaultItinerary: [
-      { day: 1, title: "Trikut Hill Ropeway", morning: "Drive from Deoghar to Trikut Hill.", afternoon: "Ropeway ride to the summit, enjoy the panoramic views.", evening: "Return to Deoghar.", stay: "A hotel in Deoghar", meals: "Local snacks at the base of the hill", tips: "A genuinely exciting ropeway ride — not recommended for those with a strong fear of heights." },
+      { day: 1, title: "Trikut Hill Climb", morning: "Drive from Deoghar to Trikut Hill.", afternoon: "Climb the stairs towards the peak, about two hours; the ropeway is closed.", evening: "Return to Deoghar.", stay: "A hotel in Deoghar", meals: "Local snacks at the base of the hill", tips: "It is a hard climb: wear good shoes, carry water and start early." },
     ],
     womenSafety: {
       score: 7.5,
       level: "Safe",
-      highlights: ["A well-known regional attraction with steady visitor footfall, especially combined with Deoghar pilgrimage traffic", "Managed ropeway operation with regular staff presence"],
-      precautions: ["The ropeway itself involves genuine height exposure — standard caution applies", "Can get busy on weekends and during the Shravani Mela season nearby", "Limited facilities directly at the hill outside the ropeway station"],
-      soloTips: ["Comfortable as part of a day trip; the ropeway experience is enjoyable solo or with others alike"],
+      highlights: ["A well-known regional attraction with steady visitor footfall, especially combined with Deoghar pilgrimage traffic"],
+      precautions: ["The climb is steep: wear good shoes and take care on exposed rock", "Can get busy on weekends and during the Shravani Mela season nearby", "Limited facilities on the hill"],
+      soloTips: ["Go with others for the climb and come down well before dark"],
       emergencyContacts: [{ label: "Police", number: "100" }, { label: "Women Helpline", number: "1091" }, { label: "Deoghar Police", number: "06432-232233" }],
-      safeZones: ["The main ropeway station and hilltop viewing areas"],
+      safeZones: ["The foot of the hill near the road"],
       avoidAreas: ["Unrailed rock edges away from the main path"],
     },
     listOrder: 2100,
-    mustEat: ["Local snacks near the ropeway base", "Peda and sweets in Deoghar"],
-    packingTips: ["Comfortable footwear for the hilltop walk", "A light jacket, as it can be windy at height", "A camera for the ropeway views"],
+    mustEat: ["Local snacks near the foot of the hill", "Peda and sweets in Deoghar"],
+    packingTips: ["Comfortable footwear for the climb", "A light jacket, as it can be windy at height", "Water for the climb"],
   },
 
   {
@@ -75485,7 +75481,7 @@ const DESTINATIONS_PART_2: Destination[] = [
     transport: [
       { mode: "Flight", icon: "✈️", fromDelhi: "Via Kolkata/Ranchi to Giridih or Parasnath railway station area", fromMumbai: "Via Kolkata — ~4h total", fromBangalore: "Via Kolkata — ~4.5h total", duration: "Varies via connection", costRange: "₹4,000–₹13,000", tips: "Parasnath railway station is the most direct gateway." },
       { mode: "Train", icon: "🚂", fromDelhi: "Direct trains to Parasnath railway station, on the Howrah-Delhi line — ~14-16h", fromMumbai: "~24h+", fromBangalore: "~28h+", duration: "14h+ from Delhi", costRange: "₹500–₹2,500", tips: "Parasnath station is named specifically for this pilgrimage — a short drive from Madhuban base." },
-      { mode: "Road", icon: "🚗", fromDelhi: "Via Grand Trunk Road, then to Madhuban base town", fromMumbai: "—", fromBangalore: "—", duration: "~20min from Parasnath station to Madhuban", costRange: "₹300–₹800 local cab", tips: "Start the trek very early — the full circuit genuinely takes most of a day." },
+      { mode: "Road", icon: "🚗", fromDelhi: "Via Grand Trunk Road, then to Madhuban base town", fromMumbai: "—", fromBangalore: "—", duration: "~25 km from Parasnath station to Madhuban", costRange: "₹300–₹800 local cab", tips: "Start the trek very early — the full circuit genuinely takes most of a day." },
     ],
     accommodation: [
       { type: "Dharamshalas (Madhuban)", priceRange: "₹300–₹1,000/night", examples: ["Numerous Jain pilgrim rest houses in Madhuban"], description: "Built specifically for pilgrimage footfall, often simple but well-run." },
@@ -77007,7 +77003,7 @@ const DESTINATIONS_PART_2: Destination[] = [
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
     nearbyPlaces: [
-      { name: "Trikut Hill", distance: "~15 km", type: "Hill/Ropeway", isHidden: false, id: "trikut-hill" },
+      { name: "Trikut Hill", distance: "~15 km", type: "Hill", isHidden: false, id: "trikut-hill" },
     ],
     budgetBreakdown: [
       { tier: "budget", label: "Backpacker", perDayPerPerson: 150, accommodation: 0, food: 150, transport: 50, activities: 0 },
@@ -84523,7 +84519,7 @@ const DESTINATIONS_PART_3: Destination[] = [
     transport: [
       { mode: "Flight", icon: "✈️", fromDelhi: "To Kannur Airport (~90 km) or Calicut International (~110 km), then road", fromMumbai: "Via Kannur or Calicut, then road", fromBangalore: "Via Kannur, or drive from Bengaluru (~270 km)", duration: "Flight plus a ~2.5–3h drive", costRange: "₹4,000–₹12,000", tips: "Kannur airport is now the closest; Calicut and Mysuru are alternatives." },
       { mode: "Train", icon: "🚂", fromDelhi: "To Kozhikode (~110 km) or Mysuru (~110 km), then road", fromMumbai: "Via Kozhikode", fromBangalore: "To Mysuru, then road via HD Kote", duration: "Varies plus a ~3h drive", costRange: "₹400–₹2,500", tips: "There is no railway in Wayanad; Kozhikode and Mysuru are the usable railheads." },
-      { mode: "Road", icon: "🚗", fromDelhi: "—", fromMumbai: "Via Kozhikode and the Thamarassery ghat to Mananthavady", fromBangalore: "Via Mysuru and HD Kote to Mananthavady", duration: "~40 km (~1h) from Mananthavady; ~17 km from Pakshipathalam road jn.", costRange: "₹1,200–₹2,500 taxi from Mananthavady/Kalpetta", tips: "Kuruva is about 40 km from Mananthavady town and roughly 45 km from Kalpetta; the last stretch is a narrow forest road to the raft point." },
+      { mode: "Road", icon: "🚗", fromDelhi: "—", fromMumbai: "Via Kozhikode and the Thamarassery ghat to Mananthavady", fromBangalore: "Via Mysuru and HD Kote to Mananthavady", duration: "~18 km from Mananthavady bus stand", costRange: "₹1,200–₹2,500 taxi from Mananthavady/Kalpetta", tips: "The last stretch is a narrow forest road to the crossing point." },
     ],
     accommodation: [
       { type: "Wayanad Homestays & Resorts (Mananthavady / Kalpetta)", priceRange: "₹1,500–₹12,000/night", examples: ["Plantation homestays and resorts around Mananthavady and Thirunelli", "The wider spread of Wayanad resorts near Kalpetta and Vythiri"], description: "There is no accommodation on or beside the island itself; stay in the Mananthavady area or elsewhere in Wayanad and visit for half a day." },
@@ -86511,7 +86507,7 @@ const DESTINATIONS_PART_3: Destination[] = [
     name: "Meesapulimala",
     state: "Kerala",
     tagline: "South India's Second-Highest Peak — a Grassland-and-Shola Ridge Trek Above the Clouds",
-    description: "Meesapulimala, at about 2,640 m in the high ranges of Idukki near Munnar, is the second-highest peak in South India after Anamudi. The name joins meesa (moustache) and pulimala (tiger hill), for the whisker-like line of its ridges. The landscape is a mosaic of rolling grassland, steep cliffs and pockets of shola forest, and on most days clouds pour across the slopes, hiding and revealing rock faces and valleys. It is reached only as an organised trek: most routes start from the Rhodo Valley base — named for its rhododendrons — on the Kolukkumalai side, roughly 20–25 km from Munnar, and the walk climbs over several ridges to the summit, where clear weather gives long views of Munnar, Suryanelli, the tea country and the Kerala–Tamil Nadu border. The trek is run with permits and guides through the Munnar tourism/forest set-up, often as a day hike or with a night at the Rhodo Valley camp. October to March gives the clearest, most stable weather.",
+    description: "Meesapulimala, at about 2,640 m in the high ranges of Idukki near Munnar, is the second-highest peak in South India after Anamudi. The name joins meesa (moustache) and pulimala (tiger hill), for the whisker-like line of its ridges. The landscape is a mosaic of rolling grassland, steep cliffs and pockets of shola forest, and on most days clouds pour across the slopes, hiding and revealing rock faces and valleys. It is reached only as an organised trek: most routes start from the Rhodo Valley base — named for its rhododendrons — (Kerala Tourism puts the base camp about 25 to 40 km from Munnar depending on the route, with Rhodo Valley about 4 km beyond), and the walk climbs over several ridges to the summit, where clear weather gives long views of Munnar, Suryanelli, the tea country and the Kerala–Tamil Nadu border. The trek is run with permits and guides through the Munnar tourism/forest set-up, often as a day hike or with a night at the Rhodo Valley camp. October to March gives the clearest, most stable weather.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Meesapulimala.jpg/1280px-Meesapulimala.jpg",
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Meesapulimala.jpg/1280px-Meesapulimala.jpg",
     gallery: [
@@ -86537,7 +86533,7 @@ const DESTINATIONS_PART_3: Destination[] = [
     transport: [
       { mode: "Flight", icon: "✈️", fromDelhi: "To Cochin International Airport (~130 km) or Madurai (~140 km), then road to Munnar", fromMumbai: "Via Kochi or Madurai, then road", fromBangalore: "Via Madurai, then road", duration: "Flight plus a ~4h drive to Munnar", costRange: "₹4,000–₹13,000", tips: "Cochin International Airport is the usual gateway; the trek base is booked from Munnar." },
       { mode: "Train", icon: "🚂", fromDelhi: "To Aluva / Ernakulam (~120 km from Munnar), then road", fromMumbai: "West-Coast trains to Ernakulam", fromBangalore: "Via Ernakulam", duration: "Varies plus a ~4h drive to Munnar", costRange: "₹400–₹2,500", tips: "There is no railway near Munnar; Aluva/Ernakulam are the railheads, then bus or taxi." },
-      { mode: "Road", icon: "🚗", fromDelhi: "—", fromMumbai: "Via Kochi and Munnar", fromBangalore: "Via Madurai, Bodinayakkanur and Munnar", duration: "~20–25 km from Munnar to the Rhodo Valley base (a rough hill road, usually by jeep)", costRange: "Trek packages include base transfer; ₹2,000–₹3,500 jeep from Munnar", tips: "Book the trek through the Munnar tourism/forest office first; the base-camp road is rough and usually done in the operator's jeep." },
+      { mode: "Road", icon: "🚗", fromDelhi: "—", fromMumbai: "Via Kochi and Munnar", fromBangalore: "Via Madurai, Bodinayakkanur and Munnar", duration: "~25–40 km from Munnar to the base camp, then about 4 km by jeep to Rhodo Valley", costRange: "Trek packages include base transfer; ₹2,000–₹3,500 jeep from Munnar", tips: "Book the trek through the Munnar tourism/forest office first; the base-camp road is rough and usually done in the operator's jeep." },
     ],
     accommodation: [
       { type: "Rhodo Valley Base Camp & Munnar Hotels", priceRange: "₹1,500–₹16,000/night", examples: ["Tented / dormitory base camp at Rhodo Valley (with a trek package)", "The full range of hotels and resorts in and around Munnar"], description: "On the mountain there is only the basic Rhodo Valley camp, taken as part of a trek package; most trekkers otherwise stay in Munnar and start early." },
@@ -86548,7 +86544,7 @@ const DESTINATIONS_PART_3: Destination[] = [
       { mode: "Rapido (Bike Taxi)", cost: "₹30–₹150", notes: "Cheaper & faster for one person; check availability on the app", available: true },
     ],
     nearbyPlaces: [
-      { name: "Munnar", distance: "~20–25 km", type: "Hill Station", isHidden: false, id: "munnar" },
+      { name: "Munnar", distance: "~25–40 km", type: "Hill Station", isHidden: false, id: "munnar" },
       { name: "Eravikulam National Park", distance: "~25 km", type: "National Park", isHidden: false, id: "eravikulam-national-park" },
     ],
     budgetBreakdown: [
@@ -114611,7 +114607,7 @@ const DESTINATIONS_PART_3: Destination[] = [
     ],
     localTransport: [
       { mode: "Auto Rickshaw", cost: "₹30–₹150", notes: "Available at Vijayapuri; limited options", available: true },
-      { mode: "Boat to Island", cost: "₹175 return", notes: "APTDC boat departures at 9:30 AM and 1:30 PM; 30-min ride", available: true },
+      { mode: "Boat to Island", cost: "₹175 return", notes: "APTDC boat departures at 9:30 AM and 1:30 PM; about 45 minutes", available: true },
     ],
     nearbyPlaces: [
       { name: "Hyderabad", distance: "150 km", type: "City", isHidden: false, id: "hyderabad" },
@@ -118502,8 +118498,8 @@ const DESTINATIONS_PART_3: Destination[] = [
     name: "Neermahal",
     state: "Tripura",
     hidden: true,
-    tagline: "India's Only Water Palace",
-    description: "Neermahal, meaning 'Water Palace', is India's only royal palace built in the middle of a lake. Constructed in 1930 by Maharaja Bir Bikram Kishore of Tripura on Rudrasagar Lake, it blends Hindu and Mughal architectural styles. The white-and-red palace, surrounded by water hyacinths and migratory birds, is a surreal sight — especially during the annual Neermahal Tourism Festival when it is illuminated at night.",
+    tagline: "A Water Palace on Rudrasagar Lake",
+    description: "Neermahal, meaning 'Water Palace', is eastern India's only royal palace built in the middle of a lake. Constructed in 1930 by Maharaja Bir Bikram Kishore of Tripura on Rudrasagar Lake, it blends Hindu and Mughal architectural styles. The white-and-red palace, surrounded by water hyacinths and migratory birds, is a surreal sight — especially during the annual Neermahal Tourism Festival when it is illuminated at night.",
     image: "https://upload.wikimedia.org/wikipedia/commons/5/55/Neermahal%2C_Tripura_Agartala%2C_India.jpg",
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/5/55/Neermahal%2C_Tripura_Agartala%2C_India.jpg",
     gallery: [
@@ -118967,10 +118963,10 @@ const DESTINATIONS_PART_3: Destination[] = [
       { name: "Forested river gorge setting" },
     ],
     transport: [
-      { mode: "Road", icon: "🚗", fromDelhi: "Fly to Agartala, then 2.5h drive (85 km) via Udaipur", fromMumbai: "Fly to Agartala, then 2.5h drive", fromBangalore: "Fly to Agartala, then 2.5h drive", duration: "15 km from Udaipur, Tripura (30 min)", costRange: "₹100–₹200 auto from Udaipur", tips: "The boat jetty at Chabimura is 15 km from Udaipur (Tripura). Combine with Tripura Sundari Temple in Udaipur for a full day trip." },
+      { mode: "Road", icon: "🚗", fromDelhi: "Fly to Agartala, then 2.5h drive (85 km) via Udaipur", fromMumbai: "Fly to Agartala, then 2.5h drive", fromBangalore: "Fly to Agartala, then 2.5h drive", duration: "About 30 km from Udaipur, Tripura", costRange: "₹100–₹200 auto from Udaipur", tips: "The boat jetty is about 30 km from Udaipur (Tripura). Combine with Tripura Sundari Temple in Udaipur for a full day trip." },
     ],
     accommodation: [
-      { type: "Budget", priceRange: "₹400–₹1,000/night", examples: ["Guesthouses in Udaipur, Tripura", "Circuit house"], description: "Stay in Udaipur (15 km) and visit Chabimura as a half-day trip. Basic guesthouses available." },
+      { type: "Budget", priceRange: "₹400–₹1,000/night", examples: ["Guesthouses in Udaipur, Tripura", "Circuit house"], description: "Stay in Udaipur (about 30 km) and visit Chabimura as a half-day trip. Basic guesthouses available." },
     ],
     localTransport: [
       { mode: "Auto-rickshaw", cost: "₹100–₹200", notes: "From Udaipur to Chabimura jetty", available: true },
@@ -118984,7 +118980,7 @@ const DESTINATIONS_PART_3: Destination[] = [
       { tier: "budget", label: "Day Tripper", perDayPerPerson: 800, accommodation: 0, food: 200, transport: 300, activities: 300 },
     ],
     defaultItinerary: [
-      { day: 1, title: "Chabimura Rock Carvings", morning: "Leave Udaipur early (15 km, 30 min). If visiting Tripura Sundari Temple first, stop there on the way. Arrive at the Chabimura jetty and hire a country boat. As the boat glides along the green Gomati, the massive rock-carved panels emerge on the cliff face — Shiva dancing as Nataraja, Vishnu reclining, Kartik riding his peacock, all carved directly into the living rock.", afternoon: "The boatman stops at each major panel so you can photograph and appreciate the scale — some carvings are over 3 metres tall. The entire stretch covers about 1.5 km of riverbank. The forest canopy above and the reflections in the still water create a magical atmosphere.", evening: "Return to Udaipur. Visit the old town and local markets.", stay: "Udaipur, Tripura", meals: "Bengali rice and fish in Udaipur (₹80–₹150)", tips: "Morning light is best for the carvings (they face east/south). Carry water and snacks — there are no shops at the jetty. Negotiate boat fare before boarding." },
+      { day: 1, title: "Chabimura Rock Carvings", morning: "Leave Udaipur early (about 30 km). If visiting Tripura Sundari Temple first, stop there on the way. Arrive at the Chabimura jetty and hire a country boat. As the boat glides along the green Gomati, the massive rock-carved panels emerge on the cliff face — Shiva dancing as Nataraja, Vishnu reclining, Kartik riding his peacock, all carved directly into the living rock.", afternoon: "The boatman stops at each major panel so you can photograph and appreciate the scale — some carvings are over 3 metres tall. The entire stretch covers about 1.5 km of riverbank. The forest canopy above and the reflections in the still water create a magical atmosphere.", evening: "Return to Udaipur. Visit the old town and local markets.", stay: "Udaipur, Tripura", meals: "Bengali rice and fish in Udaipur (₹80–₹150)", tips: "Morning light is best for the carvings (they face east/south). Carry water and snacks — there are no shops at the jetty. Negotiate boat fare before boarding." },
     ],
     womenSafety: {
       score: 6,

@@ -12,6 +12,7 @@
 import type { Destination } from "@/data/destinations";
 import type { JourneyGuide } from "@/data/journeyGuides";
 import type { RouteInfoResult } from "@/screens/DestinationDetail/tabs/how-to-reach/routeInfo";
+import { getRoadEnd } from "@/data/placeGateways";
 
 export type ReachKind = "flight" | "train" | "water" | "road" | "other";
 export type StepIcon = "bike" | "car" | "bus" | "footprints" | "pin";
@@ -62,9 +63,10 @@ const OLD_TAB = /getting there/i;
 const NOTHING = /^((—|-|–|n\/a|na)|varies( by [a-z /]{1,24})?)?$/i;
 
 export function kindOf(mode: string): ReachKind {
-  const m = mode.toLowerCase();
-  if (/flight|air|helicopter/.test(m)) return "flight";
-  if (/train|rail/.test(m)) return "train";
+  // Bracketed text names a place ("from Port Blair"), not the way of travelling; "air" and "rail" must start a word.
+  const m = mode.toLowerCase().replace(/\([^)]*\)/g, " ");
+  if (/flight|helicopter|\bair/.test(m)) return "flight";
+  if (/train|\brail/.test(m)) return "train";
   if (/ferry|boat|ship|cruise/.test(m)) return "water";
   if (/road|bus|cab|car|drive/.test(m)) return "road";
   return "other";
@@ -85,7 +87,7 @@ export function labelOf(mode: string): string {
 }
 
 /** Drops the sentences that point at the old tab. */
-function withoutOldTab(text: string): string {
+export function withoutOldTab(text: string): string {
   return (text ?? "").split(/(?<=[.!?])\s+/).filter((s) => s && !OLD_TAB.test(s)).join(" ").trim();
 }
 
@@ -123,7 +125,7 @@ function stepIcon(action: string): StepIcon {
 }
 
 function arrivalFor(kind: ReachKind, guide: JourneyGuide | undefined) {
-  const ap = guide?.arrivalPoints.find((a) => kindOf(a.by) === kind);
+  const ap = guide?.arrivalPoints.find((a) => kindOf(a.by) === kind && !isFarOffArrival(guide.destId, a));
   if (!ap || /^by /i.test(ap.name.trim())) return null; // "By car, cab, or bus" is not a place
   const distance = OLD_TAB.test(ap.distanceFromCity) ? "" : ap.distanceFromCity.trim();
   return { ap, name: ap.name.trim(), distance };
@@ -134,11 +136,13 @@ export function reachModes(d: Destination, guide: JourneyGuide | undefined): Rea
   // points at the old "Getting There" tab). Their guide's arrival points can
   // contradict that text (Bhaderwah: an airport "~11 km" away, while its own text says the
   // nearest is ~88 km), so for those places the arrival line and steps are left out.
-  const template = d.transport.some((t) => OLD_TAB.test(t.tips ?? ""));
+  // The same goes for a place no road reaches: its guide's steps drive straight to the door.
+  const template = !!getRoadEnd(d.id) || d.transport.some((t) => OLD_TAB.test(t.tips ?? ""));
   const modes: ReachMode[] = d.transport
     .map((t, i) => {
       const kind = kindOf(t.mode);
-      const arrival = template ? null : arrivalFor(kind, guide);
+      // A helicopter has its own helipad: the guide's airport and the steps from it are not the helicopter's.
+      const arrival = template || /helicopter/i.test(t.mode) ? null : arrivalFor(kind, guide);
       const duration = plain(t.duration);
       const cost = plain(t.costRange);
       const tip = withoutOldTab(t.tips);
@@ -189,9 +193,43 @@ export function reachModes(d: Destination, guide: JourneyGuide | undefined): Rea
   return modes;
 }
 
+// Nearly every place carries one ready-made line ("From Chennai, the nearest major transport hub,
+// Kanyakumari is reached by road...") that was never checked and is often wrong. It is not shown.
+const READY_MADE = /nearest major transport hub/i;
+
+// The other ready-made text: "By car, cab, or bus ... realistic options to reach <place> directly",
+// printed even for islands and treks. It is not shown either.
+const READY_MADE_ROAD = /are all realistic options to reach/i;
+export const isReadyMadeArrival = (ap: JourneyGuide["arrivalPoints"][number]) => ap.toAccommodation.some((s) => READY_MADE_ROAD.test(s.action));
+
+// Places whose own guide sends people to an airport or station that is far beyond the real nearest ones
+// (the Udaipur sights say Jaipur, Dibrugarh says Dimapur, Hanle says Dehradun). Found on 5 Dec 2026 by
+// comparing every guide's arrival point with the place's airport and station card: in each of these the
+// guide's airports AND stations were all at least 150 km further than anything on the card. Their guide
+// arrival points by air and train are not shown; the card's own airports and stations are.
+const FAR_OFF_GUIDE_ARRIVALS = new Set([
+  "ahar-cenotaphs-museum", "ajaigarh-fort", "akkalkot", "athirappilly-falls", "badi-lake", "bagore-ki-haveli",
+  "basavakalyana", "belagavi", "belum-caves", "bhedaghat", "bidar-fort", "bor-tiger-reserve",
+  "buxa-tiger-reserve", "chapramari-wildlife-sanctuary", "cheraman-juma-masjid", "chettinad", "chitrakoot",
+  "city-palace-udaipur", "courtallam", "devbagh-beach", "dibrugarh", "fateh-prakash-palace-chittorgarh",
+  "fateh-sagar-lake", "gaganbawada", "gol-gumbaz-vijayapura", "gorumara-national-park",
+  "half-moon-paradise-beach", "hanle-village", "jabalpur", "jaisamand-lake", "jyotiba-temple", "kandhar-fort",
+  "kanyakumari", "kateel", "kaylana-lake", "keetham-lake", "kingdom-of-dreams", "kirti-stambh", "kotagiri",
+  "kumbalangi", "kurseong", "lake-pichola", "lalgarh-palace", "lava", "lolegaon", "madanapalle",
+  "monsoon-palace-sajjangarh", "nagda-sas-bahu-temples", "nagzira-wildlife-sanctuary", "nahargarh-fort",
+  "naldurg-fort", "navsari", "paunar", "pykara-lake-falls", "raja-nahar-singhfort-ballabgarh", "ram-bagh-agra",
+  "ram-tirath-amritsar", "raneh-falls", "ranipuram", "rock-fort-temple-trichy", "saheliyon-ki-bari",
+  "sajjangarh-biological-park", "sawantwadi", "school-of-sports-rai", "shilpgram",
+  "sri-darbar-sahib-tarn-taran", "st-marys-island", "sukhadia-circle", "surajkund", "surajkund-a-masonry-tank",
+  "udupi-sri-krishna-temple", "wardha",
+]);
+export const isFarOffArrival = (destId: string, ap: JourneyGuide["arrivalPoints"][number]) => FAR_OFF_GUIDE_ARRIVALS.has(destId) && kindOf(ap.by) !== "road";
+export const hasFarOffArrivals = (destId: string) => FAR_OFF_GUIDE_ARRIVALS.has(destId);
+
 /** How to get from the arrival point to the main sight, or "" when the guide has none. */
 export function sightText(guide: JourneyGuide | undefined): string {
-  return withoutOldTab(guide?.fromCityToSight ?? "");
+  const text = guide?.fromCityToSight ?? "";
+  return READY_MADE.test(text) ? "" : withoutOldTab(text);
 }
 
 function localIcon(mode: string): LocalIcon {

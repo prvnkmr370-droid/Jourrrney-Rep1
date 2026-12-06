@@ -12,32 +12,64 @@ import { DESTINATIONS, type Destination } from "@/data/destinations";
 import { findLiveMatches, resolveUnambiguousMatch, matchNonIndiaPlace } from "@/data/matchDestination";
 import { PREFERENCES } from "./data";
 
-// Phrases people commonly lead with that aren't part of the destination
-// name itself — stripped before matching so "help me plan a trip to
-// mysore" still finds Mysuru the same way typing "mysore" alone would.
-const LEAD_IN_PHRASES = [
-  "help me plan a trip to",
-  "i want to go to",
-  "i want to plan a trip to",
-  "i'd like to go to",
-  "plan a trip to",
-  "plan my trip to",
-  "planning a trip to",
-  "trip to",
-  "travel to",
-  "going to",
-  "visit",
-];
+// Everything up to and including these words is the request, not part of the place name: "can you plan a trip to
+// goa", "plan trip to goa" and "i want to visit goa" all name "goa".
+const REQUEST_FRAME = /^.*?\b(?:(?:trip|tour|holiday|vacation|getaway)\s+(?:to|in|at)|(?:go|going|travel|travelling|traveling)\s+to|visit|visiting)\s+/;
 
 function stripLeadIn(text: string): string {
   let out = text.toLowerCase().trim();
-  for (const phrase of LEAD_IN_PHRASES) {
-    if (out.startsWith(phrase)) {
-      out = out.slice(phrase.length).trim();
-      break;
-    }
-  }
+  // Repeated for "a trip to visit goa".
+  while (REQUEST_FRAME.test(out)) out = out.replace(REQUEST_FRAME, "").trim();
   return out;
+}
+
+// What people add after the place that says nothing about where: "... next month", "... with my family", "please".
+const TRAILING_EXTRAS =
+  /\s*\b(?:please|pls|plz|tia|tomorrow|(?:this|next)\s+(?:week|weekend|month|year)|for\s+(?:a|the)\s+(?:week|weekend)|in\s+(?:january|february|march|april|may|june|july|august|september|october|november|december)|with\s+(?:my\s+)?(?:family|friends|kids|children|wife|husband|partner|parents)|for\s+(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|persons?|adults?|travell?ers?|of us))$/;
+
+// Words that surround a place in a request with no "to": "plan a Goa trip", "Goa holiday please".
+const REQUEST_WORDS = new Set([
+  "hi", "hello", "hey", "tia", "please", "pls", "plz", "can", "could", "would", "will", "you", "u", "i", "i'd", "id", "i'm", "im",
+  "we", "want", "wanna", "like", "love", "need", "to", "a", "an", "the", "my", "our", "me", "us", "for", "help", "let's", "lets",
+  "plan", "planning", "create", "make", "build", "do", "organise", "organize", "arrange", "trip", "tour", "holiday", "vacation",
+  "getaway", "itinerary",
+]);
+
+function trimRequestWords(text: string): string {
+  const words = text.split(/\s+/).filter(Boolean);
+  while (words.length && REQUEST_WORDS.has(words[0])) words.shift();
+  while (words.length && REQUEST_WORDS.has(words[words.length - 1])) words.pop();
+  return words.join(" ");
+}
+
+/** True when the text is exactly a place, another name for one, a state, or a well-known place abroad. */
+function isKnownName(text: string): boolean {
+  return (
+    !!text &&
+    (!!matchNonIndiaPlace(text) ||
+      DESTINATIONS.some((d) => d.name.toLowerCase() === text || d.state.toLowerCase() === text || (d.aliases ?? []).some((a) => a.toLowerCase() === text)))
+  );
+}
+
+function withoutExtras(text: string): string {
+  let out = text.replace(/[.!?,]+$/, "").trim();
+  while (TRAILING_EXTRAS.test(out)) out = out.replace(TRAILING_EXTRAS, "").replace(/[.!?,]+$/, "").trim();
+  return out;
+}
+
+/** The part of a message that names the place. */
+function placeText(raw: string): string {
+  const lower = raw.toLowerCase().trim().replace(/[.!?,]+$/, "");
+  if (isKnownName(lower)) return lower;
+  const framed = REQUEST_FRAME.test(lower);
+  const base = stripDayClause(stripLeadIn(lower));
+  const tidy = stripDayClause(withoutExtras(base));
+  if (isKnownName(tidy)) return tidy;
+  const bare = trimRequestWords(tidy);
+  if (isKnownName(bare)) return bare;
+  // Not an exact name. With a "trip to ..." in front, what follows is the place (typos included). Without one the
+  // message is left as it was, so a vague idea ("beaches in December") still goes to the AI in full.
+  return framed ? tidy : base;
 }
 
 // Also strip a trailing day-count clause ("... for 5 days", "... 5 days")
@@ -83,6 +115,10 @@ export interface ParsedTripMessage {
    * non-sequitur here. Mutually exclusive with `unmatchedPlaceAttempt`. */
   offTopic: boolean;
   days: number | null;
+  /** How many are going, when the message said ("for 4 people"). */
+  people: number | null;
+  /** Set when the message named a whole state; `candidates` are then places in it. */
+  stateName: string | null;
   /** PREFERENCES ids opportunistically found by keyword in the message. */
   interests: string[];
   /** Starting city when the message said where the trip begins ("Coorg from
@@ -219,10 +255,12 @@ function tidyOrigin(text: string): string | null {
  * untouched when there is no usable origin. */
 function splitOrigin(raw: string): { rest: string; origin: string | null } {
   const text = raw.trim();
-  const fromTo = text.match(/^from\s+(.+?)\s+to\s+(.+)$/i);
-  if (fromTo) {
-    const origin = tidyOrigin(fromTo[1]);
-    if (origin) return { rest: fromTo[2], origin };
+  // "from Pune to Goa", also after a request ("plan a trip from Pune to Goa"). Not when a place comes before
+  // "from" ("Coorg from Bangalore to relax").
+  const fromTo = text.match(/^(.*?)\bfrom\s+(.+?)\s+to\s+(.+)$/i);
+  if (fromTo && !trimRequestWords(stripDayClause(fromTo[1].toLowerCase()))) {
+    const origin = tidyOrigin(fromTo[2]);
+    if (origin) return { rest: fromTo[3], origin };
   }
   const destFrom = text.match(/^(.+?)\s+from\s+(.+)$/i);
   if (destFrom) {
@@ -232,46 +270,59 @@ function splitOrigin(raw: string): { rest: string; origin: string | null } {
   return { rest: text, origin: null };
 }
 
+function extractPeople(text: string): number | null {
+  const m = text.match(new RegExp(`\\b${NUMBER_TOKEN}\\s*(?:people|persons?|adults?|travell?ers?|of us|pax)\\b`, "i"));
+  const n = m ? wordToNumber(m[1]) : null;
+  return n && n >= 1 && n <= 20 ? n : null;
+}
+
 export function parseTripMessage(raw: string): ParsedTripMessage {
   const { rest, origin } = splitOrigin(raw);
   // Days and interests are read from the whole message ("Coorg from Bangalore
   // for 3 days" keeps its 3 days even though that clause trails the origin).
   const parsed = parsePlacePart(rest, extractDays(raw), extractInterests(raw));
-  return { ...parsed, origin };
+  return { ...parsed, origin, people: extractPeople(raw) };
 }
 
-function parsePlacePart(raw: string, days: number | null, interests: string[]): Omit<ParsedTripMessage, "origin"> {
-
+function parsePlacePart(raw: string, days: number | null, interests: string[]): Omit<ParsedTripMessage, "origin" | "people"> {
+  const stateName: string | null = null;
   if (isOffTopicMessage(raw)) {
-    return { destination: null, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: true, days, interests };
+    return { destination: null, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: true, days, interests, stateName };
   }
 
-  const cleaned = stripDayClause(stripLeadIn(raw));
+  const cleaned = placeText(raw);
   // A bare day-count reply ("5 days", "5") to a follow-up question has
   // nothing left to match as a place once the day clause is stripped —
   // don't treat empty leftover text as a failed place-name attempt.
   if (!cleaned) {
-    return { destination: null, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests };
+    return { destination: null, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests, stateName };
   }
 
   // Checked before the fuzzy Indian-destination matcher below — see
   // matchNonIndiaPlace's doc comment for why this has to come first.
   const nonIndiaPlace = matchNonIndiaPlace(cleaned);
   if (nonIndiaPlace) {
-    return { destination: null, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace, offTopic: false, days, interests };
+    return { destination: null, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace, offTopic: false, days, interests, stateName };
   }
 
   const exact = resolveUnambiguousMatch(cleaned);
   if (exact) {
-    return { destination: exact, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests };
+    return { destination: exact, candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests, stateName };
+  }
+
+  // A whole state: offer its best-known places rather than pick one.
+  const inState = DESTINATIONS.filter((d) => d.state.toLowerCase() === cleaned && !d.hidden);
+  if (inState.length > 1) {
+    const candidates = inState.sort((a, b) => b.listOrder - a.listOrder).slice(0, 4);
+    return { destination: null, candidates, unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests, stateName: inState[0].state };
   }
 
   const live = findLiveMatches(cleaned, 4);
   if (live.length === 1) {
-    return { destination: live[0], candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests };
+    return { destination: live[0], candidates: [], unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests, stateName };
   }
   if (live.length > 1) {
-    return { destination: null, candidates: live, unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests };
+    return { destination: null, candidates: live, unmatchedPlaceAttempt: false, nonIndiaPlace: null, offTopic: false, days, interests, stateName };
   }
 
   // Nothing matched at all. Only call this a "place attempt" (triggering
@@ -281,7 +332,7 @@ function parsePlacePart(raw: string, days: number | null, interests: string[]): 
   // place named at all) was wrongly read the same as someone naming an
   // unsupported destination.
   const looksLikePlaceAttempt = hasRealPlaceContent(cleaned);
-  return { destination: null, candidates: [], unmatchedPlaceAttempt: looksLikePlaceAttempt, nonIndiaPlace: null, offTopic: false, days, interests };
+  return { destination: null, candidates: [], unmatchedPlaceAttempt: looksLikePlaceAttempt, nonIndiaPlace: null, offTopic: false, days, interests, stateName };
 }
 
 // Used only for the "did you mean one of these Indian destinations"
@@ -314,7 +365,7 @@ const MULTI_DESTINATION_SPLIT = /\s*(?:,?\s*and\s+then\s+|,?\s*then\s+|\s+follow
 // parse in that case, same as any other unmatched message.
 function matchSegment(raw: string): TripSegment | null {
   const days = extractDays(raw);
-  const cleaned = stripDayClause(stripLeadIn(raw));
+  const cleaned = placeText(raw);
   if (!cleaned) return null;
 
   // A non-India leg ("Dubai then Goa") must fail to match here — same

@@ -633,6 +633,11 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
 
       const parsed = parseTripMessage(text);
       collected.current.interests = [...new Set([...collected.current.interests, ...parsed.interests])];
+      // With children in the message the adults-and-children rules above own the count.
+      if (parsed.people && !party && !pendingParty.current && parsed.people !== collected.current.people) {
+        collected.current.people = parsed.people;
+        collected.current.childAges = [];
+      }
       if (parsed.destination) {
         selectDestination(parsed.destination, parsed.days, parsed.origin);
         return;
@@ -672,7 +677,9 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
       }
       if (parsed.candidates.length > 0) {
         pushAi(
-          "A few places match that — which one did you mean?",
+          parsed.stateName
+            ? `${parsed.stateName} has lots to see. Which place shall we plan for? Tap one, or type another.`
+            : "A few places match that — which one did you mean?",
           parsed.candidates.map((d) => ({ label: `${d.name}, ${d.state}`, onPress: () => selectDestination(d, parsed.days, parsed.origin) })),
         );
         scrollToEnd();
@@ -689,7 +696,8 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
       // at describing a trip, not filler like "hi" or "ok".
       if (parsed.unmatchedPlaceAttempt || text.split(/\s+/).length >= 4) {
         setSending(true);
-        setMessages((prev) => [...prev, { id: THINKING_ID, sender: "ai", text: "Let me think about that… 🧭" }]);
+        // No words while waiting, only the typing dots.
+        setMessages((prev) => [...prev, { id: THINKING_ID, sender: "ai", text: "" }]);
         scrollToEnd();
         const intent = await tryParseTripIntent(text, undefined, () =>
           setMessageText(THINKING_ID, "Waking up Tia — the first request of the day can take up to 30s… 🌅"),
@@ -761,10 +769,10 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
         } else if (parsed.unmatchedPlaceAttempt) {
           // Gemini/Groq call itself failed (intent is null) — we genuinely
           // don't know anything about this place, so don't claim it's
-          // unsupported or foreign either.
+          // unsupported or foreign, and don't push other places at them.
           pushAi(
-            "I couldn't quite place that one — could you try a nearby bigger city, or the state name? Meanwhile, here are some popular picks:",
-            SUGGESTED_DESTINATIONS.map((d) => ({ label: d.name, onPress: () => selectDestination(d, null) })),
+            "I couldn't reach my AI just now. Type just the place name, like \"Goa\" or \"Manali\", or try again in a minute.",
+            [{ label: "Try again", onPress: () => handleSend(text) }],
           );
         } else {
           pushAi("Tell me a city or place in India you'd like to visit — e.g. \"Mysore\" or \"Kerala backwaters.\"");
@@ -838,7 +846,7 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     if (!asset.base64) return;
     pushUser("📷 Photo", asset.uri);
     setSending(true);
-    setMessages((prev) => [...prev, { id: THINKING_ID, sender: "ai", text: "Let me take a look… 🧭" }]);
+    setMessages((prev) => [...prev, { id: THINKING_ID, sender: "ai", text: "" }]);
     scrollToEnd();
 
     const mimeType = asset.mimeType && asset.mimeType.startsWith("image/") ? asset.mimeType : "image/jpeg";
@@ -1227,6 +1235,26 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
   );
 }
 
+/** Three softly pulsing dots while a reply is on its way. */
+function TypingDots({ color }: { color: string }) {
+  const opacity = useSharedValue(1);
+  useEffect(() => {
+    opacity.value = withRepeat(withTiming(0.3, { duration: 550, easing: Easing.inOut(Easing.quad) }), -1, true);
+  }, [opacity]);
+  const pulse = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  return (
+    <Animated.View
+      accessible
+      accessibilityLabel="Tia is replying"
+      style={[{ flexDirection: "row", alignItems: "center", gap: 5, height: 19 }, pulse]}
+    >
+      {[0, 1, 2].map((i) => (
+        <View key={i} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: color }} />
+      ))}
+    </Animated.View>
+  );
+}
+
 function MessageBubble({ message, c, isLastChips, onReport }: { message: ChatMessage; c: ReturnType<typeof useThemeColors>; isLastChips: boolean; onReport?: () => void }) {
   const isAi = message.sender === "ai";
   return (
@@ -1246,9 +1274,13 @@ function MessageBubble({ message, c, isLastChips, onReport }: { message: ChatMes
             borderWidth: isAi ? 1 : 0, borderColor: c.border,
           }}
         >
-          <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 19, color: isAi ? c.textPrimary : "#FFFFFF" }}>
-            {message.text}
-          </Text>
+          {message.text ? (
+            <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 19, color: isAi ? c.textPrimary : "#FFFFFF" }}>
+              {message.text}
+            </Text>
+          ) : (
+            <TypingDots color={c.textSecondary} />
+          )}
         </View>
         {isAi && onReport && (
           <Pressable

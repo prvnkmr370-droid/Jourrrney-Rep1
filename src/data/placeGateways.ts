@@ -7,7 +7,44 @@
 import { getReviewedGateways } from "./gateways";
 import type { PlaceGateways } from "./gateways";
 import { getBulkGateways } from "./gatewaysBulk";
+import { ROAD_ENDS, type RoadEnd, type RoadEndEntry } from "./roadEnds";
 
 export function getGateways(destId: string): PlaceGateways | undefined {
-  return getReviewedGateways(destId) ?? getBulkGateways(destId);
+  const found = getReviewedGateways(destId) ?? getBulkGateways(destId);
+  const end = ROAD_ENDS[destId];
+  return found && end ? toRoadEnd(found, end) : found;
+}
+
+/** For a place no road reaches: where the road stops, and when that was checked. */
+export function getRoadEnd(destId: string): (RoadEnd & { checked: string }) | undefined {
+  const reviewed = getReviewedGateways(destId);
+  if (reviewed?.roadEnd) return { ...reviewed.roadEnd, checked: reviewed.checked };
+  return ROAD_ENDS[destId];
+}
+
+/**
+ * A card was worked out to the place itself, as if you could drive there. For a place with a road end only the
+ * airports and stations measured again to that point are kept; with none left, the guide's own tabs are used.
+ */
+function toRoadEnd(g: PlaceGateways, end: RoadEndEntry): PlaceGateways | undefined {
+  const measured = <T extends { km: number; minutes: number }>(list: T[], key: (hub: T) => string): T[] =>
+    list
+      .flatMap((hub) => {
+        const m = end.hubs?.[key(hub)];
+        return m ? [{ ...hub, km: m[0], minutes: m[1] }] : [];
+      })
+      .sort((a, b) => a.km - b.km);
+  const air = measured(g.air, (a) => a.code);
+  const rail = [...(end.rail ?? []), ...measured(g.rail, (s) => s.code)].sort((a, b) => a.km - b.km);
+  if (!air.length && !rail.length) return undefined;
+  return {
+    ...g,
+    air,
+    rail,
+    railNone: g.railNone && rail[0] ? `There is no railway close by. ${rail[0].name} is the nearest railhead.` : undefined,
+    bus: measured(g.bus, (b) => b.name),
+    busTown: undefined,
+    fromHub: undefined,
+    roadEnd: end,
+  };
 }

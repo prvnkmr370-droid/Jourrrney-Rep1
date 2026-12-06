@@ -260,6 +260,8 @@ function isOneEditAway(a: string, b: string): boolean {
 export function matchNonIndiaPlace(query: string): string | null {
   const norm = normalizeForLookup(query);
   if (NON_INDIA_PLACES.has(norm)) return norm;
+  // A real place in this app is never a misspelling of one abroad ("Pali" is not "Bali").
+  if (DESTINATIONS.some((d) => d.name.toLowerCase() === norm || d.state.toLowerCase() === norm || (d.aliases ?? []).some((a) => a.toLowerCase() === norm))) return null;
   // Light typo tolerance (1 edit) so a near-miss spelling ("duabi") is
   // still caught — only worth checking for reasonably long input, since a
   // very short query is too ambiguous to risk a false positive over.
@@ -275,10 +277,17 @@ export function resolveUnambiguousMatch(query: string): Destination | null {
   const q = query.trim().toLowerCase();
   if (!q) return null;
 
-  const exact = DESTINATIONS.find(
-    (d) => d.name.toLowerCase() === q || d.state.toLowerCase() === q || (d.aliases ?? []).some((a) => a.toLowerCase() === q)
-  );
+  // A place's own name (then its other names) wins over a state of the same name: "Goa" is the Goa page, not
+  // whichever place in Goa happens to come first in the data.
+  const exact =
+    DESTINATIONS.find((d) => d.name.toLowerCase() === q) ??
+    DESTINATIONS.find((d) => (d.aliases ?? []).some((a) => a.toLowerCase() === q));
   if (exact) return exact;
+
+  // A state on its own ("Kerala") could mean any place in it, so the choice is left to the person.
+  const inState = DESTINATIONS.filter((d) => d.state.toLowerCase() === q);
+  if (inState.length === 1) return inState[0];
+  if (inState.length > 1) return null;
 
   const scored = scoreDestinations(query);
   if (scored.length === 1) return scored[0].dest;

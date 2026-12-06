@@ -40,12 +40,12 @@ export const STYLE_CONFIGS: StyleConfig[] = [
     stay: "Hostel Dorm / Budget Guesthouse",
     stayDetail: "₹300–800/night. Zostel, Goibibo hostels, and local guesthouses. Dorms cut accommodation cost by 60% vs private rooms.",
     local: "Public Bus · Shared Auto · E-Rickshaw",
-    localDetail: "KSRTC/MSRTC city buses (₹10–30). Shared autos (₹20–50 fixed routes). E-rickshaws near monuments.",
+    localDetail: "City buses (about ₹10–30). Shared autos on fixed routes (about ₹20–50). E-rickshaws near some monuments.",
     budgetTier: "budget",
     dailyRange: "₹800–1,500/day",
     bookingTips: [
       "Book train tickets 60 days ahead on IRCTC — Tatkal quota opens 1 day before departure at 30% premium",
-      "Use Redbus for KSRTC night bus bookings — usually ₹300–600 from Bengaluru to most destinations",
+      "For night buses, compare your state road transport corporation's website with redBus before you book",
       "Zostel and Goibibo hostels: book 7+ days ahead for peak season dorms",
       "Download offline Google Maps — public buses don't always announce stops in local language",
       "Carry ₹2,000 cash — shared autos and local dhabas are cash-only",
@@ -307,7 +307,7 @@ export function generateItinerary(
       ? trainMode
         ? `Sleeper or 3AC train (${trainMode.costRange}). ${trainMode.tips}`
         : roadMode
-          ? `KSRTC/MSRTC overnight bus. ${roadMode.tips}`
+          ? `Overnight bus. ${roadMode.tips}`
           : "Book the earliest overnight bus for best rates."
       : style === "comfortable"
         ? trainMode

@@ -20,6 +20,7 @@
  * place itself (a fort, temple, cave, lake and so on, not a hotel, hospital or
  * railway station). 52 of them have a confirmed PIN; the rest have none because
  * India Post could not confirm one. Credited in Settings > Photo credits.
+ * Added by hand on 6 Dec 2026: taragarh-fort-ajmer (its official-site line named Bundi's Taragarh, so it was removed).
  */
 export const DESTINATION_ADDRESSES: Record<string, string> = {
   "achalgarh-fort": "Goa Gaon Road, Mount Abu, Rajasthan",
@@ -102,6 +103,7 @@ export const DESTINATION_ADDRESSES: Record<string, string> = {
   "sandakphu": "Darjeeling Pulbazar, West Bengal",
   "singur-dam": "Bhusareddipalle, Telangana",
   "talakona-waterfall": "Talakona, Andhra Pradesh",
+  "taragarh-fort-ajmer": "Taragarh Hill, Ajmer, Rajasthan",
   "tithal-beach": "SH6 / SH67, Valsad, Gujarat",
   "triund": "Dharamshala, Himachal Pradesh",
   "tungabhadra-dam": "Tungabhadra Colony, Hosapete, Karnataka",

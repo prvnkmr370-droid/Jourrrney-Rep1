@@ -4539,7 +4539,7 @@ SAFETY_OVERRIDES["abbey-falls"] = {
 };
 
 SAFETY_OVERRIDES["dubare-elephant-camp"] = {
-  police: { summary: "Kodagu District Police: 100", details: ["Kodagu District Police control room: 100.", "Forest department staff and mahouts oversee all elephant interactions.", "Police: 100 · National Emergency: 112", "Karnataka Women Helpline: 181"], sourceNote: "A site-specific local station number was not individually verified — call 100 for the fastest response." },
+  police: { summary: "Kodagu District Police: 100", details: ["Kodagu District Police control room: 100.", "Forest Department staff guide visitors. Stay about 10 metres from the elephants; touching, feeding and bathing them is not allowed.", "Police: 100 · National Emergency: 112", "Karnataka Women Helpline: 181"], sourceNote: "A site-specific local station number was not individually verified — call 100 for the fastest response." },
   medical: { summary: "Kushalnagar Government Hospital — dial 108 for ambulance", details: ["Kushalnagar's government hospital is the nearest major facility.", "Karnataka's 108 ambulance service is a well-documented, free emergency service.", "Ambulance: 108"], sourceNote: "108 ambulance service is well-documented via general web search; call 108 for any medical emergency." },
 };
 

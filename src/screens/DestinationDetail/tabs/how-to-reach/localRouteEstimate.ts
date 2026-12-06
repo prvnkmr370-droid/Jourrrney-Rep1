@@ -25,6 +25,7 @@ import { DESTINATION_COORDS_GEOCODED } from "@/data/destinationCoordsGeocoded";
 import { MAJOR_AIRPORTS } from "@/data/majorAirports";
 import { MAJOR_RAILWAY_STATIONS } from "@/data/majorRailwayStations";
 import { STATE_ANCHOR_COORDS } from "@/data/stateAnchorCoords";
+import { islandsAt, islandsOf } from "@/data/roadEnds";
 import type { RouteInfoResult, RouteLastMile, RouteTransportOption } from "./routeInfo";
 
 export interface GeoPoint {
@@ -220,9 +221,12 @@ export async function estimateRouteInfoLocally(
   if (!originPoint || !destPoint) return null;
 
   const distanceKm = haversineKm(originPoint, destPoint);
+  const transport = buildGenericTransport(distanceKm, originPoint, destPoint, exactOrigin ? "you" : origin, destination.name);
+  // No road or railway crosses the sea: to or from the islands only a flight is suggested.
+  const overSea = islandsAt(originPoint) !== islandsOf(destination.state);
 
   return {
     distanceKm: Math.round(distanceKm),
-    transport: buildGenericTransport(distanceKm, originPoint, destPoint, exactOrigin ? "you" : origin, destination.name),
+    transport: overSea ? transport.filter((t) => t.mode === "Flight") : transport,
   };
 }

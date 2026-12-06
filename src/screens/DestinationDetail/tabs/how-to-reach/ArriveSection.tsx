@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { View, Text, Pressable, TextInput, ActivityIndicator, Modal, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Navigation, Compass as CompassIcon, Clock, Plus, X, MapPin, Lightbulb, ChevronUp, ChevronDown, RefreshCw } from "lucide-react-native";
+import { Navigation, Compass as CompassIcon, Clock, Plus, X, MapPin, Lightbulb, ChevronUp, ChevronDown, RefreshCw, Plane, TrainFront, BusFront } from "lucide-react-native";
+import { hasFarOffArrivals, isFarOffArrival, isReadyMadeArrival, kindOf, personalise, reachModes, sightText, withoutOldTab } from "@/utils/howToReach";
+import { fmtKm, fmtTime, ModeTabs, Note } from "./GettingThere";
+import { GuideWay } from "./GuideTabs";
+import { getGateways, getRoadEnd } from "@/data/placeGateways";
+import { ISLAND_TEXT, islandsOf, type RoadEnd } from "@/data/roadEnds";
+import type { PlaceGateways } from "@/data/gateways";
 import { DESTINATIONS, type Destination } from "@/data/destinations";
 import type { JourneyGuide } from "@/data/journeyGuides";
 import { useOriginStore } from "@/store/useOriginStore";
@@ -13,10 +19,6 @@ import { TravelModeIcon } from "./travelModeIcon";
 import type { RouteInfoResult } from "./routeInfo";
 import { estimateRouteInfoLocally } from "./localRouteEstimate";
 
-// Fixed icon per mode rather than trusting the AI response for an exact
-// TravelModeIcon-recognized string — the prompt asks for "Flight"/"Train"/
-// "Road" but AI output isn't guaranteed to match the lookup table exactly.
-const ROUTE_MODE_ICON: Record<string, string> = { Flight: "✈️", Train: "🚂", Bus: "🚌", Road: "🚗" };
 const ROUTE_DEBOUNCE_MS = 600;
 
 // Last-mile mode strings come from the AI (or the local estimate) and vary
@@ -33,6 +35,15 @@ function lastMileIcon(mode: string): string {
   return "📍";
 }
 
+// The same three tabs as the destination page.
+type Way = "flight" | "train" | "road";
+const WAYS: { id: Way; label: string; Icon: typeof Plane }[] = [
+  { id: "flight", label: "Fly", Icon: Plane },
+  { id: "train", label: "Train", Icon: TrainFront },
+  { id: "road", label: "Road", Icon: BusFront },
+];
+const NO_ROUTE: Record<Way, string> = { flight: "a flight", train: "a train", road: "going by road" };
+
 interface Props {
   destination: Destination;
   guide?: JourneyGuide;
@@ -44,8 +55,12 @@ export default function ArriveSection({ destination: d, guide }: Props) {
   const originCity = useOriginStore((s) => s.originCity);
   const setOriginCity = useOriginStore((s) => s.setOriginCity);
   const [sourceCity, setSourceCity] = useState(originCity);
-  const [selectedTransport, setSelectedTransport] = useState(0);
+  const [way, setWay] = useState<Way>("flight");
   const { locating, detect } = useDetectLocation();
+  // A place no road reaches gets its checked way in, never a map estimate that drives to its door.
+  const gateways = getGateways(d.id);
+  const roadEnd = getRoadEnd(d.id);
+  const islands = islandsOf(d.state);
 
   // AI-generated distance + nearest airport + transport breakdown for
   // whatever origin is actually set — replaces the old Delhi/Mumbai/
@@ -72,7 +87,7 @@ export default function ArriveSection({ destination: d, guide }: Props) {
 
   useEffect(() => {
     const trimmed = sourceCity.trim();
-    if (!trimmed) {
+    if (!trimmed || roadEnd) {
       setRouteInfo(null);
       setRouteInfoLoading(false);
       setRouteInfoError(false);
@@ -88,7 +103,8 @@ export default function ArriveSection({ destination: d, guide }: Props) {
       setRouteInfoLoading(false);
       if (estimate) {
         setRouteInfo(estimate);
-        setSelectedTransport(0);
+        // Stay on the tab the person picked if there is a route for it, else open the first one that has one.
+        setWay((current) => (estimate.transport.some((t) => kindOf(t.mode) === current) ? current : ((estimate.transport[0] ? kindOf(estimate.transport[0].mode) : current) as Way)));
       } else {
         setRouteInfo(null);
         setRouteInfoError(true);
@@ -159,7 +175,19 @@ export default function ArriveSection({ destination: d, guide }: Props) {
     }
   };
 
-  const selected = routeInfo?.transport[selectedTransport];
+  const shown = routeInfo?.transport.filter((t) => kindOf(t.mode) === way) ?? [];
+  // The guide's ready-made road card is never shown, nor (on the islands) a station or road arrival on the mainland.
+  const arrivals = guide?.arrivalPoints.filter((ap) => kindOf(ap.by) === way && !isReadyMadeArrival(ap) && !isFarOffArrival(d.id, ap) && !(islands && kindOf(ap.by) !== "flight")) ?? [];
+  const noArrival = islands && way !== "flight"
+    ? ISLAND_TEXT[islands][way === "train" ? "noRail" : "reach"]
+    : way === "road" && !sourceCity.trim()
+      ? "Choose your starting city above to see an estimate by road."
+      : way !== "road" && hasFarOffArrivals(d.id)
+        ? "Choose your starting city above to see how to get here."
+        : "This guide doesn't list how to arrive this way. Try the other tabs.";
+
+  const guideOnly = !!roadEnd && !gateways && way !== "road";
+  const guideWays = guideOnly ? personalise(reachModes(d, guide), null, "").filter((m) => m.kind === way) : [];
 
   return (
     <View style={{ gap: 16 }}>
@@ -273,7 +301,7 @@ export default function ArriveSection({ destination: d, guide }: Props) {
         </View>
       </View>
 
-      {sourceCity.trim().length > 0 && (
+      {!roadEnd && sourceCity.trim().length > 0 && (
         <>
           <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 11, color: c.textSecondary, textAlign: "center" }}>
             {[sourceCity, ...stops.map((s) => s.name), d.name].join(" → ")}
@@ -319,29 +347,14 @@ export default function ArriveSection({ destination: d, guide }: Props) {
 
           {routeInfo && (
             <>
-              {/* Transport mode chips */}
-              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-                {routeInfo.transport.map((t, i) => {
-                  const active = selectedTransport === i;
-                  return (
-                    <Pressable
-                      key={`${t.mode}-${i}`}
-                      onPress={() => setSelectedTransport(i)}
-                      style={{
-                        flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14,
-                        backgroundColor: active ? rgba(c.primary, 0.15) : c.surface,
-                        borderWidth: 1.5, borderColor: active ? c.primary : c.border,
-                      }}
-                    >
-                      <TravelModeIcon value={ROUTE_MODE_ICON[t.mode] ?? "📍"} color={active ? c.primary : c.textSecondary} size={16} />
-                      <View>
-                        <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 11, color: active ? c.primary : c.textPrimary }}>{t.mode}</Text>
-                        <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 10, color: active ? c.primary : c.textSecondary }}>{t.costRange}</Text>
-                      </View>
-                    </Pressable>
-                  );
-                })}
-              </View>
+              <ModeTabs tabs={WAYS} selected={way} onSelect={setWay} />
+              {shown.length === 0 && (
+                <Card>
+                  <Text style={{ padding: 16, fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 20, color: c.textPrimary }}>
+                    We don't suggest {NO_ROUTE[way]} from {sourceCity} to {d.name}. Try the other tabs.
+                  </Text>
+                </Card>
+              )}
 
               {/* Selected transport detail — the full door-to-door route for
                   this mode: origin → (departure airport/station, for
@@ -349,11 +362,11 @@ export default function ArriveSection({ destination: d, guide }: Props) {
                   actual destination. Road has no transfer points, so it's
                   just origin → destination with the drive itself as the
                   single leg. */}
-              {selected && (
-                <Card>
+              {shown.map((selected) => (
+                <Card key={selected.mode}>
                   <View style={{ padding: 16, backgroundColor: rgba(c.teal, 0.06), borderBottomWidth: 1, borderBottomColor: c.border }}>
                     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 2 }}>
-                      <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: c.textPrimary, flexShrink: 1 }}>{selected.mode}</Text>
+                      <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: c.textPrimary, flexShrink: 1 }}>{selected.mode === "Road" ? "Car or cab" : selected.mode}</Text>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 0 }}>
                         <Clock color={c.textSecondary} size={12} />
                         <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 11, color: c.textSecondary }}>{selected.duration}</Text>
@@ -423,11 +436,31 @@ export default function ArriveSection({ destination: d, guide }: Props) {
                     </View>
                   )}
                 </Card>
-              )}
+              ))}
             </>
           )}
         </>
       )}
+
+      {roadEnd ? (
+        <View style={{ gap: 12 }}>
+          <Note tone="red" text={roadEnd.note} />
+          <ModeTabs tabs={WAYS} selected={way} onSelect={setWay} />
+          {/* No checked airports or stations: what the place's guide says about that way, then the last part. */}
+          {guideOnly ? (
+            way === "train" && islands ? (
+              <Note tone="red" text={ISLAND_TEXT[islands].noRail} />
+            ) : guideWays.length ? (
+              guideWays.map((m) => <GuideWay key={m.key} mode={m} place={d.name} origin="" fromLocation={false} />)
+            ) : (
+              <Note text={islands ? ISLAND_TEXT[islands].reach : "This guide doesn't list how to arrive this way. Try the other tabs."} />
+            )
+          ) : null}
+          <RoadEndRoute way={gateways ? way : "road"} gateways={gateways} end={roadEnd} origin={guideOnly ? "" : sourceCity.trim()} place={d.name} />
+        </View>
+      ) : islands ? (
+        <Note tone="teal" text={ISLAND_TEXT[islands].reach} />
+      ) : null}
 
       {guide ? (
         <>
@@ -441,14 +474,20 @@ export default function ArriveSection({ destination: d, guide }: Props) {
               version alongside it is actively misleading — it looks like
               "the train route" but never reflects the origin the user
               actually picked. Hide it once routeInfo has an answer. */}
-          {!routeInfo && (
+          {!routeInfo && !roadEnd && (
             <View>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 10 }}>
                 <Navigation color={c.teal} size={16} />
                 <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.textPrimary }}>Last-Mile to Your Stay</Text>
               </View>
               <View style={{ gap: 12 }}>
-                {guide.arrivalPoints.map((ap) => (
+                <ModeTabs tabs={WAYS} selected={way} onSelect={setWay} />
+                {arrivals.length === 0 && (
+                  <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 20, color: c.textSecondary }}>
+                    {noArrival}
+                  </Text>
+                )}
+                {arrivals.map((ap) => (
                   <Card key={ap.name}>
                     <View style={{ padding: 14, backgroundColor: rgba(c.teal, 0.08), borderBottomWidth: 1, borderBottomColor: c.border }}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 2 }}>
@@ -456,7 +495,7 @@ export default function ArriveSection({ destination: d, guide }: Props) {
                         <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.textPrimary }}>{ap.by}</Text>
                       </View>
                       <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 11, color: c.teal }}>{ap.name}</Text>
-                      <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }}>{ap.distanceFromCity}</Text>
+                      {!!withoutOldTab(ap.distanceFromCity) && <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }}>{withoutOldTab(ap.distanceFromCity)}</Text>}
                     </View>
                     <View style={{ padding: 12, gap: 10 }}>
                       {ap.toAccommodation.map((step) => (
@@ -470,7 +509,7 @@ export default function ArriveSection({ destination: d, guide }: Props) {
                               <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 11, color: c.primary }}>{step.cost}</Text>
                               <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }}>{step.duration}</Text>
                             </View>
-                            <Callout icon={<Lightbulb color={c.gold} size={14} />} text={step.tip} bg={rgba(c.gold, 0.1)} />
+                            {!!withoutOldTab(step.tip) && <Callout icon={<Lightbulb color={c.gold} size={14} />} text={withoutOldTab(step.tip)} bg={rgba(c.gold, 0.1)} />}
                           </View>
                         </View>
                       ))}
@@ -482,13 +521,15 @@ export default function ArriveSection({ destination: d, guide }: Props) {
           )}
 
           {/* City to sight */}
-          <View style={{ backgroundColor: rgba(c.teal, 0.1), borderWidth: 1, borderColor: rgba(c.teal, 0.25), borderRadius: 16, padding: 14 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <CompassIcon color={c.teal} size={16} />
-              <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.teal }}>City → Main Attraction</Text>
+          {sightText(guide) ? (
+            <View style={{ backgroundColor: rgba(c.teal, 0.1), borderWidth: 1, borderColor: rgba(c.teal, 0.25), borderRadius: 16, padding: 14 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                <CompassIcon color={c.teal} size={16} />
+                <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 13, color: c.teal }}>City → Main Attraction</Text>
+              </View>
+              <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 18, color: c.textPrimary }}>{sightText(guide)}</Text>
             </View>
-            <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 18, color: c.textPrimary }}>{guide.fromCityToSight}</Text>
-          </View>
+          ) : null}
         </>
       ) : null}
 
@@ -572,6 +613,43 @@ export default function ArriveSection({ destination: d, guide }: Props) {
   );
 }
 
+/** The way to a place the road stops short of: (the hub, the road from it,) where the road ends, then the rest. */
+function RoadEndRoute({ way, gateways, end, origin, place }: { way: Way; gateways?: PlaceGateways; end: RoadEnd & { checked: string }; origin: string; place: string }) {
+  const c = useThemeColors();
+  const hubs = !gateways ? [] : way === "flight" ? gateways.air : way === "train" ? gateways.rail : [];
+  const [hub, ...others] = hubs;
+  const small = { fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 18, color: c.textPrimary } as const;
+  return (
+    <Card>
+      <View style={{ padding: 16 }}>
+        {origin ? (
+          <>
+            <RouteStepRow color={c.primary} label={origin} />
+            <RouteLegConnector color={c.border} label={hub ? (way === "flight" ? "Fly" : "Train") : (end.first ?? "Bus, taxi or car")} />
+          </>
+        ) : null}
+        {hub ? (
+          <>
+            <RouteStepRow color={c.textMuted} label={`${hub.name} (${hub.code})`} />
+            <RouteLegConnector color={c.border} label={`${fmtKm(hub.km)} by road · about ${fmtTime(hub.minutes)}`} />
+          </>
+        ) : null}
+        <RouteStepRow color={c.textMuted} label={end.name} sub={end.sub ?? "The road ends here"} />
+        <RouteLegConnector color={c.border} label={end.step} />
+        <RouteStepRow color={c.teal} shape="square" label={place} />
+      </View>
+      <View style={{ paddingHorizontal: 16, paddingBottom: 14, gap: 6 }}>
+        {others.map((o) => (
+          <Text key={o.code} style={small}>{`Or ${o.name} (${o.code}), ${fmtKm(o.km)} by road.`}</Text>
+        ))}
+        {way === "road" && end.buses ? <Text style={small}>{end.buses}</Text> : null}
+        {end.other ? <Text style={small}>{end.other}</Text> : null}
+        <Text style={[small, { color: c.textSecondary }]}>{hub ? "Distances and times are approximate. " : ""}Checked {end.checked}.</Text>
+      </View>
+    </Card>
+  );
+}
+
 /** A 20px-wide gutter with a centered dot/square — the "stop marker" on
  * the route line. Always 20px wide regardless of `size` so every row's
  * marker lines up in the same column, and RouteConnector's own
@@ -600,7 +678,7 @@ function RouteStepRow({ color, label, sub, shape = "circle" }: { color: string; 
     <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
       <RouteMarker color={color} shape={shape} />
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: c.textPrimary }} numberOfLines={1}>
+        <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: c.textPrimary }} numberOfLines={2}>
           {label}
         </Text>
         {!!sub && (
@@ -625,7 +703,7 @@ function RouteLegConnector({ color, label }: { color: string; label?: string }) 
         <View style={{ width: 2, height: 22, backgroundColor: color }} />
       </View>
       {!!label && (
-        <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 10, color: c.textSecondary, flex: 1 }} numberOfLines={1}>
+        <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 10, color: c.textSecondary, flex: 1 }} numberOfLines={3}>
           {label}
         </Text>
       )}
