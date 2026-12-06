@@ -65,7 +65,7 @@ All files are in `journey-app/docs/store/`.
 | Feature graphic | `feature-graphic-1024x500.png` | Jourrrney compass beside the words: travel guide and trip planner for places across India |
 | Phone screenshot 1 | `screenshots/01-plan-a-trip.png` | Tia asks how many people are travelling, with four choices |
 | Phone screenshot 2 | `screenshots/02-day-by-day-plan.png` | A day-by-day plan for Goa with estimated costs |
-| Phone screenshot 3 | `screenshots/03-how-to-get-there.png` | Flight, train, bus and road options from Bengaluru to Goa |
+| Phone screenshot 3 | `screenshots/03-how-to-get-there.png` | The Fly, Train and Road tabs for Bengaluru to Goa, with the flight route shown |
 | Phone screenshot 4 | `screenshots/04-what-to-pack.png` | Spring packing list for Darjeeling |
 | Phone screenshot 5 | `screenshots/05-safety-tips.png` | Police, women's helpline and emergency numbers for Darjeeling |
 
