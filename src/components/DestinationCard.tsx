@@ -26,6 +26,8 @@ interface Props {
   stat?: "rating" | "comfort";
   /** Also show the starting daily budget next to the stat (row layout only). */
   showPrice?: boolean;
+  /** Replaces the "state · category" line (compact row only), e.g. a distance. */
+  caption?: string;
 }
 
 const RADIUS = 16;
@@ -43,6 +45,7 @@ export default function DestinationCard({
   compact,
   stat = "rating",
   showPrice,
+  caption,
 }: Props) {
   const c = useThemeColors();
   const isComfort = stat === "comfort";
@@ -100,7 +103,7 @@ export default function DestinationCard({
           </Text>
           {compact ? (
             <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 11, color: c.textSecondary }} numberOfLines={1}>
-              {destination.state} · {destination.category[0]}
+              {caption ?? `${destination.state} · ${destination.category[0]}`}
             </Text>
           ) : (
             <>

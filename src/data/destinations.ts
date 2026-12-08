@@ -16103,7 +16103,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     accommodation: [
       { type: "Budget Homestays", priceRange: "₹1,000–₹2,500/night", examples: ["Zostel Munnar", "Misty Mountain Homestay", "Green View Homestay"], description: "Simple rooms, several with genuine tea-estate or valley views." },
       { type: "Mid-Range Resorts", priceRange: "₹3,500–₹8,000/night", examples: ["Fragrant Nature Munnar", "Rivulet Munnar", "Green Woods Bethlehem"], description: "Comfortable resort-style stays across the hills around town." },
-      { type: "Luxury Plantation Resorts", priceRange: "₹10,000–₹30,000/night", examples: ["Windermere Estate", "The Fog Munnar", "Vythiri Village (regional)"], description: "Genuine working-estate luxury stays with real tea-garden settings." },
+      { type: "Luxury Plantation Resorts", priceRange: "₹10,000–₹30,000/night", examples: ["Windermere Estate", "The Fog Munnar"], description: "Genuine working-estate luxury stays with real tea-garden settings." },
     ],
     localTransport: [
       { mode: "Taxi/Jeep (sightseeing circuit)", cost: "₹1,500–₹3,000/day", notes: "The standard way to cover the spread-out sights — Eravikulam, Mattupetty, Top Station", available: true },
@@ -22459,7 +22459,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     accommodation: [
       { type: "Budget Hotels", priceRange: "₹700–₹1,800/night", examples: ["Hotel Badami Court", "Mookambika Deluxe", "Hotel Rajsangam"], description: "Simple rooms in Badami town, close to the cave temples." },
       { type: "Mid-Range Hotels", priceRange: "₹2,000–₹4,500/night", examples: ["KSTDC Hotel Mayura Chalukya", "Heritage Resort Badami"], description: "Comfortable stays, some run by Karnataka State Tourism." },
-      { type: "Higher-End Stays", priceRange: "₹5,000–₹10,000/night", examples: ["Badami Court", "Evolve Back (nearby, higher tier)"], description: "More polished options for travellers wanting extra comfort in this smaller heritage town." },
+      { type: "Higher-End Stays", priceRange: "₹5,000–₹10,000/night", examples: ["Badami Court"], description: "More polished options for travellers wanting extra comfort in this smaller heritage town." },
     ],
     localTransport: [
       { mode: "Walking", cost: "Free", notes: "The cave temples and lake area are compact and walkable", available: true },
@@ -22864,8 +22864,8 @@ const DESTINATIONS_PART_1: Destination[] = [
     ],
     accommodation: [
       { type: "Coffee Estate Homestays", priceRange: "₹1,500–₹3,000/night (incl. meals)", examples: ["Rainforest Retreat", "Coorg Citadel", "Silver Brooks Homestay", "Heritage Coorg"], description: "Stay in a planter's house surrounded by coffee bushes. Home-cooked Kodava food, plantation walks included. Best Coorg experience at any budget." },
-      { type: "Mid-Range Resorts", priceRange: "₹5,000–₹12,000/night", examples: ["Orange County", "Amanvana Spa Resort", "Misty Valley Resort"], description: "Cottages in estates with pool, spa, and guided plantation walks. Popular for couples and families." },
-      { type: "Luxury Retreats", priceRange: "₹18,000–₹50,000/night", examples: ["The Tamara Coorg", "Evolve Back Chikmagalur", "Vythiri Village Resort"], description: "Treehouse suites, infinity pools overlooking the Western Ghats, and private coffee plantation experiences." },
+      { type: "Mid-Range Resorts", priceRange: "₹5,000–₹12,000/night", examples: ["Amanvana Spa Resort", "Misty Valley Resort"], description: "Cottages in estates with pool, spa, and guided plantation walks. Popular for couples and families." },
+      { type: "Luxury Retreats", priceRange: "₹18,000–₹50,000/night", examples: ["The Tamara Coorg", "Evolve Back Coorg"], description: "Treehouse suites, infinity pools overlooking the Western Ghats, and private coffee plantation experiences." },
     ],
     localTransport: [
       { mode: "Rented Car / Self-drive", cost: "₹1,500–₹2,500/day", notes: "Best way — Coorg's sites are spread across 4,000 sq km", available: true },
@@ -22939,7 +22939,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     accommodation: [
       { type: "Beach Huts / Hostels", priceRange: "₹500–₹1,500/night", examples: ["Namaste Café Huts (Om Beach)", "Zostel Gokarna", "Shiva Prakash Guest House", "Nirvana Café huts"], description: "Bamboo huts on Om Beach and Kudle Beach — hammocks, beachfront, basic but perfectly atmospheric." },
       { type: "Mid-Range Beach Stays", priceRange: "₹2,500–₹6,000/night", examples: ["CGH Earth Svasara", "Om Beach Resort", "Gokarna International Beach Resort"], description: "AC rooms with beach access; pool in some properties. Good for couples and families wanting comfort with beach proximity." },
-      { type: "Boutique / Eco Resorts", priceRange: "₹8,000–₹20,000/night", examples: ["Svasara Jungle Lodge", "The Sitar Beach Resort", "Evolve Back Coorg (pre/post trip)"], description: "Eco-luxe with yoga, Ayurveda, and immersive coastal Karnataka experiences." },
+      { type: "Boutique / Eco Resorts", priceRange: "₹8,000–₹20,000/night", examples: ["Svasara Jungle Lodge", "The Sitar Beach Resort"], description: "Eco-luxe with yoga, Ayurveda, and immersive coastal Karnataka experiences." },
     ],
     localTransport: [
       { mode: "Beach Trek (Walking)", cost: "Free", notes: "Om→Half Moon→Paradise Beach: 2h walk over clifftops — the most rewarding way to explore", available: true },
@@ -23016,7 +23016,7 @@ const DESTINATIONS_PART_1: Destination[] = [
     accommodation: [
       { type: "JLRDA Forest Lodges", priceRange: "₹2,500–₹6,000/night (incl. safaris)", examples: ["Jungle Lodges River Tern Lodge", "Kabini Forest Lodge"], description: "Government-run lodges inside the buffer zone. Safaris included. Book at junglelodges.com — sells out 90 days ahead. Best value-to-experience ratio in Indian wildlife." },
       { type: "Mid-Range Eco Resorts", priceRange: "₹6,000–₹15,000/night", examples: ["Kabini River Lodge", "Waterwoods Lodge", "Bison River Resort"], description: "Private resorts on the reservoir bank. Boat safaris, evening campfire, and excellent wildlife guides." },
-      { type: "Premium Wildlife Lodges", priceRange: "₹20,000–₹60,000/night", examples: ["Orange County Kabini", "Evolve Back Kuruba Safari Lodge", "Taj Kabini"], description: "Luxury tented camps and private villas with personal naturalist guides; photography hides and private boat safaris." },
+      { type: "Premium Wildlife Lodges", priceRange: "₹20,000–₹60,000/night", examples: ["Evolve Back Kuruba Safari Lodge", "Taj Kabini"], description: "Luxury tented camps and private villas with personal naturalist guides; photography hides and private boat safaris." },
     ],
     localTransport: [
       { mode: "Resort Jeep Safari", cost: "₹2,000–₹4,000 pp (shared)", notes: "Morning and evening safaris are mandatory booking — limited slots inside national park", available: true },

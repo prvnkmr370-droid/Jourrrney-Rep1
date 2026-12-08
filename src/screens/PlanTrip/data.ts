@@ -6,6 +6,7 @@
  * Wizard" simplifies trip planning to a single destination, no waypoints).
  */
 import { DESTINATIONS, type Destination } from "@/data/destinations";
+import { fromTravellersStart, placeStyleConfig, stayFor, stayName } from "./placeStyle";
 
 export type TravelStyle = "backpacker" | "comfortable" | "premium";
 
@@ -82,7 +83,7 @@ export const STYLE_CONFIGS: StyleConfig[] = [
     color: "#0D5C63",
     bg: "rgba(13,92,99,0.1)",
     transport: "Flight + Private Airport Transfer",
-    transportDetail: "Fly direct where possible. Pre-book private cab pickup from airport (₹1,500–3,000). Vistara or Air India for better in-flight service.",
+    transportDetail: "Fly direct where possible. Pre-book private cab pickup from airport (₹1,500–3,000).",
     stay: "4–5 Star Resort / Heritage Palace",
     stayDetail: "₹8,000–35,000/night. All-inclusive deals save money. Taj, Oberoi, CGH Earth, and Evolve Back group lead for immersive experiences.",
     local: "Private Chauffeur / Resort Vehicle",
@@ -92,7 +93,6 @@ export const STYLE_CONFIGS: StyleConfig[] = [
     bookingTips: [
       "Book premium properties 90+ days ahead — the best rooms and packages go first, especially during peak season",
       "Call hotels directly after online booking — often gives complimentary upgrades or early check-in",
-      "Vistara credit card gives lounge access and upgrade vouchers — valuable for frequent trips",
       "Resort packages (2-night / 3-night all-inclusive) usually save 20–30% vs booking components separately",
       "Pre-book all activities at premium lodges — private safaris, spa slots, and guided experiences sell out first",
     ],
@@ -197,6 +197,34 @@ export const PREFERENCES = [
   { id: "shopping", label: "Shopping" },
 ];
 
+type BudgetTier = StyleConfig["budgetTier"];
+const TIER_ORDER: BudgetTier[] = ["budget", "mid", "luxury"];
+
+/** The middle figure across every place in the app, for a spending level a place does not list. */
+function typicalBudget(tier: BudgetTier) {
+  const rows = DESTINATIONS.flatMap((d) => d.budgetBreakdown.filter((b) => b.tier === tier));
+  const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  return { perDayPerPerson: middle(rows.map((r) => r.perDayPerPerson)), food: middle(rows.map((r) => r.food)) };
+}
+
+/**
+ * A day's cost per person at a place. Many places list only one or two spending levels, and asking for
+ * a missing one used to crash the chat. A level above what the place lists uses the app's typical
+ * figure (never less than the place's own); a level below it uses the place's cheapest.
+ */
+export function budgetFor(dest: Destination, tier: BudgetTier): { perDayPerPerson: number; food: number } {
+  const rows = [...dest.budgetBreakdown].sort((a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier));
+  const own = rows.find((b) => b.tier === tier);
+  if (own) return own;
+  const cheaper = rows.filter((b) => TIER_ORDER.indexOf(b.tier) < TIER_ORDER.indexOf(tier)).pop();
+  if (!cheaper && rows[0]) return rows[0];
+  const typical = typicalBudget(tier);
+  return {
+    perDayPerPerson: Math.max(typical.perDayPerPerson, cheaper?.perDayPerPerson ?? 0),
+    food: Math.max(typical.food, cheaper?.food ?? 0),
+  };
+}
+
 export function generateItinerary(
   dest: Destination,
   days: number,
@@ -206,8 +234,8 @@ export function generateItinerary(
   origin: string,
   startDate: string | null,
 ): TripPlan {
-  const sc = STYLE_CONFIGS.find((s) => s.id === style)!;
-  const budgetBreak = dest.budgetBreakdown.find((b) => b.tier === sc.budgetTier) || dest.budgetBreakdown[1];
+  const sc = placeStyleConfig(dest, STYLE_CONFIGS.find((s) => s.id === style)!);
+  const budgetBreak = budgetFor(dest, sc.budgetTier);
   const dailyCost = budgetBreak.perDayPerPerson;
   const totalCost = dailyCost * days * people;
 
@@ -216,8 +244,7 @@ export function generateItinerary(
   const wantsWellness = prefs.includes("wellness");
   const wantsOffbeat = prefs.includes("offbeat");
 
-  const accIdx = style === "backpacker" ? 0 : style === "comfortable" ? 1 : Math.min(2, dest.accommodation.length - 1);
-  const acc = dest.accommodation[accIdx] || dest.accommodation[0];
+  const acc = stayFor(dest, style);
   const stayType = acc.type;
   const stayExample = acc.examples[0] || "Local Stay";
 
@@ -232,9 +259,9 @@ export function generateItinerary(
   const generated: GeneratedDay[] = base.map((d, i) => ({
     day: d.day,
     title: d.title,
-    morning: d.morning,
+    morning: fromTravellersStart(d.morning, origin),
     afternoon: d.afternoon,
-    evening: d.evening + (wantsFood ? ` Must-try tonight: ${dest.mustEat[i % dest.mustEat.length]}.` : ""),
+    evening: wantsFood ? `${d.evening.trim().replace(/([^.!?…])$/, "$1.")} Must-try tonight: ${dest.mustEat[i % dest.mustEat.length]}.` : d.evening,
     estimatedCost: Math.round(dailyCost * people * (0.85 + i * 0.05)),
     stay: stayExample,
     stayType,
@@ -336,7 +363,7 @@ export function generateItinerary(
     style === "backpacker"
       ? "Book IRCTC tickets 60 days ahead. Tatkal opens 1 day before — last resort at 30% premium."
       : style === "comfortable"
-        ? "Book hotel 2–3 weeks ahead. Mid-week flights are 15–20% cheaper."
+        ? "Book your stay 2–3 weeks ahead in the busy season."
         : "Book premium resorts 90 days ahead — best rooms and packages go first.",
     wantsFood ? `Must try: ${dest.mustEat.slice(0, 2).join(" and ")}` : `Pack: ${dest.packingTips[0]}`,
     dest.womenSafety.soloTips[0],
@@ -397,6 +424,8 @@ export function generateMultiLegItinerary(
     tripLegs.push({ destination: leg.destination, days: leg.days, startDay, endDay: dayOffset });
   });
 
+  const stays = legs.map((leg) => `${leg.destination.name}: ${stayName(leg.destination, sc)}`);
+
   return {
     planSource: "template",
     // First leg stands in for any code path that still reads
@@ -411,7 +440,8 @@ export function generateMultiLegItinerary(
     preferences: prefs,
     totalCost: legPlans.reduce((sum, lp) => sum + lp.totalCost, 0),
     itinerary: mergedItinerary,
-    styleConfig: sc,
+    // "Getting there" and "getting around" are the first stop's; "where to stay" names each stop's.
+    styleConfig: { ...legPlans[0].styleConfig, stay: stays.join(" · ") },
     transportReco: legPlans.map((lp, i) => `${legs[i].destination.name}: ${lp.transportReco}`).join(" · Then: "),
     stayReco: legPlans.map((lp, i) => `${legs[i].destination.name}: ${lp.stayReco}`).join(" · Then: "),
     localTransportReco: legPlans[0].localTransportReco,

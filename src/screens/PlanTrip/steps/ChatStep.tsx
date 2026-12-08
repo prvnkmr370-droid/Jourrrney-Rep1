@@ -47,7 +47,7 @@ import { useOriginStore } from "@/store/useOriginStore";
 import { useThemeColors, useResolvedScheme } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 import { getTabBarFootprint } from "@/components/BottomTabBar";
-import { STYLE_CONFIGS, type TravelStyle } from "../data";
+import { STYLE_CONFIGS, budgetFor, type TravelStyle } from "../data";
 import { parseTripMessage, parseMultiDestinationMessage, extractDays, wordToNumber, MAX_TRIP_DAYS, SUGGESTED_DESTINATIONS, type TripSegment } from "../parseTripMessage";
 import { parseParty, partyLong, partyShort, CHILD_PRICE_NOTE } from "../travellers";
 import { tryParseTripIntent } from "../aiIntent";
@@ -1002,7 +1002,7 @@ export default function ChatStep({ onBack, originCity, preselectedDestination, o
     people && style
       ? legs.reduce((sum, l) => {
           const tier = STYLE_CONFIGS.find((s) => s.id === style)!.budgetTier;
-          const per = (l.destination.budgetBreakdown.find((b) => b.tier === tier) ?? l.destination.budgetBreakdown[1]).perDayPerPerson;
+          const per = budgetFor(l.destination, tier).perDayPerPerson;
           return sum + per * (l.days ?? 0) * people;
         }, 0)
       : 0;

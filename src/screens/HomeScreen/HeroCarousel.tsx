@@ -23,6 +23,7 @@ import Animated, { useSharedValue, useAnimatedStyle, withTiming } from "react-na
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DESTINATIONS, type Destination } from "@/data/destinations";
 import { findLiveMatches, resolveUnambiguousMatch, matchNonIndiaPlace } from "@/data/matchDestination";
+import { runNearSearch } from "@/data/nearSearch";
 import { useRecentSearchesStore } from "@/store/useRecentSearchesStore";
 import { CompassMark } from "@/components/JourrrneyLogo";
 import { useThemeColors } from "@/theme/useThemeColors";
@@ -84,6 +85,8 @@ export default function HeroCarousel({ onDestinationSelect }: Props) {
     [query, inputFocused, recentIds],
   );
   const showSuggestions = inputFocused && query.trim().length > 0;
+  // "waterfalls near Bangalore" has no name suggestions; say that pressing search will answer it.
+  const near = useMemo(() => (inputFocused ? runNearSearch(query) : null), [query, inputFocused]);
 
   const selectSuggestion = (d: Destination) => {
     addSearch(query, d.id);
@@ -108,7 +111,7 @@ export default function HeroCarousel({ onDestinationSelect }: Props) {
     // A known non-India place must skip matching entirely — see
     // matchNonIndiaPlace's doc comment — and fall through to the Search
     // tab, which shows the "we're India-only" message for it.
-    const target = matchNonIndiaPlace(q) ? null : resolveUnambiguousMatch(q);
+    const target = matchNonIndiaPlace(q) || runNearSearch(q) ? null : resolveUnambiguousMatch(q);
     if (target) {
       addSearch(q, target.id);
       setQuery("");
@@ -180,6 +183,8 @@ export default function HeroCarousel({ onDestinationSelect }: Props) {
             shortcut, offset left to clear it. */}
         <Pressable
           onPress={() => router.push("/(tabs)/safety")}
+          accessibilityRole="button"
+          accessibilityLabel="SOS and help"
           style={{
             width: 36, height: 36, borderRadius: 18,
             backgroundColor: "rgba(255,255,255,0.15)",
@@ -314,7 +319,9 @@ export default function HeroCarousel({ onDestinationSelect }: Props) {
           ) : (
             <View style={{ padding: 14 }}>
               <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: c.textSecondary }}>
-                No matches yet — keep typing, or hit search to browse all destinations.
+                {near
+                  ? `Press search to see: ${near.title}.`
+                  : "No matching place name. Press search, or try “waterfalls near Bangalore”."}
               </Text>
             </View>
           )}

@@ -79,7 +79,7 @@ export default function SafetyGuardSetup({ onBack }: Props) {
         </Pressable>
         <Text accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT} style={{ flex: 1, fontFamily: "Poppins_700Bold", fontSize: 18, color: c.textPrimary }}>Emergency contacts</Text>
       </View>
-      <Text maxFontSizeMultiplier={MAX_FONT} style={regular}>Saved on this phone only. They are not sent to Jourrrney. To use SOS, hold the button on the Comfort Index tab.</Text>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={regular}>Saved on this phone only. They are not sent to Jourrrney. To use SOS, hold the button on the SOS & Help tab.</Text>
 
       <Label c={c}>{`WHO GETS THE MESSAGE (${contacts.length} OF ${MAX_CONTACTS})`}</Label>
       {saveFailed && (

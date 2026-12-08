@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ArrowLeft, Search, X } from "lucide-react-native";
 import { DESTINATIONS, type Destination } from "@/data/destinations";
 import { findLiveMatches, resolveUnambiguousMatch, matchNonIndiaPlace } from "@/data/matchDestination";
+import { runNearSearch } from "@/data/nearSearch";
 import { useRecentSearchesStore } from "@/store/useRecentSearchesStore";
 import { useThemeColors } from "@/theme/useThemeColors";
 
@@ -66,10 +67,14 @@ export default function SearchResults({ onSelectDestination, initialQuery }: Pro
   // matching and show an explicit message instead of silently falling
   // back to "Popular Searches".
   const nonIndiaPlace = useMemo(() => matchNonIndiaPlace(query), [query]);
+  // "waterfalls near Bangalore" and the like are not place names — see nearSearch.ts.
+  const near = useMemo(() => runNearSearch(query), [query]);
   const liveMatches = useMemo(
-    () => (nonIndiaPlace ? [] : findLiveMatches(query, LIVE_RESULTS, recentIds)),
-    [query, recentIds, nonIndiaPlace],
+    () => (nonIndiaPlace || near ? [] : findLiveMatches(query, LIVE_RESULTS, recentIds)),
+    [query, recentIds, nonIndiaPlace, near],
   );
+  const stillTyping = /\b(near|nearby|around|close|close to|in)$/i.test(query.trim());
+  const nothingFound = query.trim().length >= 3 && !stillTyping && !near && !nonIndiaPlace && liveMatches.length === 0;
 
   // Hitting search/enter on a query that clearly means one destination
   // (an exact name/state match, like "Arunachal Pradesh", or a query with
@@ -78,7 +83,7 @@ export default function SearchResults({ onSelectDestination, initialQuery }: Pro
   // they've already effectively narrowed to one result. An ambiguous
   // multi-match query is left as a list rather than guessing.
   const handleSubmit = () => {
-    if (nonIndiaPlace) return;
+    if (nonIndiaPlace || near) return;
     const target = resolveUnambiguousMatch(query);
     if (target) handleSearchSelect(target);
   };
@@ -152,6 +157,33 @@ export default function SearchResults({ onSelectDestination, initialQuery }: Pro
               <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 13, color: c.textPrimary, lineHeight: 19 }}>
                 We're currently focused on destinations within India — happy to help you find a trip anywhere in India though!
               </Text>
+            </View>
+          )}
+          {nothingFound && (
+            <View accessibilityLiveRegion="polite" style={{ backgroundColor: c.surfaceAlt, borderRadius: 14, padding: 14, marginBottom: 20 }}>
+              <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 14, color: c.textPrimary, marginBottom: 4 }}>
+                Nothing found for “{query.trim()}”
+              </Text>
+              <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 13, color: c.textSecondary, lineHeight: 19 }}>
+                Try a place name or a state, or something like “waterfalls near Bangalore”.
+              </Text>
+            </View>
+          )}
+          {near && (
+            <View style={{ gap: 10, marginBottom: 20 }}>
+              <View accessibilityLiveRegion="polite">
+                <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 15, color: c.textPrimary }}>{near.title}</Text>
+                <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: c.textSecondary, lineHeight: 18 }}>{near.note}</Text>
+              </View>
+              {near.results.map(({ destination, caption }) => (
+                <DestinationCard key={destination.id} destination={destination} caption={caption} onPress={() => handleSearchSelect(destination)} layout="row" compact />
+              ))}
+              {near.others.length > 0 && (
+                <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 12, color: c.textSecondary, marginTop: 6 }}>{near.othersTitle}</Text>
+              )}
+              {near.others.map((d) => (
+                <DestinationCard key={d.id} destination={d} onPress={() => handleSearchSelect(d)} layout="row" compact />
+              ))}
             </View>
           )}
           {liveMatches.length > 0 && (

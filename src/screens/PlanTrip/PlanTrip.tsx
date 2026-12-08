@@ -16,7 +16,7 @@ import { useOriginStore } from "@/store/useOriginStore";
 import { useProfileStore } from "@/store/useProfileStore";
 import { useAiAccessStore } from "@/store/useAiAccessStore";
 import { useTripDraftStore, type TripDraft } from "@/store/useTripDraftStore";
-import { STYLE_CONFIGS, generateItinerary, generateMultiLegItinerary, type GeneratedDay, type TravelStyle, type TripPlan } from "./data";
+import { STYLE_CONFIGS, budgetFor, generateItinerary, generateMultiLegItinerary, type GeneratedDay, type TravelStyle, type TripPlan } from "./data";
 import { MAX_TRIP_DAYS } from "./parseTripMessage";
 import { tryGenerateAiItinerary } from "./aiPlan";
 import { newId } from "@/utils/deviceId";
@@ -139,7 +139,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
       // Single destination — unchanged from before this trip supported
       // multiple legs at all.
       const { destination, days } = legs[0];
-      const budget = destination.budgetBreakdown.find((b) => b.tier === sc.budgetTier) ?? destination.budgetBreakdown[1];
+      const budget = budgetFor(destination, sc.budgetTier);
       const templatePlan = generateItinerary(destination, days, people, style, prefs, originCity, startDate);
 
       const [aiResult] = await Promise.all([
@@ -187,7 +187,7 @@ export default function PlanTrip({ preselectedId, onBack, tabBarHeight = 0 }: Pr
     const [aiResults] = await Promise.all([
       Promise.all(
         legs.map((leg) => {
-          const budget = leg.destination.budgetBreakdown.find((b) => b.tier === sc.budgetTier) ?? leg.destination.budgetBreakdown[1];
+          const budget = budgetFor(leg.destination, sc.budgetTier);
           return tryGenerateAiItinerary(leg.destination, sc, leg.days, people, prefs, originCity, startDate, budget.perDayPerPerson, undefined, promptId);
         }),
       ),

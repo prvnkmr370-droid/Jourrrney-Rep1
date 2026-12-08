@@ -7,6 +7,7 @@
  */
 import { DESTINATIONS } from "@/data/destinations";
 import { STYLE_CONFIGS, type TripPlan, type TripLeg } from "./data";
+import { placeStyleConfig, stayName } from "./placeStyle";
 
 export type SerializedPlan = Omit<TripPlan, "destination" | "styleConfig" | "legs"> & {
   destinationId: string;
@@ -25,8 +26,8 @@ export function serializePlan(plan: TripPlan): SerializedPlan {
 export function deserializePlan(saved: SerializedPlan): TripPlan | null {
   const { destinationId, legs, ...rest } = saved;
   const destination = DESTINATIONS.find((d) => d.id === destinationId);
-  const styleConfig = STYLE_CONFIGS.find((sc) => sc.id === rest.style);
-  if (!destination || !styleConfig) return null;
+  const base = STYLE_CONFIGS.find((sc) => sc.id === rest.style);
+  if (!destination || !base) return null;
 
   let rebuiltLegs: TripLeg[] | undefined;
   if (legs) {
@@ -39,5 +40,9 @@ export function deserializePlan(saved: SerializedPlan): TripPlan | null {
   }
   // Trips saved by an earlier version carry a score line from the old typed-in numbers; those are no longer shown.
   const tips = rest.tips.filter((tip) => !/^comfort index:/i.test(tip));
+  const styleConfig = placeStyleConfig(destination, base);
+  if (rebuiltLegs) {
+    styleConfig.stay = rebuiltLegs.map((l) => `${l.destination.name}: ${stayName(l.destination, base)}`).join(" · ");
+  }
   return { ...rest, tips, destination, styleConfig, legs: rebuiltLegs };
 }
