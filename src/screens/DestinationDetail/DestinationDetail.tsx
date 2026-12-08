@@ -20,6 +20,7 @@ import type { Destination } from "@/data/destinations";
 import { useFavourites } from "@/hooks/useFavourites";
 import SignInToSaveSheet from "@/components/SignInToSaveSheet";
 import { PlaceRatingCard, RatingLine } from "@/components/ratings/PlaceRating";
+import TravellerPhotos from "@/components/photos/TravellerPhotos";
 import { QuickFacts, AddressRow, ExploreRows, type HubTarget } from "./HubSections";
 import { placeAddress, directionsUrl } from "@/utils/placeAddress";
 import { useRecentlyViewedStore } from "@/store/useRecentlyViewedStore";
@@ -442,6 +443,8 @@ export default function DestinationDetail({ destination: d, onBack, onPlanTrip }
             It is plain content, always visible: "Show less" folds only the
             description and the highlights, never this. */}
         <OverviewTab destination={d} />
+        {/* Photos from travellers, each approved by a moderator first, and the button to add one. */}
+        <TravellerPhotos placeId={d.id} placeName={placeName} onMessage={showToast} />
         {/* How to get there follows Places Near: the ways to reach the place, written out,
             and a button to the route planner page (which asks where you are starting from). */}
         <HowToGetThere destination={d} onOpenPlanner={() => openPage("reach")} />

@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useProfileStore, SOCIAL_NAME, type SocialProvider } from "@/store/useProfileStore";
 import { useTripDraftStore, tripDraftReady } from "@/store/useTripDraftStore";
 import { useRatingsStore, ratingsReady } from "@/store/useRatingsStore";
+import { usePhotosStore, photosReady } from "@/store/usePhotosStore";
 import { useThemeColors } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 
@@ -58,9 +59,9 @@ export default function AuthReturnRoute() {
         }
         // Back to the planner when a trip is waiting there (the app may have been restarted while the browser was
         // open, so wait for the saved trip to be read back first); otherwise the usual place.
-        await Promise.all([tripDraftReady, ratingsReady]);
-        // Stars waiting on a place page come first: tapping them was the last thing the person did.
-        router.replace((useRatingsStore.getState().pendingRoute() ?? useTripDraftStore.getState().resumeRoute() ?? "/(tabs)") as never);
+        await Promise.all([tripDraftReady, ratingsReady, photosReady]);
+        // Stars or a photo waiting on a place page come first: that was the last thing the person did.
+        router.replace((useRatingsStore.getState().pendingRoute() ?? usePhotosStore.getState().pendingRoute() ?? useTripDraftStore.getState().resumeRoute() ?? "/(tabs)") as never);
       });
     } else if (error !== undefined || code !== undefined) {
       started.current = true;

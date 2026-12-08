@@ -60,7 +60,7 @@ export default function DeleteAccountSheet({ visible, onClose, onDeleted }: Prop
                 Your account has been deleted
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={body}>
-                Your email address, name, profile details and trip-planning history were removed from our server. Thank you for trying Jourrrney.
+                Your email address, name, profile details, trip-planning history, reviews and photos were removed from our server. Thank you for trying Jourrrney.
               </Text>
               <Pressable
                 onPress={finish}
@@ -77,7 +77,7 @@ export default function DeleteAccountSheet({ visible, onClose, onDeleted }: Prop
                 Delete your account?
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={body}>
-                This permanently deletes your account, your profile details and your trip-planning history with Tia from our server. It can't be undone.
+                This permanently deletes your account, your profile details, your trip-planning history with Tia, your reviews and your photos from our server. It can't be undone.
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={{ ...body, color: c.textSecondary }}>
                 Places you hearted and trips you saved are only on this phone, so they stay here until you remove the app.

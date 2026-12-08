@@ -12,6 +12,8 @@ I have not seen the live forms, so a question may be worded differently. **[NEED
 2. **Reviews** (star ratings and comfort questions) are live on the server. On public launch day, set
    `RATINGS_START_DATE` on Render so testers' reviews stop counting.
 3. **Privacy and delete-account pages** are live (dated 29 November 2026).
+4. **Traveller photos** (built 8 December 2026, not switched on yet). The photo rows below apply once they are:
+   deploy the server first so the privacy page and Terms mention them, then answer the forms again.
 
 ## Privacy policy
 
@@ -38,7 +40,7 @@ Type both there yourself, from your Passwords app. Never send them to me. Then p
 ```
 Most of Jourrrney works without signing in: browsing and searching places, every destination page, and trip planning without AI.
 
-Signing in unlocks Tia's AI answers, AI trip plans, photo suggestions, the Report button on AI replies, reviewing places (stars and comfort questions) and saving favourite places.
+Signing in unlocks Tia's AI answers, AI trip plans, photo suggestions, the Report button on AI replies, reviewing places (stars and comfort questions), adding a photo to a place and saving favourite places.
 
 To sign in:
 1. If the app opens on "Sign in or create an account", go straight to step 3.
@@ -49,6 +51,8 @@ To sign in:
 To try the AI: open the Plan Trip tab, type "a quiet hill station for a family in March" and send it.
 To report an AI reply: tap "Report" under the reply.
 To try a review: open any place and tap a star under its photo.
+To add a photo: open any place, scroll to "Traveller photos" and tap "Add your photo". Our moderator checks each photo before anyone else sees it.
+To report a photo or hide a person: tap their photo, then "Report" or "Hide photos from".
 The first AI answer can take up to a minute while the server starts.
 To delete the account: Profile > Settings > Delete my account.
 ```
@@ -67,7 +71,7 @@ social apps. Answer truthfully:
 | Bad language | No |
 | Gambling | No |
 | Alcohol, tobacco or drugs | The guide mentions alcohol in passing (for example wineries and local drinks). Answer yes to "references", no to promotion or sales |
-| Users talking to each other or sharing content with each other | No. People give star ratings and one-tap answers about places (no typed text), and others see only totals |
+| Users talking to each other or sharing content with each other | **Yes: sharing.** People can add photos of places, shown to others with their first name only after a moderator approves them. No messaging or comments. Photos and people can be reported, and a person's photos hidden |
 | Sharing a user's location with other users | No in-app sharing. SOS only writes the location into a text message that the person sends from their own phone |
 | Buying digital goods | No |
 | Unrestricted web browsing | No |
@@ -115,7 +119,7 @@ Companies that only work for you (Render, Resend, Expo, Backblaze) do not count 
 | Personal info > Other info (bio, languages, where you live, 18+ confirmation, and, if chosen in a review, "I'm a woman") | Yes | No | Optional | App functionality, Account management |
 | Location > Approximate location | Yes, processed ephemerally | No | Optional | App functionality |
 | Location > Precise location | Yes, processed ephemerally | No | Optional | App functionality |
-| Photos and videos > Photos | Yes | **Yes** | Optional | App functionality |
+| Photos and videos > Photos (photos sent to Tia; photos added to a place, which we keep) | Yes | **Yes** | Optional | App functionality |
 | Messages > Other in-app messages (what is typed to Tia) | Yes | **Yes** | Optional | App functionality, Personalisation |
 | App activity > In-app search history (saved questions and route lookups) | Yes | **Yes** | Optional | App functionality, Personalisation |
 | App activity > Other user-generated content (reports, profile text, star ratings and comfort answers) | Yes | No | Optional | App functionality; Fraud prevention, security and compliance |
@@ -131,6 +135,8 @@ stay on the phone.
 
 - **Shared = Yes for Tia's messages, search history and photos:** Google's free AI tier may use them for its own products.
   With paid Gemini billing these could become "No".
+- **Traveller photos** are kept by us and shown to other users at the person's own request. The processed copy has no
+  location data. "Processed ephemerally" stays **No**.
 - **Location:** the app keeps your position on the phone. The phone's own address lookup, a ride app you tap, and the
   people you text with SOS receive it (SOS is something the person does themselves). Google's page does not say how to treat the phone's lookup, so declaring it is the safer choice.
 - **Device ID and crash logs:** these follow Expo's published guidance for its update service.
