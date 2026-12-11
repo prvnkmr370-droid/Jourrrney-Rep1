@@ -15,6 +15,7 @@ import ContactSheet, { type ContactDraft } from "@/components/safety/ContactShee
 import { buildSosMessage, DEFAULT_SOS_MESSAGE, MAX_CONTACTS, MAX_MESSAGE_CHARS, showPhone } from "@/utils/sos";
 import { getSosFix } from "@/utils/sosLocation";
 import { openSosText } from "@/utils/sendSos";
+import { medicalLineForSos } from "@/store/useMedicalInfoStore";
 
 const MAX_FONT = 1.3;
 
@@ -60,7 +61,7 @@ export default function SafetyGuardSetup({ onBack }: Props) {
     if (test === "working" || contacts.length === 0) return;
     setTest("working");
     const fix = await getSosFix();
-    const opened = await openSosText(contacts.map((person) => person.phone), buildSosMessage({ message, fix, now: Date.now(), test: true }));
+    const opened = await openSosText(contacts.map((person) => person.phone), buildSosMessage({ message, fix, now: Date.now(), test: true, medical: medicalLineForSos() }));
     setTest(opened ? "opened" : "failed");
   };
 
@@ -79,7 +80,7 @@ export default function SafetyGuardSetup({ onBack }: Props) {
         </Pressable>
         <Text accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT} style={{ flex: 1, fontFamily: "Poppins_700Bold", fontSize: 18, color: c.textPrimary }}>Emergency contacts</Text>
       </View>
-      <Text maxFontSizeMultiplier={MAX_FONT} style={regular}>Saved on this phone only. They are not sent to Jourrrney. To use SOS, hold the button on the SOS & Help tab.</Text>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={regular}>Saved on this phone only. They are not sent to Jourrrney. To use SOS, hold the button on the SOS & Help page (the red card on Home).</Text>
 
       <Label c={c}>{`WHO GETS THE MESSAGE (${contacts.length} OF ${MAX_CONTACTS})`}</Label>
       {saveFailed && (

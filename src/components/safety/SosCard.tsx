@@ -1,5 +1,5 @@
 /**
- * The SOS button at the top of the Comfort Index (safety) tab. Holding it for two seconds opens a ready-written text to the person's
+ * The SOS button on the SOS & Help page (the red card on Home). Holding it for two seconds opens a ready-written text to the person's
  * emergency contacts, with their location; they tap Send in their own messaging app. A short tap does nothing but
  * explain, so it can't go off in a pocket. "Call 112" is always beside it. See utils/sos.ts.
  */
@@ -8,6 +8,8 @@ import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, Linking,
 import { useThemeColors } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 import { useSafetyGuardStore } from "@/store/useSafetyGuardStore";
+import { medicalInfoReady, medicalLineForSos, useMedicalInfoStore } from "@/store/useMedicalInfoStore";
+import { isMedicalInfoEmpty } from "@/utils/medicalInfo";
 import { buildSosMessage, EMERGENCY_NUMBER, type SosFix } from "@/utils/sos";
 import { getSosFix } from "@/utils/sosLocation";
 import { openSosText } from "@/utils/sendSos";
@@ -27,6 +29,7 @@ export default function SosCard({ onManageContacts }: { onManageContacts: () => 
   const c = useThemeColors();
   const count = useSafetyGuardStore((s) => s.contacts.length);
   const hydrated = useSafetyGuardStore((s) => s.hydrated);
+  const withMedical = useMedicalInfoStore((s) => s.includeInSos && !isMedicalInfoEmpty(s.info));
   const [phase, setPhase] = useState<Phase>("idle");
   const progress = useRef(new Animated.Value(0)).current;
   const pendingFix = useRef<Promise<SosFix | null> | null>(null);
@@ -53,7 +56,9 @@ export default function SosCard({ onManageContacts }: { onManageContacts: () => 
     try {
       const fix = await (pendingFix.current ?? getSosFix());
       const { contacts, message } = useSafetyGuardStore.getState();
-      const opened = await openSosText(contacts.map((person) => person.phone), buildSosMessage({ message, fix, now: Date.now() }));
+      // The saved medical info is read from the phone's storage; wait for it, but never hold an SOS up for more than a moment.
+      await Promise.race([medicalInfoReady, new Promise((resolve) => setTimeout(resolve, 1000))]);
+      const opened = await openSosText(contacts.map((person) => person.phone), buildSosMessage({ message, fix, now: Date.now(), medical: medicalLineForSos() }));
       setPhase(opened ? "opened" : "failed");
     } finally {
       pendingFix.current = null;
@@ -75,7 +80,7 @@ export default function SosCard({ onManageContacts }: { onManageContacts: () => 
   };
 
   const title = !hydrated ? "Loading your contacts…" : count === 0 ? "Add a contact to use SOS" : `Alert your ${count} emergency contact${count === 1 ? "" : "s"}`;
-  const explain = count === 0 ? "SOS writes a text to the people you choose, with your location. You tap Send." : "Opens a ready-written text with your location. You tap Send.";
+  const explain = count === 0 ? "SOS writes a text to the people you choose, with your location. You tap Send." : `Opens a ready-written text with your location${withMedical ? " and medical info" : ""}. You tap Send.`;
   const status: Record<Exclude<Phase, "idle">, string> = {
     tooShort: "Keep holding for 2 seconds.",
     working: "Getting your location…",

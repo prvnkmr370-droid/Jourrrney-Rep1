@@ -79,11 +79,18 @@ function accuracyText(metres: number | null): string {
 
 export const mapLink = (fix: { latitude: number; longitude: number }) => `https://maps.google.com/?q=${fix.latitude.toFixed(5)},${fix.longitude.toFixed(5)}`;
 
-export function buildSosMessage({ message, fix, now, test = false }: { message: string; fix: SosFix | null; now: number; test?: boolean }): string {
+/** `medical` is the person's optional medical line (see medicalSosLine), written after the location. */
+export function buildSosMessage({ message, fix, now, test = false, medical = "" }: { message: string; fix: SosFix | null; now: number; test?: boolean; medical?: string }): string {
   const lines = test ? ["TEST, no emergency. This is how my SOS message will look:"] : [];
   lines.push(message.trim() || DEFAULT_SOS_MESSAGE);
   if (fix) lines.push(`${fix.fresh ? "My location" : "My last known location,"} ${whenText(fix.timestamp, now)}${accuracyText(fix.accuracy)}:`, mapLink(fix));
   else lines.push("I couldn't add my location.");
+  if (medical.trim()) lines.push(medical.trim());
   lines.push("Sent from Jourrrney");
   return lines.join("\n");
+}
+
+/** The text for "Share my location" on the SOS & Help page: no emergency wording, just where the person is. */
+export function buildShareLocationMessage({ fix, now }: { fix: SosFix; now: number }): string {
+  return [`${fix.fresh ? "My location" : "My last known location,"} ${whenText(fix.timestamp, now)}${accuracyText(fix.accuracy)}:`, mapLink(fix), "Sent from Jourrrney"].join("\n");
 }

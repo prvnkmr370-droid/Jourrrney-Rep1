@@ -28,6 +28,7 @@ import GuideTabs, { extraTabInfo, GuideWay } from "./tabs/how-to-reach/GuideTabs
 import { estimateRouteInfoLocally } from "./tabs/how-to-reach/localRouteEstimate";
 import type { RouteInfoResult } from "./tabs/how-to-reach/routeInfo";
 import OriginPicker, { shortCity } from "./OriginPicker";
+import RemoteAccessCard from "./RemoteAccessCard";
 import { useThemeColors } from "@/theme/useThemeColors";
 import { withOpacity } from "@/components/withOpacity";
 
@@ -157,6 +158,8 @@ export default function HowToGetThere({ destination: d, onOpenPlanner }: { desti
       <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 19, color: c.textSecondary, paddingHorizontal: 20, marginTop: 2, marginBottom: 12 }}>
         {gateways ? "Pick how you'll travel. We show the nearest place to book to, then the short transfer." : "Pick how you'll travel. One tap switches between them."}
       </Text>
+
+      <RemoteAccessCard destId={d.id} state={d.state} />
 
       <View style={{ marginHorizontal: 16 }}>
         {gateways ? (

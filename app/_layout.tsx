@@ -106,6 +106,7 @@ export default function RootLayout() {
           <Stack.Screen name="review/[id]" options={{ presentation: "card" }} />
           <Stack.Screen name="safety/travel-safe-steps" options={{ presentation: "card" }} />
           <Stack.Screen name="safety/trip-prep" options={{ presentation: "card" }} />
+          <Stack.Screen name="safety/sos-help" options={{ presentation: "card" }} />
         </Stack>
         {/* "An update is ready": offered over the app, never blocking it. */}
         <UpdateNotice />

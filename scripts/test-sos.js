@@ -24,6 +24,7 @@ function load(file, stubs = {}) {
     }
     if (name === "zustand") return require("zustand");
     if (name === "./sos" || name === "@/utils/sos") return load("utils/sos.ts");
+    if (name === "@/utils/medicalInfo") return load("utils/medicalInfo.ts");
     throw new Error(`no stand-in for ${name}`);
   };
   new Function("module", "exports", "require", js)(module, module.exports, need);
@@ -31,6 +32,7 @@ function load(file, stubs = {}) {
 }
 
 const sos = load("utils/sos.ts");
+const medical = load("utils/medicalInfo.ts");
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const never = () => new Promise(() => {});
 const NOW = new Date(2026, 10, 28, 18, 42).getTime();
@@ -79,6 +81,35 @@ check("message: without a position it says so; a test is marked", () => {
   assert.match(text, /I couldn't add my location\./);
   assert.doesNotMatch(text, /maps\.google/);
   assert.doesNotMatch(sos.buildSosMessage({ message: "", fix: { ...fix, accuracy: null }, now: NOW }), /within/);
+});
+
+check("share location: only where I am, no emergency words", () => {
+  assert.equal(
+    sos.buildShareLocationMessage({ fix, now: NOW }),
+    "My location at 6:42 PM (within 20 m):\nhttps://maps.google.com/?q=12.42370,75.73820\nSent from Jourrrney",
+  );
+  const old = { ...fix, fresh: false, accuracy: null, timestamp: new Date(2026, 10, 27, 0, 5).getTime() };
+  const text = sos.buildShareLocationMessage({ fix: old, now: NOW });
+  assert.match(text, /^My last known location, on 27 Nov at 12:05 AM:\n/);
+  assert.doesNotMatch(text, /need help|within/);
+});
+
+check("medical line: most urgent first, one line, plain characters", () => {
+  const full = { bloodGroup: "O+", allergies: "Penicillin,\npeanuts.", medicines: "Salbutamol  twice a day", conditions: "Asthma" };
+  assert.equal(medical.medicalSosLine(full), "My medical info: Blood group O+; Allergies: Penicillin, peanuts; Conditions: Asthma; Medicines: Salbutamol twice a day");
+  assert.equal(medical.medicalSosLine({ bloodGroup: "", allergies: "", medicines: "", conditions: "" }), "");
+  assert.equal(medical.medicalSosLine({ bloodGroup: "AB-", allergies: " ", medicines: "", conditions: "" }), "My medical info: Blood group AB-");
+  const long = medical.medicalSosLine({ bloodGroup: "", allergies: "x".repeat(150), medicines: "", conditions: "" });
+  assert.equal(long, `My medical info: Allergies: ${"x".repeat(77)}...`);
+  assert.match(long, /^[\x20-\x7E]+$/, "only plain characters, so it stays a normal text message");
+});
+
+check("message: the medical line goes after the location and before the sign-off, only when given", () => {
+  const line = "My medical info: Blood group O+";
+  const text = sos.buildSosMessage({ message: "", fix, now: NOW, medical: line });
+  assert.equal(text, `I need help. Please call me.\nMy location at 6:42 PM (within 20 m):\nhttps://maps.google.com/?q=12.42370,75.73820\n${line}\nSent from Jourrrney`);
+  assert.equal(sos.buildSosMessage({ message: "", fix, now: NOW, medical: "  " }), sos.buildSosMessage({ message: "", fix, now: NOW }));
+  assert.match(sos.buildSosMessage({ message: "", fix: null, now: NOW, medical: line }), /I couldn't add my location\.\nMy medical info: Blood group O\+\nSent from/);
 });
 
 const position = (latitude, timestamp = NOW) => ({ coords: { latitude, longitude: 75, accuracy: 10 }, timestamp });
@@ -187,6 +218,59 @@ check("saving: damaged or odd saved data is ignored, and a failed save is report
   failing.getState().saveContact({ name: "Asha", phone: "9000000001" });
   await wait(10);
   assert.equal(failing.getState().saveFailed, true);
+});
+
+/** A fresh start of the app's medical-info store over the given "phone storage". */
+async function startMedical(disk) {
+  const storage = {
+    readJson: async (key) => (disk.has(key) ? JSON.parse(disk.get(key)) : null),
+    writeJson: async (key, value) => { disk.set(key, JSON.stringify(value)); return true; },
+  };
+  const mod = load("store/useMedicalInfoStore.ts", { "./deviceStorage": storage });
+  await mod.medicalInfoReady;
+  return mod;
+}
+
+check("medical store: the SOS option starts off, needs something saved, and is remembered", async () => {
+  const disk = new Map();
+  let mod = await startMedical(disk);
+  const store = mod.useMedicalInfoStore;
+  assert.equal(store.getState().includeInSos, false);
+  assert.equal(disk.size, 0, "starting writes nothing");
+  store.getState().setIncludeInSos(true);
+  assert.equal(store.getState().includeInSos, false, "nothing saved yet, so it cannot be turned on");
+  assert.equal(mod.medicalLineForSos(), "");
+  store.getState().save({ bloodGroup: "O+", allergies: "Penicillin", medicines: "", conditions: "" });
+  assert.equal(store.getState().includeInSos, false, "saving does not turn it on");
+  assert.equal(mod.medicalLineForSos(), "", "off means nothing is added");
+  store.getState().setIncludeInSos(true);
+  assert.equal(mod.medicalLineForSos(), "My medical info: Blood group O+; Allergies: Penicillin");
+  await wait(10);
+  mod = await startMedical(disk);
+  assert.equal(mod.useMedicalInfoStore.getState().includeInSos, true, "survives closing the app");
+  assert.equal(mod.medicalLineForSos(), "My medical info: Blood group O+; Allergies: Penicillin");
+  mod.useMedicalInfoStore.getState().save({ bloodGroup: "", allergies: "", medicines: "", conditions: "" });
+  assert.equal(mod.useMedicalInfoStore.getState().includeInSos, false, "emptying the details turns it off");
+  mod.useMedicalInfoStore.getState().save({ bloodGroup: "A+", allergies: "", medicines: "", conditions: "" });
+  mod.useMedicalInfoStore.getState().setIncludeInSos(true);
+  mod.useMedicalInfoStore.getState().clear();
+  assert.equal(mod.useMedicalInfoStore.getState().includeInSos, false, "deleting turns it off");
+  await wait(10);
+  mod = await startMedical(disk);
+  assert.equal(mod.useMedicalInfoStore.getState().includeInSos, false);
+  assert.equal(mod.medicalLineForSos(), "");
+});
+
+check("medical store: details saved by the first version load with the option off; odd data is ignored", async () => {
+  const older = new Map([["journey-medical", JSON.stringify({ bloodGroup: "B+", allergies: "Dust", medicines: "", conditions: "" })]]);
+  const mod = await startMedical(older);
+  assert.equal(mod.useMedicalInfoStore.getState().info.bloodGroup, "B+");
+  assert.equal(mod.useMedicalInfoStore.getState().includeInSos, false);
+  const odd = await startMedical(new Map([["journey-medical", JSON.stringify({ bloodGroup: "Z", includeInSos: true })]]));
+  assert.equal(odd.useMedicalInfoStore.getState().includeInSos, false, "on, but nothing valid saved: stays off");
+  assert.equal(odd.medicalLineForSos(), "");
+  const text = await startMedical(new Map([["journey-medical", '"nonsense"']]));
+  assert.equal(text.useMedicalInfoStore.getState().includeInSos, false);
 });
 
 (async () => {

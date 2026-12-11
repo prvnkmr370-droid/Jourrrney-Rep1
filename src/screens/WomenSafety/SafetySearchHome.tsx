@@ -12,17 +12,15 @@ import { useRatingsStore } from "@/store/useRatingsStore";
 import { findLiveMatches, matchNonIndiaPlace } from "@/data/matchDestination";
 import { withOpacity } from "@/components/withOpacity";
 import { useThemeColors } from "@/theme/useThemeColors";
-import SosCard from "@/components/safety/SosCard";
 
 interface Props {
   onSelectDestination: (d: Destination) => void;
   onTravelSafeSteps: () => void;
   onTripPrep: () => void;
-  onEmergencyContacts: () => void;
   tabBarHeight?: number;
 }
 
-export default function SafetySearchHome({ onSelectDestination, onTravelSafeSteps, onTripPrep, onEmergencyContacts, tabBarHeight = 0 }: Props) {
+export default function SafetySearchHome({ onSelectDestination, onTravelSafeSteps, onTripPrep, tabBarHeight = 0 }: Props) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const places = useRatingsStore((s) => s.places);
@@ -116,20 +114,14 @@ export default function SafetySearchHome({ onSelectDestination, onTravelSafeStep
       <LinearGradient colors={["#0D5C63", "#1A8A94"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ paddingTop: insets.top + 20, paddingBottom: 24, paddingHorizontal: 20 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 6 }}>
           <ComfortIcon color="#FFFFFF" size={24} />
-          <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 22, color: "#FFFFFF" }}>SOS & Help</Text>
+          <Text style={{ fontFamily: "Poppins_700Bold", fontSize: 22, color: "#FFFFFF" }}>Comfort Index</Text>
         </View>
-        <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: "rgba(255,255,255,0.75)", marginBottom: 14 }}>
+        <Text style={{ fontFamily: "Poppins_400Regular", fontSize: 12, color: "rgba(255,255,255,0.75)" }}>
           Travel India with confidence & assurance
         </Text>
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <StatPill label="24/7 Helplines" />
-          <StatPill label="8 Solo Tips" />
-        </View>
       </LinearGradient>
 
       <ScrollView contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 40 + tabBarHeight }} showsVerticalScrollIndicator={false}>
-        <SosCard onManageContacts={onEmergencyContacts} />
-
         <Pressable
           onPress={onTravelSafeSteps}
           style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: withOpacity(c.teal, 0.08), borderWidth: 1.5, borderColor: withOpacity(c.teal, 0.35), borderRadius: 16, padding: 14 }}
@@ -207,14 +199,6 @@ export default function SafetySearchHome({ onSelectDestination, onTravelSafeStep
           </View>
         </View>
       </ScrollView>
-    </View>
-  );
-}
-
-function StatPill({ label }: { label: string }) {
-  return (
-    <View style={{ backgroundColor: "rgba(255,255,255,0.18)", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 6 }}>
-      <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 10, color: "#FFFFFF" }}>{label}</Text>
     </View>
   );
 }

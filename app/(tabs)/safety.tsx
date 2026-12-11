@@ -10,7 +10,6 @@ export default function SafetyTab() {
       onSelectDestination={(d) => router.push(`/safety/${d.id}`)}
       onTravelSafeSteps={() => router.push("/safety/travel-safe-steps")}
       onTripPrep={() => router.push("/safety/trip-prep")}
-      onEmergencyContacts={() => router.push("/profile/safety-guard")}
     />
   );
 }

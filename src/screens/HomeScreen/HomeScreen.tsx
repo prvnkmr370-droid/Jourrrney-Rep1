@@ -20,7 +20,7 @@ const CATEGORIES = ["All", "Heritage", "Beach", "Nature", "Adventure"];
 // near-invisible-on-near-black once that tint sits on a dark background.
 const QUICK_ACTIONS = [
   { label: "Her Journey", emoji: null, colorKey: "teal" as const, route: "/(tabs)/safety" as const },
-  { label: "Explore All", emoji: "🧭", colorKey: "gold" as const, route: "/search/results" as const },
+  { label: "SOS & Help", emoji: "🆘", colorKey: "danger" as const, route: "/safety/sos-help" as const },
 ];
 
 function goToDestination(d: Destination) {

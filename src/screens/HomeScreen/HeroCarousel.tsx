@@ -184,7 +184,7 @@ export default function HeroCarousel({ onDestinationSelect }: Props) {
         <Pressable
           onPress={() => router.push("/(tabs)/safety")}
           accessibilityRole="button"
-          accessibilityLabel="SOS and help"
+          accessibilityLabel="Comfort Index"
           style={{
             width: 36, height: 36, borderRadius: 18,
             backgroundColor: "rgba(255,255,255,0.15)",
