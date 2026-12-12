@@ -85,13 +85,20 @@ export default function ConfirmCodeStep({ email, onBack, onConfirm, onResend, lo
         <Text accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 26, lineHeight: 33, color: "#FFFFFF", marginBottom: 10 }}>
           Check your email
         </Text>
-        <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13.5, lineHeight: 21, color: "rgba(255,255,255,0.68)", marginBottom: devCode ? 8 : 22 }}>
+        <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13.5, lineHeight: 21, color: "rgba(255,255,255,0.68)", marginBottom: 12 }}>
           We sent a 6-digit code to{" "}
           <Text style={{ fontFamily: "Poppins_600SemiBold", color: "#FFFFFF" }}>{email}</Text>.{" "}
           <Text accessibilityRole="link" onPress={onBack} style={{ fontFamily: "Poppins_700Bold", color: "#A9B1F5", textDecorationLine: "underline" }}>
             Wrong email?
           </Text>
         </Text>
+
+        {/* Right under the address, so it is read while waiting and the keyboard can never cover it. */}
+        <View style={{ borderWidth: 1, borderColor: "rgba(217,182,106,0.8)", backgroundColor: "rgba(217,182,106,0.14)", borderRadius: 16, paddingHorizontal: 16, paddingVertical: 10, marginBottom: devCode ? 8 : 18 }}>
+          <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13, lineHeight: 20, color: "#FFFFFF" }}>
+            Can't see it? Check your <Text style={{ fontFamily: "Poppins_700Bold", color: "#E9CB86" }}>Spam</Text> or <Text style={{ fontFamily: "Poppins_700Bold", color: "#E9CB86" }}>Promotions</Text> folder for an email from Jourrrney.
+          </Text>
+        </View>
 
         {devCode && (
           <Text style={{ fontFamily: "Poppins_600SemiBold", fontSize: 12, color: "#C9981F", marginBottom: 20 }}>
@@ -173,9 +180,6 @@ export default function ConfirmCodeStep({ email, onBack, onConfirm, onResend, lo
         )}
 
         <View style={{ alignItems: "center", gap: 2 }}>
-          <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13, color: "rgba(255,255,255,0.62)", textAlign: "center" }}>
-            Didn't get it? Check your junk mail.
-          </Text>
           {!needsNewCode && (cooldown > 0 ? (
             <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13, color: "rgba(255,255,255,0.62)", textAlign: "center" }}>
               You can ask for another code in {cooldown}s

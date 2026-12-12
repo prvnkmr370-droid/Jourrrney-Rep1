@@ -10,6 +10,7 @@ import { View, Text, Pressable, TextInput, ActivityIndicator, Linking, ScrollVie
 import { ArrowLeft } from "lucide-react-native";
 import { API_BASE_URL } from "@/config/api";
 import { isEmailLike } from "@/utils/isEmailLike";
+import { EmailSuggestion, useEmailSuggestion } from "./EmailSuggestion";
 import { GenderMenuHost, type Gender } from "./GenderSelect";
 import { AgeGender, ErrorBox, FieldLabel, NameInput, Pair, inputStyle, isAgeOk, type SignupField } from "./signupFields";
 
@@ -54,7 +55,9 @@ export default function CreateAccountStep({
 
   const emailOk = isEmailLike(email);
   const canSubmit = firstName.trim().length > 0 && lastName.trim().length > 0 && emailOk && isAgeOk(age) && !!gender && !loading;
-  const showEmailHint = emailTouched && email.trim().length > 0 && !emailOk;
+  const typo = useEmailSuggestion(email);
+  const showEmailHint = emailTouched && email.trim().length > 0 && !emailOk && !typo.suggestion;
+  const send = () => { if (canSubmit && !typo.holdBack()) onSubmit(); };
 
   return (
     <ScrollView style={{ flex: 1 }} automaticallyAdjustKeyboardInsets contentContainerStyle={{ flexGrow: 1, paddingBottom: Math.max(bottomInset, 20) + 12 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
@@ -117,7 +120,8 @@ export default function CreateAccountStep({
             ref={emailRef}
             value={email}
             onChangeText={onEmailChange}
-            onBlur={() => setEmailTouched(true)}
+            onFocus={typo.onFocus}
+            onBlur={() => { setEmailTouched(true); typo.onBlur(); }}
             placeholder="name@example.com"
             placeholderTextColor="rgba(255,255,255,0.4)"
             accessibilityLabel="Email address"
@@ -127,10 +131,11 @@ export default function CreateAccountStep({
             autoComplete="email"
             textContentType="emailAddress"
             returnKeyType="done"
-            onSubmitEditing={() => { if (canSubmit) onSubmit(); }}
+            onSubmitEditing={send}
             editable={!loading}
-            style={{ ...inputStyle(showEmailHint, loading), marginBottom: showEmailHint ? 6 : 14 }}
+            style={{ ...inputStyle(showEmailHint, loading), marginBottom: showEmailHint ? 6 : typo.suggestion ? 8 : 14 }}
           />
+          {typo.suggestion && <EmailSuggestion suggestion={typo.suggestion} onUse={onEmailChange} keepWith={typo.stopped ? "Create account" : null} />}
           {showEmailHint && (
             <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 12.5, color: "#F87171", marginBottom: 14, marginLeft: 4, lineHeight: 18 }}>
               Check your email address. It should look like name@gmail.com.
@@ -149,7 +154,7 @@ export default function CreateAccountStep({
           <ErrorBox message={error} />
 
           <Pressable
-            onPress={onSubmit}
+            onPress={send}
             disabled={!canSubmit}
             accessibilityRole="button"
             accessibilityState={{ disabled: !canSubmit }}

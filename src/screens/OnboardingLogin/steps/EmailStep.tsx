@@ -6,6 +6,7 @@ import { GoogleIcon, FacebookIcon } from "@/components/icons/BrandIcons";
 import { API_BASE_URL } from "@/config/api";
 import { SOCIAL_NAME, isSocialProvider, type AuthProvider } from "@/store/useProfileStore";
 import { isEmailLike } from "@/utils/isEmailLike";
+import { EmailSuggestion, useEmailSuggestion } from "./EmailSuggestion";
 
 const MAX_FONT = 1.3;
 
@@ -45,7 +46,9 @@ export default function EmailStep({ email, onEmailChange, onContinueWithEmail, o
   const [touched, setTouched] = useState(false);
   const valid = isEmailLike(email);
   const canContinue = valid && !loading;
-  const showFormatHint = touched && email.trim().length > 0 && !valid && !error;
+  const typo = useEmailSuggestion(email);
+  const showFormatHint = touched && email.trim().length > 0 && !valid && !error && !typo.suggestion;
+  const send = () => { if (canContinue && !typo.holdBack()) onContinueWithEmail(); };
 
   return (
     <ScrollView
@@ -80,8 +83,9 @@ export default function EmailStep({ email, onEmailChange, onContinueWithEmail, o
         <TextInput
           value={email}
           onChangeText={onEmailChange}
-          onBlur={() => setTouched(true)}
-          onSubmitEditing={() => { if (canContinue) onContinueWithEmail(); }}
+          onFocus={typo.onFocus}
+          onBlur={() => { setTouched(true); typo.onBlur(); }}
+          onSubmitEditing={send}
           placeholder="name@example.com"
           placeholderTextColor="rgba(255,255,255,0.4)"
           accessibilityLabel="Email address"
@@ -94,9 +98,11 @@ export default function EmailStep({ email, onEmailChange, onContinueWithEmail, o
           editable={!loading}
           style={{
             height: 52, borderWidth: 1, borderColor: showFormatHint ? "#F87171" : "rgba(255,255,255,0.28)", borderRadius: 999, paddingHorizontal: 20,
-            fontFamily: "Poppins_400Regular", fontSize: 14.5, color: "#FFFFFF", marginBottom: showFormatHint ? 6 : 14, opacity: loading ? 0.6 : 1,
+            fontFamily: "Poppins_400Regular", fontSize: 14.5, color: "#FFFFFF", marginBottom: showFormatHint || typo.suggestion ? 8 : 14, opacity: loading ? 0.6 : 1,
           }}
         />
+
+        {typo.suggestion && <EmailSuggestion suggestion={typo.suggestion} onUse={onEmailChange} keepWith={typo.stopped && valid ? "Continue" : null} />}
 
         {showFormatHint && (
           <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 12.5, color: "#F87171", marginBottom: 12, marginLeft: 4, lineHeight: 18 }}>
@@ -115,7 +121,7 @@ export default function EmailStep({ email, onEmailChange, onContinueWithEmail, o
         )}
 
         <Pressable
-          onPress={onContinueWithEmail}
+          onPress={send}
           disabled={!canContinue}
           accessibilityRole="button"
           accessibilityState={{ disabled: !canContinue }}
