@@ -38,6 +38,16 @@ export interface SignupDetails {
   firstName?: string;
   lastName?: string;
   ageConfirmed?: boolean;
+  /** Checked by the server to be 18 or over, and not stored. */
+  age?: number;
+  gender?: "male" | "female" | "other";
+}
+
+/** An email sign-in whose code was right but whose account still needs age and gender. It is held in memory
+ * only: the person is not signed in until saveDetails has worked. */
+export interface PendingSignIn {
+  token: string;
+  user: { name: string | null; email: string | null; firstName?: string | null; lastName?: string | null };
 }
 
 interface ProfileState {
@@ -69,7 +79,11 @@ interface ProfileState {
   /** Real request to the backend: verifies the code, creates the account
    * on first sign-in, and returns a real session token that's persisted
    * to SecureStore. */
-  verifyCode: (email: string, code: string, name?: string) => Promise<{ ok: boolean; error?: string; needsNewCode?: boolean }>;
+  verifyCode: (email: string, code: string, name?: string) => Promise<{ ok: boolean; error?: string; needsNewCode?: boolean; pending?: PendingSignIn }>;
+
+  /** The "One more step" screen: saves names, age and gender, and only then signs the person in.
+   * `expired` means the held sign-in no longer works, so they must start again. */
+  saveDetails: (pending: PendingSignIn, details: { firstName: string; lastName: string; age: number; gender: "male" | "female" | "other" }) => Promise<{ ok: boolean; error?: string; field?: string; expired?: boolean }>;
 
   /** Opens Facebook or Google sign-in in the phone's browser. Only resolves once the
    * browser has been opened (or says plainly why not, e.g. the provider isn't set up
@@ -184,19 +198,26 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
         return { ok: false, error: said || "Something went wrong. Please try again." };
       }
 
-      // The server has accepted the code (and used it up), so a phone that cannot keep the login
-      // (the web preview has no secure storage) still signs in for this visit instead of failing.
-      await SecureStore.setItemAsync(TOKEN_KEY, data.token).catch(() => {});
-      await SecureStore.setItemAsync(PROVIDER_KEY, "email").catch(() => {});
-      await saveUser(data.user);
-      set({
-        isSignedIn: true,
-        authProvider: "email",
-        name: data.user.name,
-        email: data.user.email,
-        token: data.token,
+      // An older account may still need age and gender: hold the sign-in until they are given.
+      if (data.needsDetails) return { ok: true, pending: { token: data.token, user: data.user } };
+      await keepEmailSignIn(data.token, data.user);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "We couldn't reach Jourrrney. Check your internet connection and try again." };
+    }
+  },
+
+  saveDetails: async (pending, details) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/details`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${pending.token}` },
+        body: JSON.stringify(details),
       });
-      get().fetchProfile();
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) return { ok: false, expired: true, error: "That took too long. Please sign in again." };
+      if (!res.ok) return { ok: false, error: data.error ?? "Something went wrong. Please try again.", field: typeof data.field === "string" ? data.field : undefined };
+      await keepEmailSignIn(pending.token, data.user);
       return { ok: true };
     } catch {
       return { ok: false, error: "We couldn't reach Jourrrney. Check your internet connection and try again." };
@@ -329,6 +350,16 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
     await endSession();
   },
 }));
+
+/** Keeps a finished email sign-in on this phone and shows the person as signed in. A phone that cannot keep the
+ * login (the web preview has no secure storage) still signs in for this visit instead of failing. */
+async function keepEmailSignIn(token: string, user: { name: string | null; email: string | null }) {
+  await SecureStore.setItemAsync(TOKEN_KEY, token).catch(() => {});
+  await SecureStore.setItemAsync(PROVIDER_KEY, "email").catch(() => {});
+  await saveUser(user);
+  useProfileStore.setState({ isSignedIn: true, authProvider: "email", name: user.name, email: user.email, token });
+  void useProfileStore.getState().fetchProfile();
+}
 
 /** Forgets the saved sign-in on this phone. */
 async function endSession() {

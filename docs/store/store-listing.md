@@ -1,6 +1,6 @@
 # Jourrrney: Play Store listing
 
-Prepared 27 November 2026; updated 5 December 2026. Copy each box into **Play Console > Grow users > Store presence > Main store listing**.
+Prepared 27 November 2026; updated 12 December 2026. Copy each box into **Play Console > Grow users > Store presence > Main store listing**.
 Menu names can differ slightly in your console. **[NEEDS YOU]** marks something only you can fill in.
 
 ## Text
@@ -35,8 +35,11 @@ Place pages bring together what you need to decide:
 • Star ratings from signed-in travellers, shown once enough people have rated a place
 • A Comfort Index made only from travellers' reviews: getting there and around, feeling at ease by day and after dark, hassle, clean toilets and places to stay. It appears once enough people have reviewed a place
 
-SAFETY TIPS AND HELP
+SAFETY TIPS
 Practical safety notes with a focus on women travellers: what helps, comfortable areas to spend time, easy habits for travelling alone, and helpline numbers.
+
+SOS & HELP
+One page for when you need help: emergency and helpline numbers for India, your location to share with someone you trust, and a search for the nearest hospital or police station on your maps app. Hold the SOS button and your messaging app opens with a text to the contacts you chose, with your location. You tap Send. You can choose to add medical details to it.
 
 PLAN A TRIP WITH TIA
 Tell Tia where you want to go, for how many days, how many adults and children, and what kind of stay. You get a day-by-day plan with an estimated cost. Save the plan on your phone or share it as a PDF.
@@ -61,8 +64,8 @@ All files are in `journey-app/docs/store/`.
 
 | Play Console field | File | Alt text (140 characters allowed) |
 |---|---|---|
-| App icon | `play-store-icon-512.png` | Jourrrney compass with its needle pointing north-east |
-| Feature graphic | `feature-graphic-1024x500.png` | Jourrrney compass beside the words: travel guide and trip planner for places across India |
+| App icon | `play-store-icon-512.png` | Jourrrney logo: the letters J and N in a circle, with a road running through them |
+| Feature graphic | `feature-graphic-1024x500.png` | Jourrrney logo beside the words: travel guide and trip planner for places across India |
 | Phone screenshot 1 | `screenshots/01-plan-a-trip.png` | Tia asks how many people are travelling, with four choices |
 | Phone screenshot 2 | `screenshots/02-day-by-day-plan.png` | A day-by-day plan for Goa with estimated costs |
 | Phone screenshot 3 | `screenshots/03-how-to-get-there.png` | The Fly, Train and Road tabs for Bengaluru to Goa, with the flight route shown |

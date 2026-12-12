@@ -1,6 +1,6 @@
 # Jourrrney: Play Console form answers
 
-Prepared 27 November 2026 from the app's code and Google's help pages; updated 29 November 2026. Fill these under
+Prepared 27 November 2026 from the app's code and Google's help pages; updated 12 December 2026. Fill these under
 **Play Console > Policy and programs > App content** (menu names can differ slightly).
 I have not seen the live forms, so a question may be worded differently. **[NEEDS YOU]** marks something only you can decide or type.
 
@@ -40,7 +40,7 @@ Type both there yourself, from your Passwords app. Never send them to me. Then p
 ```
 Most of Jourrrney works without signing in: browsing and searching places, every destination page, and trip planning without AI.
 
-Signing in unlocks Tia's AI answers, AI trip plans, photo suggestions, the Report button on AI replies, reviewing places (stars and comfort questions), adding a photo to a place and saving favourite places.
+Signing in unlocks Tia's AI answers, AI trip plans, photo suggestions, the Report button on AI replies, reviewing places (stars and comfort questions) and saving favourite places.
 
 To sign in:
 1. If the app opens on "Sign in or create an account", go straight to step 3.
@@ -51,13 +51,13 @@ To sign in:
 To try the AI: open the Plan Trip tab, type "a quiet hill station for a family in March" and send it.
 To report an AI reply: tap "Report" under the reply.
 To try a review: open any place and tap a star under its photo.
-To add a photo: open any place, scroll to "Traveller photos" and tap "Add your photo". Our moderator checks each photo before anyone else sees it.
-To report a photo or hide a person: tap their photo, then "Report" or "Hide photos from".
 The first AI answer can take up to a minute while the server starts.
 To delete the account: Profile > Settings > Delete my account.
 ```
 
 Before you submit, try these exact steps once on your own phone.
+
+Traveller photos are switched off on the live server (checked 12 December), so the steps above leave them out. When they are switched on, add how to add and report a photo.
 
 ## Content ratings
 
@@ -116,7 +116,7 @@ Companies that only work for you (Render, Resend, Expo, Backblaze) do not count 
 | Personal info > Name | Yes | No | Optional | App functionality, Account management |
 | Personal info > Email address | Yes | No | Optional | App functionality, Account management |
 | Personal info > User IDs | Yes | No | Optional | App functionality, Account management |
-| Personal info > Other info (bio, languages, where you live, 18+ confirmation, and, if chosen in a review, "I'm a woman") | Yes | No | Optional | App functionality, Account management |
+| Personal info > Other info (bio, languages, where you live, gender, age check for 18+, and, if chosen in a review, "I'm a woman") | Yes | No | Optional | App functionality, Account management |
 | Location > Approximate location | Yes, processed ephemerally | No | Optional | App functionality |
 | Location > Precise location | Yes, processed ephemerally | No | Optional | App functionality |
 | Photos and videos > Photos (photos sent to Tia; photos added to a place, which we keep) | Yes | **Yes** | Optional | App functionality |
@@ -127,6 +127,8 @@ Companies that only work for you (Render, Resend, Expo, Backblaze) do not count 
 | App info and performance > Crash logs (failed update details) | Yes | No | Required | Analytics |
 
 "Processed ephemerally" is **No** for every row except the two location rows.
+
+Checked 12 December against Google's page: SOS location and medical details need no extra rows. They leave the phone only when the person sends the message themselves, and medical details are stored on the phone only.
 
 Do **not** tick: financial, health, contacts, calendar, audio, files, web history or installed apps. Emergency contacts
 stay on the phone.

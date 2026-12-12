@@ -20,7 +20,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-export const LEGAL_UPDATED = "8 December 2026";
+export const LEGAL_UPDATED = "12 December 2026";
 
 export const LEGAL_DOCS: Record<"privacy" | "terms" | "data", LegalDoc> = {
   "privacy": {
@@ -32,7 +32,7 @@ export const LEGAL_DOCS: Record<"privacy" | "terms" | "data", LegalDoc> = {
           {
             "list": [
               "You can use Jourrrney without an account.",
-              "If you create an account, we keep your email address and name so you can get back to your account. If you sign up with your email, we also keep the date you confirmed you are 18 or over.",
+              "If you create an account, we keep your email address and name so you can get back to your account. If you sign up with your email, we also keep your gender and the date your age was checked as 18 or over.",
               "We do not sell your information, show ads, or follow what you do in other apps and websites.",
               "Tia's AI answers are for people who are signed in. When you are signed in, what you type to Tia is sent to AI services so they can write an answer.",
               "Without an account, nothing you type to Tia is sent to AI services.",
@@ -49,7 +49,7 @@ export const LEGAL_DOCS: Record<"privacy" | "terms" | "data", LegalDoc> = {
             "list": [
               "Your email address.",
               "Your first and last name: you type them in when you create an account with your email, or Google or Facebook give them to us if you sign in with them.",
-              "If you create an account with your email: the date and time you confirmed that you are 18 or over.",
+              "If you sign in with your email: the gender you choose (Male, Female or Others), and the date and time your age was checked as 18 or over. We ask your age for that check and do not keep the number.",
               "Details you choose to add to your profile: a short bio, languages, where you live, and whether you like the light or dark screen.",
               "A short history of your recent trip-planning questions and lookups (up to 100 notes), so Tia's answers can build on them. You can clear this any time in Settings.",
               "Your reviews of places, if any: star ratings and answers to the comfort questions (see \"Reviews and the Comfort Index\" below).",

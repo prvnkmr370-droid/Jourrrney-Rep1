@@ -3,10 +3,12 @@
  * app the same way, and a guest can sign in later (for example when they tap a heart).
  *
  *   email   "Sign in or create an account": the email box first, then Google and Facebook below it.
- *   create  "Create your account": first name, last name, email address and the "I am 18 or older" tick. Reached
+ *   create  "Create your account": first name, last name, email address, age (18 or over) and gender. Reached
  *           from "New to Jourrrney?", or automatically when the email typed on the first screen has no account.
  *           An account is never made by signing in: only by this form, and only once its emailed code is confirmed.
  *   confirm "Check your email": the six emailed digits, confirmed as soon as the sixth is in.
+ *   details "One more step": only for an email account that has no gender yet. Asks age and gender (and names if
+ *           missing); the person is not signed in until it is saved.
  *   done    "You're signed in", then back to where the person was.
  *
  * The email path is real: requestCode()/verifyCode() call journey-backend (see its README). While no email
@@ -20,10 +22,13 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useProfileStore, isSocialProvider, SOCIAL_NAME, type AuthProvider } from "@/store/useProfileStore";
+import { useProfileStore, isSocialProvider, SOCIAL_NAME, type AuthProvider, type PendingSignIn } from "@/store/useProfileStore";
 import EmailStep from "./steps/EmailStep";
 import ConfirmCodeStep from "./steps/ConfirmCodeStep";
-import CreateAccountStep, { type CreateField } from "./steps/CreateAccountStep";
+import CreateAccountStep from "./steps/CreateAccountStep";
+import DetailsStep from "./steps/DetailsStep";
+import type { Gender } from "./steps/GenderSelect";
+import { isAgeOk, type SignupField } from "./steps/signupFields";
 import SignedInStep from "./steps/SignedInStep";
 import { isEmailLike } from "@/utils/isEmailLike";
 
@@ -31,11 +36,11 @@ interface Props {
   onDone: () => void;
 }
 
-type Step = "email" | "create" | "confirm" | "done";
+type Step = "email" | "create" | "confirm" | "details" | "done";
 
 export default function OnboardingLogin({ onDone }: Props) {
   const insets = useSafeAreaInsets();
-  const { signIn, skip, requestCode, verifyCode, startSocialLogin } = useProfileStore();
+  const { signIn, skip, requestCode, verifyCode, saveDetails, startSocialLogin } = useProfileStore();
 
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
@@ -51,12 +56,19 @@ export default function OnboardingLogin({ onDone }: Props) {
   // The create-account form, and whether the emailed code belongs to a sign-in or to a new account.
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [age, setAge] = useState("");
+  const [gender, setGender] = useState<Gender | null>(null);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
-  const [createField, setCreateField] = useState<CreateField>(null);
+  const [createField, setCreateField] = useState<SignupField>(null);
   const [createNotice, setCreateNotice] = useState<string | null>(null);
   const [codeMode, setCodeMode] = useState<"signin" | "signup">("signin");
+
+  // "One more step": the sign-in that is waiting for it, and what went wrong on the last try.
+  const [pending, setPending] = useState<PendingSignIn | null>(null);
+  const [savingDetails, setSavingDetails] = useState(false);
+  const [detailsError, setDetailsError] = useState<string | null>(null);
+  const [detailsField, setDetailsField] = useState<SignupField>(null);
 
   // After "You're signed in" the screen moves on by itself.
   useEffect(() => {
@@ -127,15 +139,15 @@ export default function OnboardingLogin({ onDone }: Props) {
   const handleCreateAccount = async () => {
     const first = firstName.trim();
     const last = lastName.trim();
-    if (creating || !first || !last || !isEmailLike(email) || !ageConfirmed) return;
+    if (creating || !first || !last || !isEmailLike(email) || !isAgeOk(age) || !gender) return;
     setCreating(true);
     setCreateError(null);
     setCreateField(null);
-    const result = await requestCode(email.trim(), { mode: "signup", firstName: first, lastName: last, ageConfirmed: true });
+    const result = await requestCode(email.trim(), { mode: "signup", firstName: first, lastName: last, ageConfirmed: true, age: Number(age), gender });
     setCreating(false);
     if (!result.ok) {
       setCreateError(result.error ?? "We couldn't create your account just now. Please try again.");
-      setCreateField((result.field as CreateField) ?? null);
+      setCreateField((result.field as SignupField) ?? null);
       return;
     }
     setCodeMode("signup");
@@ -157,14 +169,50 @@ export default function OnboardingLogin({ onDone }: Props) {
       setNeedsNewCode(!!result.needsNewCode);
       return;
     }
+    if (result.pending) {
+      setPending(result.pending);
+      setFirstName(result.pending.user.firstName ?? firstName);
+      setLastName(result.pending.user.lastName ?? lastName);
+      setDetailsError(null);
+      setDetailsField(null);
+      setStep("details");
+      return;
+    }
     setStep("done");
+  };
+
+  const handleSaveDetails = async () => {
+    if (!pending || savingDetails || !isAgeOk(age) || !gender) return;
+    setSavingDetails(true);
+    setDetailsError(null);
+    setDetailsField(null);
+    const result = await saveDetails(pending, { firstName: firstName.trim(), lastName: lastName.trim(), age: Number(age), gender });
+    setSavingDetails(false);
+    if (result.expired) {
+      setPending(null);
+      setSendError(result.error ?? null);
+      setStep("email");
+      return;
+    }
+    if (!result.ok) {
+      setDetailsError(result.error ?? "Something went wrong. Please try again.");
+      setDetailsField((result.field as SignupField) ?? null);
+      return;
+    }
+    setStep("done");
+  };
+
+  /** Typing in "One more step" makes the last error stale. */
+  const editDetails = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    if (detailsError) { setDetailsError(null); setDetailsField(null); }
   };
 
   const handleResend = async () => {
     // A new code for a new account carries the typed details again, so the account is still made when it is confirmed.
     const result = await requestCode(
       email.trim(),
-      codeMode === "signup" ? { mode: "signup", firstName: firstName.trim(), lastName: lastName.trim(), ageConfirmed: true } : { mode: "signin" },
+      codeMode === "signup" ? { mode: "signup", firstName: firstName.trim(), lastName: lastName.trim(), ageConfirmed: true, age: Number(age), gender: gender ?? undefined } : { mode: "signin" },
     );
     if (result.ok) { setDevCode(result.devCode ?? null); setVerifyError(null); setNeedsNewCode(false); }
     else setVerifyError(result.error ?? "We couldn't send a new code. Please try again.");
@@ -206,14 +254,35 @@ export default function OnboardingLogin({ onDone }: Props) {
           onFirstNameChange={editCreateForm(setFirstName)}
           lastName={lastName}
           onLastNameChange={editCreateForm(setLastName)}
-          ageConfirmed={ageConfirmed}
-          onAgeConfirmedChange={editCreateForm(setAgeConfirmed)}
+          age={age}
+          onAgeChange={editCreateForm(setAge)}
+          gender={gender}
+          onGenderChange={editCreateForm<Gender>(setGender)}
           onSubmit={handleCreateAccount}
           onBack={() => { setStep("email"); setCreateError(null); setCreateField(null); }}
           loading={creating}
           error={createError}
           errorField={createField}
           notice={createNotice}
+          topInset={insets.top}
+          bottomInset={insets.bottom}
+        />
+      ) : step === "details" ? (
+        <DetailsStep
+          askNames={!pending?.user.firstName || !pending?.user.lastName}
+          firstName={firstName}
+          onFirstNameChange={editDetails(setFirstName)}
+          lastName={lastName}
+          onLastNameChange={editDetails(setLastName)}
+          age={age}
+          onAgeChange={editDetails(setAge)}
+          gender={gender}
+          onGenderChange={editDetails<Gender>(setGender)}
+          onSubmit={handleSaveDetails}
+          onBack={() => { setPending(null); setStep("email"); }}
+          loading={savingDetails}
+          error={detailsError}
+          errorField={detailsField}
           topInset={insets.top}
           bottomInset={insets.bottom}
         />

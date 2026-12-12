@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:P;font-weight:400;src:url('../../node_modules/@expo-google-fonts/poppins/400Regular/Poppins_400Regular.ttf')}@font-face{font-family:P;font-weight:600;src:url('../../node_modules/@expo-google-fonts/poppins/600SemiBold/Poppins_600SemiBold.ttf')}@font-face{font-family:P;font-weight:700;src:url('../../node_modules/@expo-google-fonts/poppins/700Bold/Poppins_700Bold.ttf')}
+*{box-sizing:border-box;margin:0;padding:0;font-family:P,sans-serif}
+body{width:1280px;height:1000px;background:#E9E6E0;color:#1D2333;padding:28px 40px}
+h1{font-size:26px;font-weight:700}
+.sub{font-size:15px;color:#4A5066;margin-top:2px}
+.row{display:flex;gap:40px;margin-top:22px}
+.col{width:373px}
+.cap{font-size:14px;font-weight:600;margin-bottom:10px;height:22px}
+.phone{width:373px;height:810px;border-radius:40px;border:8px solid #0B0D14;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,#090E1B 0%,#0E1424 40%,#141B2E 100%);color:#fff;padding:22px 22px}
+.back{color:#A9B1F5;font-size:24px;line-height:30px}
+.title{font-size:25px;font-weight:700;line-height:32px;margin:14px 0 6px}
+.lead{font-size:13px;line-height:19px;color:rgba(255,255,255,.68);margin-bottom:18px}
+.lab{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.78);margin:0 0 6px 4px}
+.in{height:50px;border:1px solid rgba(255,255,255,.28);border-radius:999px;display:flex;align-items:center;
+  padding:0 18px;font-size:14px;white-space:nowrap;overflow:hidden}
+.ph{color:rgba(255,255,255,.4)}
+.f{margin-bottom:14px}
+.two{display:flex;gap:10px}.two>div{flex:1;min-width:0}
+.drop{justify-content:space-between}
+.chev{width:9px;height:9px;border-right:2px solid #A9B1F5;border-bottom:2px solid #A9B1F5;transform:rotate(45deg);margin-top:-5px}
+.menu{position:absolute;background:#232C46;border:1px solid rgba(255,255,255,.3);border-radius:18px;overflow:hidden;
+  box-shadow:0 14px 30px rgba(0,0,0,.55);z-index:3}
+.opt{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.09)}
+.opt:last-child{border-bottom:0}
+.opt.sel{background:rgba(217,182,106,.18);color:#E8CC8B;font-weight:600}
+.btn{height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  background:#FBF7F2;color:#333C81;margin:6px 0 14px}
+.btn.off{background:rgba(255,255,255,.15);color:rgba(255,255,255,.5)}
+.small{font-size:11.5px;line-height:18px;color:rgba(255,255,255,.6);margin-bottom:14px}
+.small u{color:#A9B1F5}
+.err{font-size:12px;line-height:17px;color:#F87171;margin:-6px 0 12px 4px}
+.bad{border-color:#F87171;border-width:1.5px}
+.note{border:1px solid rgba(169,177,245,.55);background:rgba(169,177,245,.12);border-radius:16px;padding:12px 15px;
+  font-size:12.5px;line-height:18px;margin:2px 0 16px}
+.bar{display:flex;gap:6px;margin-top:10px}.bar i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.18)}.bar i.on{background:#D9B66A}
+.step{font-size:11.5px;color:#D9B66A;font-weight:600;margin-top:8px}
+.code{display:flex;gap:8px;margin-bottom:18px}.code span{flex:1;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700}
+.link{text-align:center;font-size:13px;color:rgba(255,255,255,.7)}.link b{color:#A9B1F5}
+</style><h1>Option B: two short steps</h1><div class=sub>Less on each screen. Asks date of birth, as IRCTC and Couchsurfing do, and works out the age from it.</div><div class=row><div class="col"><div class="cap">1. Name and email</div><div class="phone"><div class="back">←</div><div class="bar"><i class="on"></i><i></i></div><div class="step">Step 1 of 2</div><div class="title">Create your account</div><div class="lead">First, your name and email.</div><div class="f"><div class="lab">First name</div><div class="in ">Asha</div></div><div class="f"><div class="lab">Last name</div><div class="in ">Rao</div></div><div class="f"><div class="lab">Email address</div><div class="in ">asha@example.com</div></div><div class="btn">Next</div><div class="link">Already have an account? <b>Sign in</b></div></div></div><div class="col"><div class="cap">2. Date of birth and gender</div><div class="phone"><div class="back">←</div><div class="bar"><i class="on"></i><i class="on"></i></div><div class="step">Step 2 of 2</div><div class="title">About you</div><div class="lead">Two quick things, then we email your code.</div><div class="lab">Date of birth</div><div class="two f"><div class="in">14</div><div class="in">08</div><div class="in" style="flex:1.5">1997</div></div><div class="small" style="margin:-8px 0 16px 4px">Day, month, year. You must be 18 or older.</div><div class="f"><div class="lab">Gender</div><div class="in drop"><span class="ph">Select</span><i class="chev"></i></div></div><div class="note">We only use your date of birth to check your age.</div><div class="small">By creating an account, you agree to Jourrrney's <u>Terms of Service</u> and <u>Privacy Policy</u>.</div><div class="btn off">Create account</div></div></div><div class="col"><div class="cap">3. Choosing gender</div><div class="phone"><div class="back">←</div><div class="bar"><i class="on"></i><i class="on"></i></div><div class="step">Step 2 of 2</div><div class="title">About you</div><div class="lead">Two quick things, then we email your code.</div><div class="lab">Date of birth</div><div class="two f"><div class="in">14</div><div class="in">08</div><div class="in" style="flex:1.5">1997</div></div><div class="small" style="margin:-8px 0 16px 4px">Day, month, year. You must be 18 or older.</div><div class="f"><div class="lab">Gender</div><div class="in drop"><span class="ph">Select</span><i class="chev"></i></div></div><div class="note">We only use your date of birth to check your age.</div><div class="small">By creating an account, you agree to Jourrrney's <u>Terms of Service</u> and <u>Privacy Policy</u>.</div><div class="btn off">Create account</div><div class="menu" style="top:350px;left:22px;width:313px"><div class="opt">Male<span></span></div><div class="opt sel">Female<span>✓</span></div><div class="opt">Others<span></span></div></div></div></div></div>
