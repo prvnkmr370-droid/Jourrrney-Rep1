@@ -21,6 +21,18 @@ const SHORT = ["co", "cm", "om"];
 
 const providerFor = (name: string) => Object.keys(NAME_SLIPS).find((p) => p === name || NAME_SLIPS[p].includes(name));
 
+/**
+ * True when no address can look like this ("gmail.comn", "gmail,com"), so there is nothing to keep.
+ * Other slips ("gmial.com") are only very likely: somebody could own that domain.
+ */
+export function cannotBeRight(text: string): boolean {
+  const typed = text.trim();
+  const at = typed.lastIndexOf("@");
+  if (at < 1) return false;
+  const domain = typed.slice(at + 1).toLowerCase();
+  return domain.includes(",") || domain.includes("..") || domain.endsWith(".") || NEVER_REAL.includes(domain.split(".").pop()!);
+}
+
 /** The address the person probably meant, or null when what they typed looks fine. */
 export function suggestEmail(text: string): string | null {
   const typed = text.trim();

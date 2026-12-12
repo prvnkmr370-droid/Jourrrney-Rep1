@@ -54,8 +54,8 @@ export default function CreateAccountStep({
   const [emailTouched, setEmailTouched] = useState(false);
 
   const emailOk = isEmailLike(email);
-  const canSubmit = firstName.trim().length > 0 && lastName.trim().length > 0 && emailOk && isAgeOk(age) && !!gender && !loading;
   const typo = useEmailSuggestion(email);
+  const canSubmit = firstName.trim().length > 0 && lastName.trim().length > 0 && emailOk && isAgeOk(age) && !!gender && !loading && !typo.impossible;
   const showEmailHint = emailTouched && email.trim().length > 0 && !emailOk && !typo.suggestion;
   const send = () => { if (canSubmit && !typo.holdBack()) onSubmit(); };
 
@@ -133,9 +133,9 @@ export default function CreateAccountStep({
             returnKeyType="done"
             onSubmitEditing={send}
             editable={!loading}
-            style={{ ...inputStyle(showEmailHint, loading), marginBottom: showEmailHint ? 6 : typo.suggestion ? 8 : 14 }}
+            style={{ ...inputStyle(showEmailHint || errorField === "email", loading), marginBottom: showEmailHint ? 6 : typo.suggestion ? 8 : 14 }}
           />
-          {typo.suggestion && <EmailSuggestion suggestion={typo.suggestion} onUse={onEmailChange} keepWith={typo.stopped ? "Create account" : null} />}
+          {typo.suggestion && <EmailSuggestion typed={email} impossible={typo.impossible} suggestion={typo.suggestion} onUse={onEmailChange} keepWith={typo.stopped ? "Create account" : null} />}
           {showEmailHint && (
             <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 12.5, color: "#F87171", marginBottom: 14, marginLeft: 4, lineHeight: 18 }}>
               Check your email address. It should look like name@gmail.com.

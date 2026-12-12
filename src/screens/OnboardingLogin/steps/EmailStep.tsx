@@ -45,8 +45,8 @@ interface Props {
 export default function EmailStep({ email, onEmailChange, onContinueWithEmail, onSocial, onSkip, onCreateAccount, loading, busyProvider, error, socialError, topInset, bottomInset }: Props) {
   const [touched, setTouched] = useState(false);
   const valid = isEmailLike(email);
-  const canContinue = valid && !loading;
   const typo = useEmailSuggestion(email);
+  const canContinue = valid && !loading && !typo.impossible;
   const showFormatHint = touched && email.trim().length > 0 && !valid && !error && !typo.suggestion;
   const send = () => { if (canContinue && !typo.holdBack()) onContinueWithEmail(); };
 
@@ -102,7 +102,7 @@ export default function EmailStep({ email, onEmailChange, onContinueWithEmail, o
           }}
         />
 
-        {typo.suggestion && <EmailSuggestion suggestion={typo.suggestion} onUse={onEmailChange} keepWith={typo.stopped && valid ? "Continue" : null} />}
+        {typo.suggestion && <EmailSuggestion typed={email} impossible={typo.impossible} suggestion={typo.suggestion} onUse={onEmailChange} keepWith={typo.stopped && valid ? "Continue" : null} />}
 
         {showFormatHint && (
           <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 12.5, color: "#F87171", marginBottom: 12, marginLeft: 4, lineHeight: 18 }}>

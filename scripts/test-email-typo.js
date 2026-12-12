@@ -13,7 +13,7 @@ const source = fs.readFileSync(path.join(__dirname, "..", "src", "utils", "email
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const mod = { exports: {} };
 new Function("module", "exports", js)(mod, mod.exports);
-const { suggestEmail } = mod.exports;
+const { suggestEmail, cannotBeRight } = mod.exports;
 
 const fixes = {
   "asha@gmail.comn": "asha@gmail.com",
@@ -62,3 +62,10 @@ for (const typed of fine) {
   passed++;
 }
 console.log(`ok  email typo suggestions: ${passed} addresses checked`);
+
+// Which slips leave nothing to keep (the send button stays off), and which only might be wrong.
+const impossible = ["asha@gmail.comn", "asha@gmail.con", "asha@company.comm", "asha@gmail,com", "asha@gmail..com", "asha@gmail.com."];
+const possible = ["asha@gmial.com", "asha@gmail.co", "asha@gmail.in", "asha@outlook.co", "asha@gmail.com", "asha@company.co", "asha", ""];
+for (const typed of impossible) assert.equal(cannotBeRight(typed), true, `"${typed}" cannot be right`);
+for (const typed of possible) assert.equal(cannotBeRight(typed), false, `"${typed}" might be right`);
+console.log(`ok  blocked outright: ${impossible.length}, left possible: ${possible.length}`);

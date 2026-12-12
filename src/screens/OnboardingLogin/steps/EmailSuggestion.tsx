@@ -1,10 +1,11 @@
 /**
- * "Did you mean name@gmail.com?" under an email box. The first press of the send button on an address that
- * looks mistyped stops to ask; pressing it again sends to the address exactly as typed.
+ * The warning under an email box when the part after the @ is wrong, with the likely fix. An ending that cannot
+ * exist (".comn") blocks the send button. A likely slip ("gmial.com") stops the first press; pressing again
+ * sends to the address exactly as typed.
  */
 import { useState } from "react";
 import { Keyboard, Pressable, Text, View } from "react-native";
-import { suggestEmail } from "@/utils/emailTypo";
+import { cannotBeRight, suggestEmail } from "@/utils/emailTypo";
 
 const MAX_FONT = 1.3;
 
@@ -19,6 +20,8 @@ export function useEmailSuggestion(email: string) {
 
   return {
     suggestion: halfTyped ? null : found,
+    /** True when this address cannot receive anything, so the send button stays off. */
+    impossible: !!found && cannotBeRight(typed),
     /** True once the send button has stopped on this address. */
     stopped,
     /** Call before sending. True means: do not send yet, the question is now showing. */
@@ -34,27 +37,33 @@ export function useEmailSuggestion(email: string) {
 }
 
 interface Props {
+  /** The address as typed, to name the part that is wrong. */
+  typed: string;
+  impossible: boolean;
   suggestion: string;
   onUse: (v: string) => void;
   /** Shown after the send button has stopped once, e.g. "Continue". */
   keepWith?: string | null;
 }
 
-export function EmailSuggestion({ suggestion, onUse, keepWith }: Props) {
+export function EmailSuggestion({ typed, impossible, suggestion, onUse, keepWith }: Props) {
+  const wrongPart = typed.trim().slice(typed.trim().lastIndexOf("@"));
+  const title = impossible ? "Incorrect email address" : "This email address looks incorrect";
   return (
     <View accessibilityLiveRegion="polite" style={{ marginBottom: 14 }}>
       <Pressable
         onPress={() => onUse(suggestion)}
         accessibilityRole="button"
-        accessibilityLabel={`Did you mean ${suggestion}? Tap to use it`}
+        accessibilityLabel={`${title}. Did you mean ${suggestion}? Tap to use it`}
         android_ripple={{ color: "rgba(255,255,255,0.12)" }}
-        style={{ minHeight: 52, justifyContent: "center", borderWidth: 1, borderColor: "rgba(217,182,106,0.8)", backgroundColor: "rgba(217,182,106,0.14)", borderRadius: 16, paddingHorizontal: 16, paddingVertical: 10 }}
+        style={{ minHeight: 52, justifyContent: "center", borderWidth: 1, borderColor: "rgba(248,113,113,0.8)", backgroundColor: "rgba(248,113,113,0.12)", borderRadius: 16, paddingHorizontal: 16, paddingVertical: 10 }}
       >
+        <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_700Bold", fontSize: 13.5, lineHeight: 20, color: "#FCA5A5" }}>{title}</Text>
         <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 13.5, lineHeight: 20, color: "#FFFFFF" }}>
-          Did you mean <Text style={{ fontFamily: "Poppins_700Bold", color: "#E9CB86", textDecorationLine: "underline" }}>{suggestion}</Text>?
+          "{wrongPart}" is misspelt. Did you mean <Text style={{ fontFamily: "Poppins_700Bold", textDecorationLine: "underline" }}>{suggestion}</Text>?
         </Text>
         <Text maxFontSizeMultiplier={MAX_FONT} style={{ fontFamily: "Poppins_400Regular", fontSize: 12, lineHeight: 18, color: "rgba(255,255,255,0.72)" }}>
-          Tap to use it.{keepWith ? ` Or press ${keepWith} again to keep what you typed.` : ""}
+          Tap to use it.{keepWith && !impossible ? ` Or press ${keepWith} again if yours is right.` : ""}
         </Text>
       </Pressable>
     </View>

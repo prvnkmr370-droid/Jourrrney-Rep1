@@ -9,7 +9,7 @@ import GenderSelect, { type Gender } from "./GenderSelect";
 const MAX_FONT = 1.3;
 export const MIN_AGE = 18;
 
-export type SignupField = "firstName" | "lastName" | "age" | "gender" | "ageConfirmed" | null;
+export type SignupField = "email" | "firstName" | "lastName" | "age" | "gender" | "ageConfirmed" | null;
 
 /** What is wrong with a typed age, or null when it is fine (or still empty). */
 export function ageProblem(age: string): string | null {

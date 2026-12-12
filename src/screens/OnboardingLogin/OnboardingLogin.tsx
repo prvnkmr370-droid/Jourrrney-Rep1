@@ -234,7 +234,7 @@ export default function OnboardingLogin({ onDone }: Props) {
       ) : step === "email" ? (
         <EmailStep
           email={email}
-          onEmailChange={setEmail}
+          onEmailChange={(v) => { setEmail(v); if (sendError) setSendError(null); }}
           onContinueWithEmail={handleContinueWithEmail}
           onSocial={handleSocial}
           onSkip={handleSkip}
